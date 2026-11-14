@@ -26,6 +26,7 @@ public:
 private:
     std::vector<std::unique_ptr<IEditorPanels>> panels;
     size_t selected_entity_ = INVALID_ENTITY;
+    Framebuffer viewport_copy_;
 };
 
 #endif // !__EDITOR_H__ 

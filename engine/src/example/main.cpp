@@ -13,16 +13,11 @@ int main() {
 	Window window = std::move(m.GetWindow());
 	Input::Init(window.GetWindow());
 	Editor editor;
-	int width;
-	int height;
 
 	Scene scene(window.GetWindow());
 	scene.Start();
 
 	editor.Init(window.GetWindow());
-	Framebuffer framebuffer;
-
-	framebuffer.Create(1024, 1024, FramebufferTextureType::ViewPort);
 
 	while (!window.isClosed())
 	{
@@ -33,27 +28,17 @@ int main() {
 		//Update Entities
 		scene.Update(dt);
 
-
-		width = framebuffer.GetWidth();
-		height = framebuffer.GetHeight();
-
-
-		editor.BeginFrame();
-		editor.Update(framebuffer, scene, window);
-
 		//Render Entities
-		framebuffer.Bind();
-		scene.Render();
-		framebuffer.Unbind();
+		editor.BeginFrame();
+		editor.Update(scene.Render(), scene, window);
 
 		//Render Panels
 		editor.Render();
 
-
 		Input::Update();
-
 		window.EndFrame();
 	}
+	
 	//editor.Shutdown();
 
 	return 0;

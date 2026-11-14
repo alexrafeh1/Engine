@@ -5,28 +5,20 @@
 #include "Motor/common/dev/program.h"
 #include "Motor/common/dev/frame_buffer.h"
 
-static constexpr int SHADOW_WIDTH = 2048;
-static constexpr int SHADOW_HEIGHT = 2048;
+class TransformComponent;
+class LightComponent;
 
-class ShadowRenderer : public RenderInterface {
+class ShadowRenderer{
 public:
+
 	ShadowRenderer(std::shared_ptr<Program> shadow_program);
     ~ShadowRenderer() = default;
 
-    const std::vector<ShadowMap>& GetDepthTexture() const
-    {
-        return shadow_maps_;
-    }
+     glm::mat4 RenderShadowInfo(RenderContex& render, LightComponent* light, TransformComponent* transform);
+     glm::mat4 GetLightMatrix(RenderContex& render, LightComponent* light, TransformComponent* transform);
 
-	virtual void Render(RenderContex& context) override;
 private:
-    void RenderShadowCasters(RenderContex& render);
-
-    void CreateShadowMap();
-
-    std::vector<ShadowMap> shadow_maps_;
     std::shared_ptr<Program> shadow_program_;
-    Framebuffer framebuffer_;
 };
 
 #endif // !__SHADOW_RENDERER_H__

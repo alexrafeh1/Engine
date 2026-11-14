@@ -1,5 +1,4 @@
 #include "Motor/common/renderer/deferred_renderer.h"
-#include "Motor/common/renderer/forward_renderer.h"
 #include "Motor/common/components/material_component.h"
 #include "Motor/common/components/light_component.h"
 #include "Motor/common/components/mesh_component.h"
@@ -18,7 +17,7 @@ unsigned int indices[] = {
     2, 3, 0
 };
 
-DefferedRendering::DefferedRendering(std::shared_ptr<Program> buffer_program, std::shared_ptr<Program> light_program, std::shared_ptr<Program> SSR_program):
+DefferedRendering::DefferedRendering(std::shared_ptr<Program> buffer_program, std::shared_ptr<Program> light_program, std::shared_ptr<Program> SSR_program, std::shared_ptr<Program> Shadow_Program):
     G_Buffer_Program_(buffer_program), Light_Program_(light_program),SSR_Program_(SSR_program)
 {
     G_Buffer_ = std::make_unique<Framebuffer>();
@@ -26,6 +25,11 @@ DefferedRendering::DefferedRendering(std::shared_ptr<Program> buffer_program, st
 
     Light_Buffer_ = std::make_unique<Framebuffer>();
     Light_Buffer_->Create(1024, 1024, FramebufferTextureType::Lights);
+
+    Shadow_Buffer_ = std::make_unique<Framebuffer>();
+    Shadow_Buffer_->Create(8192, 8192, FramebufferTextureType::Shadows);
+
+    shadow_render_ = std::make_unique<ShadowRenderer>(Shadow_Program);
 
     glCreateVertexArrays(1, &VAO);
     glCreateBuffers(1, &VBO);
@@ -48,16 +52,42 @@ DefferedRendering::DefferedRendering(std::shared_ptr<Program> buffer_program, st
 
 void DefferedRendering::Render(RenderContex& render)
 {
+    int height = render.final_viewport.GetHeight();
+    int width = render.final_viewport.GetWidth();
+
+    if (G_Buffer_->GetHeight() != height || G_Buffer_->GetWidth() != width) {
+        G_Buffer_->Resize(width, height);
+    }
+
+
     G_Buffer_->Bind();
     RenderGBuffer(render);
     G_Buffer_->Unbind();
 
-    Light_Buffer_->Bind();
+    render.final_viewport.Bind();
     RenderLights(render);
-    Light_Buffer_->Unbind();
 
-    RenderSSR(render);
+    // Copiar profundidad del G-Buffer al viewport final
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, G_Buffer_->GetHandle());
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, render.final_viewport.GetHandle());
+
+    glBlitFramebuffer(
+        0, 0, width, height,
+        0, 0, width, height,
+        GL_DEPTH_BUFFER_BIT,
+        GL_NEAREST
+    );
+
+    // Dejar el framebuffer final como destino de dibujo
+    glBindFramebuffer(GL_FRAMEBUFFER, render.final_viewport.GetHandle());
+
+    render.final_viewport.Unbind();
+
+
+  //  RenderSSR(render);
 }
+
+
 
 void DefferedRendering::RenderGBuffer(RenderContex& render)
 {
@@ -71,7 +101,11 @@ void DefferedRendering::RenderGBuffer(RenderContex& render)
 
     G_Buffer_Program_->UseProgram();
 
-    glViewport(0, 0, 1024, 1024);
+    int height = render.final_viewport.GetHeight();
+    int width = render.final_viewport.GetWidth();
+
+ 
+    glViewport(0, 0, width, height);
     glEnable(GL_DEPTH_TEST);
     glDepthFunc(GL_LESS);
     glDepthMask(GL_TRUE);
@@ -87,22 +121,25 @@ void DefferedRendering::RenderGBuffer(RenderContex& render)
 
         if (!mesh->HasModel())continue;
 
+        if (material->GetColor().w != 1.0f)continue;
+
+        float aspect = static_cast<float>(width) / static_cast<float>(height);
         G_Buffer_Program_->SetUniform("uModel", transform->GetWorldMatrix(*render.ecs));
         G_Buffer_Program_->SetUniform("uView", render.cam.GetViewMatrix());
-        G_Buffer_Program_->SetUniform("uProjection", render.cam.GetProjectionMatrix(1.0f));
+
+        G_Buffer_Program_->SetUniform("uProjection", render.cam.GetProjectionMatrix(aspect));
         G_Buffer_Program_->SetUniform("uColor", material->GetColor());
         G_Buffer_Program_->SetUniform("uRoughness", material->GetRoughness());
         G_Buffer_Program_->SetUniform("uMetallic", material->GetMetallic());
         G_Buffer_Program_->SetUniform("uAO", material->GetAO());
 
-
-        bool albedo = false;
-        bool normal = false;
-        bool roughness = false;
-        bool metallic = false;
-        bool ao = false;
-
         for (const auto& meshData : mesh->GetMeshes()) {
+            bool albedo = false;
+            bool normal = false;
+            bool roughness = false;
+            bool metallic = false;
+            bool ao = false;
+
             MaterialTextures& textures = meshData->GetTextures();
 
             if (textures.albedo) {
@@ -162,26 +199,31 @@ void DefferedRendering::RenderLights(RenderContex& render)
     glBindTextureUnit(3, G_Buffer_->GetMaterialTexture());
     glBindTextureUnit(4, G_Buffer_->GetDepthTexture());
 
+
     Light_Program_->SetUniform("gDiffuse", 1);
     Light_Program_->SetUniform("gNormal", 2);
     Light_Program_->SetUniform("gMaterial", 3);
     Light_Program_->SetUniform("gDepth", 4); 
                  
-    Light_Program_->SetUniform("UInverseProjection", glm::inverse(render.cam.GetProjectionMatrix(1.0f)));
+    int height = render.final_viewport.GetHeight();
+    int width = render.final_viewport.GetWidth();
+
+
+    float aspect = static_cast<float>(width) / static_cast<float>(height);
+    Light_Program_->SetUniform("UInverseProjection", glm::inverse(render.cam.GetProjectionMatrix(aspect)));
     Light_Program_->SetUniform("uInverseView", glm::inverse(render.cam.GetViewMatrix()));
     Light_Program_->SetUniform("uCamPos", render.cam.position);
 
 
     //Multipass
-    glViewport(0, 0, 1024, 1024);
+    glViewport(0, 0, width, height);
     glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
     glClear(GL_COLOR_BUFFER_BIT);
     glDisable(GL_DEPTH_TEST);
     glEnable(GL_BLEND);
     glBlendEquation(GL_FUNC_ADD);
     glBlendFunc(GL_ONE, GL_ONE);
-
-    glBindVertexArray(VAO);
+   
 
     auto lights_container = render.ecs->GetContainer<LightComponent>();
     auto transform_container = render.ecs->GetContainer<TransformComponent>();
@@ -194,20 +236,49 @@ void DefferedRendering::RenderLights(RenderContex& render)
         if (!*light_begin || !*transform_begin)continue;
         LightComponent* light = *light_begin;
         TransformComponent* transform = *transform_begin;
-        SetLightUniforms(light);
 
+        //Get Shadow map
+        Shadow_Buffer_->Bind();
+        glEnable(GL_DEPTH_TEST);
+        glDepthFunc(GL_LESS);
+        glDepthMask(GL_TRUE);
+
+        glClearDepth(1.0);
+        glClear(GL_DEPTH_BUFFER_BIT);
+
+        glDisable(GL_CULL_FACE);
+        glm::mat4 light_space_matrix = shadow_render_->RenderShadowInfo(render, light, transform);
+        glEnable(GL_CULL_FACE);
+        glCullFace(GL_BACK);
+
+        Shadow_Buffer_->Unbind();
+
+        glDisable(GL_DEPTH_TEST);
+
+        Light_Program_->UseProgram();
+        //Shadow Info
+        glBindTextureUnit(5,Shadow_Buffer_->GetDepthTexture());
+        Light_Program_->SetUniform("gShadow", 5);
+        Light_Program_->SetUniform("uLightSpaceMatrix",light_space_matrix);
+
+        //Light Info
+        SetLightUniforms(light);
         glm::mat4 world = transform->GetWorldMatrix(*render.ecs);
         glm::vec3 position = glm::vec3(world[3]);
 
         Light_Program_->SetUniform("light_pos", position);
         Light_Program_->SetUniform("uFirstPass", first);
 
+        glBindVertexArray(VAO);
         glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
         first = false;
     }
     glBindVertexArray(0);
     glDisable(GL_BLEND);
+
+ 
 }
+
 
 void DefferedRendering::SetLightUniforms(LightComponent* light){
     Light_Program_->SetUniform("light_dirr", light->direction);
@@ -217,7 +288,6 @@ void DefferedRendering::SetLightUniforms(LightComponent* light){
     Light_Program_->SetUniform("light_outerCutoff", light->outerCutoff);
     Light_Program_->SetUniform("light_inerCutoff", light->inerCutoff);
     Light_Program_->SetUniform("light_type", static_cast<int>(light->type_));
-
 }
 
 void DefferedRendering::RenderSSR(RenderContex& render)
@@ -237,7 +307,6 @@ void DefferedRendering::RenderSSR(RenderContex& render)
 
     SSR_Program_->SetUniform("UInverseProjection", glm::inverse(render.cam.GetProjectionMatrix(1.0f)));
     SSR_Program_->SetUniform("uProjection", render.cam.GetProjectionMatrix(1.0f));
-
 
     glBindVertexArray(VAO);
     glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);

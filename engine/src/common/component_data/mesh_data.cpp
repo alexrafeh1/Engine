@@ -62,7 +62,7 @@ void MeshData::CreateVAO()
     buffer_->BindIndexBuffer( VAO_);
 
     buffer_->VertexAttributePointer( 0, 3, GL_FLOAT, GL_FALSE,offsetof(Vertex, position),VAO_);
-    buffer_->VertexAttributePointer( 1, 3,GL_FLOAT,GL_FALSE,offsetof(Vertex, normals),VAO_);
+    buffer_->VertexAttributePointer( 1, 3,GL_FLOAT, GL_FALSE,offsetof(Vertex, normals),VAO_);
     buffer_->VertexAttributePointer( 2, 2, GL_FLOAT, GL_FALSE,offsetof(Vertex, uv),VAO_);
     buffer_->VertexAttributePointer( 3,4,GL_FLOAT,GL_FALSE,offsetof(Vertex, tangent),VAO_);
 }

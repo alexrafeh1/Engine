@@ -14,9 +14,10 @@ struct ShadowMap
 
 struct RenderContex
 {
+	std::vector<ShadowMap> shadows;
 	ECSManager* ecs = nullptr;
 	Camera& cam;
-	std::vector<ShadowMap> shadow_maps;
+	Framebuffer& final_viewport;
 };
 
 class RenderInterface {

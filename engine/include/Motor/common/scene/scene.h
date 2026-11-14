@@ -13,6 +13,7 @@
 #include "Motor/common/components/material_component.h"
 #include "Motor/common/components/scripting_component.h"
 #include "Motor/common/components/light_component.h"
+#include "Motor/common/components/post_process_component.h"
 #include "Motor/common/dev/job_system.h"
 #include "Motor/common/input/input.h"
 #include "Motor/common/dev/camera.h"
@@ -24,7 +25,8 @@ public:
 
     void Start();
     void Update(float dt);
-    void Render();
+    
+    Framebuffer& Render();
 
     ECSManager& GetECS()
     {
@@ -46,6 +48,7 @@ private:
     SceneSerializer scene_serializer_;
     JobSystem job_system_;
     Camera camera;
+    Framebuffer view_port_;
 };
 
 #endif // !__SCENE_H__

@@ -17,9 +17,14 @@ Scene::Scene(GLFWwindow* window)
 
 void Scene::Start() {
 
+	program_manager_.loadProgram("P_Forward", "../data/shaders/forward_vertex.vs", "../data/shaders/forward_fragment.fs");
+
+	program_manager_.loadProgram("P_Shadow", "../data/shaders/shadow_vertex.vs", "../data/shaders/shadow_fragment.fs");
 	program_manager_.loadProgram("P_Buffer", "../data/shaders/g_buffer_vertex.vs", "../data/shaders/g_buffer_fragment.fs");
 	program_manager_.loadProgram("P_Light", "../data/shaders/deffered_light_vertex.vs", "../data/shaders/deffered_light_fragment.fs");
 	program_manager_.loadProgram("P_SSR", "../data/shaders/ssr_vertex.vs", "../data/shaders/ssr_fragment.fs");
+
+	program_manager_.loadProgram("P_Ray", "../data/shaders/ray_marching_vertex.vs", "../data/shaders/ray_marching_fragment.fs");
 
 
 	ecs_.AddComponentType<TransformComponent>("TransformComponent");
@@ -28,8 +33,14 @@ void Scene::Start() {
 	ecs_.AddComponentType<LightComponent>("LightComponent");
 	ecs_.AddComponentType<ScriptingComponent>("ScriptingComponent");
 	ecs_.AddComponentType<CameraComponent>("CameraComponent");
+	ecs_.AddComponentType<PostProcessComponent>("PostProcess");
 
-	render_.Add(std::make_unique<DefferedRendering>(program_manager_.Get("P_Buffer"), program_manager_.Get("P_Light"), program_manager_.Get("P_SSR")));
+
+	view_port_.Create(1024, 1024, FramebufferTextureType::ViewPort);
+
+	render_.Add(std::make_unique<DefferedRendering>(program_manager_.Get("P_Buffer"), program_manager_.Get("P_Light"), program_manager_.Get("P_SSR"), program_manager_.Get("P_Shadow")));
+	render_.Add(std::make_unique<ForwardRendering>(program_manager_.Get("P_Forward"), program_manager_.Get("P_Shadow")));
+
 
 
 	std::string main_directory = "../data/";
@@ -83,15 +94,24 @@ void Scene::Update(float dt) {
 	if (Input::IsKeyDown(Key::E)) {
 		camera.MoveVertical(-10.0f * dt);
 	}
+
+
+
 }
 
 
-void Scene::Render() {
+Framebuffer& Scene::Render() {
+
+	glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+	glClear(GL_DEPTH_BUFFER_BIT | GL_COLOR_BUFFER_BIT);
+
 	RenderContex context{
 			.ecs = &ecs_,
-			.cam = camera
+			.cam = camera,
+			.final_viewport = view_port_,
 	};
 
 	render_.Render(context);
 
+	return view_port_;
 }

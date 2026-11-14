@@ -7,122 +7,113 @@
 ShadowRenderer::ShadowRenderer(std::shared_ptr<Program> shadow_program):
     shadow_program_(std::move(shadow_program))
 {
+
 }
 
 
-
-
-
-
-
-void ShadowRenderer::Render(RenderContex& context)
+glm::mat4 ShadowRenderer::GetLightMatrix(RenderContex& render, LightComponent* light, TransformComponent* transform)
 {
-    context.shadow_maps.clear();
-    glEnable(GL_DEPTH_TEST);
+    glm::mat4 matrix;
 
-    auto light_container = context.ecs->GetContainer<LightComponent>();
-    size_t shadowIndex = 0;
+    glm::vec3 lightDir = glm::normalize(light->direction);
+    glm::vec3 lightPos = -lightDir * 50.0f;
 
-    for (auto light_it = light_container.begin(); light_it != light_container.end(); ++light_it) {
-        if (!*light_it)continue;
-        LightComponent* light = *light_it;
-
-        glm::mat4 lightSpaceMatrix;
-
-        /*if (light->type == LightType::Directional_Light) {
-
-            glm::vec3 lightDirection = glm::normalize(light->direction);
-            glm::vec3 lightPosition = -lightDirection * 20.0f;
-            glm::mat4 lightView = glm::lookAt(lightPosition, glm::vec3(0.0f), glm::vec3(0.0f, 1.0f, 0.0f));
-            glm::mat4 lightProjection = glm::ortho(-50.0f, 50.0f, -50.0f, 50.0f, 0.1f, 1000.0f);
-            lightSpaceMatrix = lightProjection * lightView;
-        }
-
-        if (light->type == LightType::Point_Light) {
-
-        }
-
-        if (light->type == LightType::Spot_Light) {
-
-        }*/
-
-        if (shadowIndex >= shadow_maps_.size())
-        {
-            CreateShadowMap();
-        }
-        ShadowMap& shadowMap = shadow_maps_[shadowIndex];
-
-        shadowMap.framebuffer.Bind();
-        glViewport(0, 0, SHADOW_WIDTH, SHADOW_HEIGHT);
-        glClear(GL_DEPTH_BUFFER_BIT);
-
-        shadow_program_->UseProgram();
-        shadow_program_->SetUniform("uLightSpaceMatrix", lightSpaceMatrix);
-
-        //RenderShadowCasters(context);
-        shadowMap.framebuffer.Unbind();
-        
-        ++shadowIndex;
-        
-        context.shadow_maps.push_back(std::move(shadowMap));
-    }
- 
-}
-
-
-void ShadowRenderer::RenderShadowCasters(
-    RenderContex& render)
-{
-    auto transforms = render.ecs->GetContainer<TransformComponent>();
-    auto meshes = render.ecs->GetContainer<MeshComponent>();
-
-    auto transformIt = transforms.begin();
-    auto meshIt = meshes.begin();
-
-    while (transformIt != transforms.end() && meshIt != meshes.end())
-    {
-        TransformComponent* transform = *transformIt;
-        MeshComponent* mesh = *meshIt;
-
-        ++transformIt;
-        ++meshIt;
-
-        if (!transform || !mesh)
-            continue;
-
-        shadow_program_->SetUniform("uModel", transform->GetWorldMatrix(*render.ecs) );
-
-        for (const auto& meshData : mesh->GetMeshes())
-        {
-            glBindVertexArray(
-                meshData->GetVao()
-            );
-
-            glDrawElements(
-                GL_TRIANGLES,
-                meshData->GetCount(),
-                GL_UNSIGNED_INT,
-                nullptr
-            );
-        }
-    }
-}
-
-void ShadowRenderer::CreateShadowMap()
-{
-    ShadowMap shadowMap;
-
-    shadowMap.framebuffer.Create(
-        SHADOW_WIDTH,
-        SHADOW_HEIGHT,
-        FramebufferTextureType::Shadows
+    glm::mat4 lightView = glm::lookAt(
+        lightPos,
+        glm::vec3(0.0f),
+        glm::vec3(0.0f, 1.0f, 0.0f)
     );
 
-    if (!shadowMap.framebuffer.IsComplete())
-    {
-        std::cout << "Shadow framebuffer incompleto\n";
-        return;
+    glm::mat4 lightProjection;
+
+    float near_plane = 0.1f;
+    float far_plane = 100.0f;
+    float fov = glm::radians(light->outerCutoff * 2.0f);
+    float outerAngle = glm::radians(light->outerCutoff * 2.0f);
+
+    switch (light->type_) {
+    case LightType::Directional_Light:
+
+
+        lightProjection = glm::ortho(
+            -30.0f, 30.0f,
+            -30.0f, 30.0f,
+            near_plane, far_plane
+        );
+
+        matrix = lightProjection * lightView;
+        break;
+
+    case LightType::Point_Light:
+
+        glm::mat4 world = transform->GetWorldMatrix(*render.ecs);
+
+        glm::vec3 position = glm::vec3(world[3]);
+        glm::vec3 direction = glm::normalize(light->direction);
+
+        glm::vec3 up(0.0f, 1.0f, 0.0f);
+
+        // Evitar que direction y up sean paralelos
+        if (abs(glm::dot(direction, up)) > 0.99f)
+            up = glm::vec3(0.0f, 0.0f, 1.0f);
+
+        lightView = glm::lookAt(
+            position,
+            position + direction,
+            up
+        );
+
+        lightProjection = glm::perspective(
+            outerAngle * 2.0f,
+            1.0f,
+            near_plane,
+            light->radius
+        );
+
+        matrix = lightProjection * lightView;
+        break;
+
+    case LightType::Spot_Light:
+
+        break;
+
+
     }
 
-    shadow_maps_.push_back(std::move(shadowMap) );
+    return matrix;
 }
+
+
+glm::mat4 ShadowRenderer::RenderShadowInfo(RenderContex& render, LightComponent* light, TransformComponent* transform) {
+    auto mesh_container = render.ecs->GetContainer<MeshComponent>();
+    auto transform_container = render.ecs->GetContainer<TransformComponent>();
+
+    auto mesh_begin = mesh_container.begin();
+    auto transform_begin = transform_container.begin();
+
+    //Scene from light
+    glm::mat4 lightSpaceMatrix = GetLightMatrix(render, light, transform);
+
+    shadow_program_->UseProgram();
+    for (mesh_begin, transform_begin; mesh_begin != mesh_container.end() && transform_begin != transform_container.end(); ++mesh_begin, ++transform_begin) {
+        if (!*mesh_begin || !*transform_begin)continue;
+
+        MeshComponent* mesh = *mesh_begin;
+        TransformComponent* transform = *transform_begin;
+
+        if (!mesh->HasModel())continue;
+
+
+        shadow_program_->SetUniform("uModel", transform->GetWorldMatrix(*render.ecs));
+        shadow_program_->SetUniform("uLightSpaceMatrix", lightSpaceMatrix);
+
+        for (const auto& meshData : mesh->GetMeshes()) {
+            glBindVertexArray(meshData->GetVao());
+            glDrawElements(GL_TRIANGLES, meshData->GetCount(), GL_UNSIGNED_INT, nullptr);
+            glBindVertexArray(0);
+        }
+    }
+
+    return lightSpaceMatrix;
+}
+

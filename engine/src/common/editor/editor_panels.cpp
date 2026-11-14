@@ -12,19 +12,19 @@ void ViewportPanel::DrawPanel(EditorContext& editor_ctx)
 {
     ImGui::Begin("Viewport");
 
-    Framebuffer& framebuffer = editor_ctx.viewport_framebuffer;
+    ImVec2 viewportPos = ImGui::GetCursorScreenPos();
 
     ImVec2 size = ImGui::GetContentRegionAvail();
-
     int width = static_cast<int>(size.x);
     int height = static_cast<int>(size.y);
 
-    if (width > 0 && height > 0)
-    {
-        framebuffer.Resize(width, height);
+    Framebuffer& frame_b_o = editor_ctx.framebuffer_o;
 
-        ImGui::Image(static_cast<ImTextureID>(framebuffer.GetColorTexture()), size, ImVec2(0.0f, 1.0f), ImVec2(1.0f, 0.0f));
+    if (frame_b_o.GetHeight() != height || frame_b_o.GetWidth() != width) {
+        frame_b_o.Resize(width, height);
     }
+
+    ImGui::Image(static_cast<ImTextureID>(editor_ctx.viewport_framebuffer), size, ImVec2(0.0f, 1.0f), ImVec2(1.0f, 0.0f));
 
     ImGui::End();
 }
@@ -100,7 +100,7 @@ void ComponentsPanel::DrawPanel(EditorContext& editor_ctx)
         {
             MaterialComponent* material = ecs.GetComponent<MaterialComponent>(entity);
             MaterialData& data = material->GetMaterial();
-            ImGui::ColorEdit4("Color", &data.GetColor().x);
+            ImGui::DragFloat4("Color", &data.GetColor().x, 0.01f, 0.0f, 1.0f);
             ImGui::DragFloat("Roughness", &data.GetRoughness(), 0.01f, 0.0f, 1.0f);
             ImGui::DragFloat("Metallic", &data.GetMetallic(), 0.01f, 0.0f, 1.0f);
             ImGui::DragFloat("AO", &data.GetAO(), 0.01f, 0.0f, 1.0f);

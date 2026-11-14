@@ -11,12 +11,21 @@ Framebuffer::Framebuffer(Framebuffer&& other) noexcept
     : framebuffer_(other.framebuffer_),
     color_texture_(other.color_texture_),
     depth_texture_(other.depth_texture_),
+    light_texture_(other.light_texture_),
+    albedo_texture_(other.albedo_texture_),
+    normal_roughness_texture_(other.normal_roughness_texture_),
+    material_texture_(other.material_texture_),
     width_(other.width_),
-    height_(other.height_)
+    height_(other.height_),
+    type_(other.type_)
 {
     other.framebuffer_ = 0;
     other.color_texture_ = 0;
     other.depth_texture_ = 0;
+    other.light_texture_ = 0;
+    other.albedo_texture_ = 0;
+    other.normal_roughness_texture_ = 0;
+    other.material_texture_ = 0;
     other.width_ = 0;
     other.height_ = 0;
 }
@@ -30,12 +39,23 @@ Framebuffer& Framebuffer::operator=(Framebuffer&& other) noexcept
         framebuffer_ = other.framebuffer_;
         color_texture_ = other.color_texture_;
         depth_texture_ = other.depth_texture_;
+        albedo_texture_ = other.albedo_texture_;
+        normal_roughness_texture_ = other.normal_roughness_texture_;
+        light_texture_ = other.light_texture_;
+        material_texture_ = other.material_texture_;
+        type_ = other.type_;
+
+
         width_ = other.width_;
         height_ = other.height_;
 
         other.framebuffer_ = 0;
         other.color_texture_ = 0;
         other.depth_texture_ = 0;
+        other.light_texture_ = 0;
+        other.albedo_texture_ = 0;
+        other.normal_roughness_texture_ = 0;
+        other.material_texture_ = 0;
         other.width_ = 0;
         other.height_ = 0;
     }
@@ -63,12 +83,13 @@ bool Framebuffer::CreateTextures()
     if (type_ == FramebufferTextureType::ViewPort)
     {
         glCreateTextures(GL_TEXTURE_2D, 1, &color_texture_);
-        glTextureStorage2D(color_texture_, 1, GL_RGBA8, width_, height_);
+        glTextureStorage2D(color_texture_, 1, GL_RGBA16F, width_, height_);
 
-        glTextureParameteri(color_texture_, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-        glTextureParameteri(color_texture_, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glTextureParameteri(color_texture_, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        glTextureParameteri(color_texture_, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
 
         glNamedFramebufferTexture(framebuffer_, GL_COLOR_ATTACHMENT0, color_texture_, 0);
+
 
         glCreateTextures(GL_TEXTURE_2D, 1, &depth_texture_);
         glTextureStorage2D(depth_texture_, 1, GL_DEPTH_COMPONENT24, width_, height_);
@@ -99,8 +120,10 @@ bool Framebuffer::CreateTextures()
             1.0f,
             1.0f
         };
-
         glTextureParameterfv(depth_texture_, GL_TEXTURE_BORDER_COLOR, borderColor );
+
+
+
         glNamedFramebufferTexture(framebuffer_, GL_DEPTH_ATTACHMENT, depth_texture_, 0 );
         glNamedFramebufferDrawBuffer(framebuffer_, GL_NONE );
         glNamedFramebufferReadBuffer(framebuffer_, GL_NONE);
@@ -227,21 +250,48 @@ bool Framebuffer::IsComplete() const
     return glCheckNamedFramebufferStatus(framebuffer_, GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE;
 }
 
+
 void Framebuffer::Destroy()
 {
-    if (depth_texture_) {glDeleteTextures(  1,  &depth_texture_);
+    if (depth_texture_)
+    {
+        glDeleteTextures(1, &depth_texture_);
         depth_texture_ = 0;
     }
 
     if (color_texture_)
     {
-        glDeleteTextures(   1,&color_texture_ );
+        glDeleteTextures(1, &color_texture_);
         color_texture_ = 0;
+    }
+
+    if (light_texture_)
+    {
+        glDeleteTextures(1, &light_texture_);
+        light_texture_ = 0;
+    }
+
+    if (albedo_texture_)
+    {
+        glDeleteTextures(1, &albedo_texture_);
+        albedo_texture_ = 0;
+    }
+
+    if (normal_roughness_texture_)
+    {
+        glDeleteTextures(1, &normal_roughness_texture_);
+        normal_roughness_texture_ = 0;
+    }
+
+    if (material_texture_)
+    {
+        glDeleteTextures(1, &material_texture_);
+        material_texture_ = 0;
     }
 
     if (framebuffer_)
     {
-        glDeleteFramebuffers(  1,&framebuffer_);
+        glDeleteFramebuffers(1, &framebuffer_);
         framebuffer_ = 0;
     }
 

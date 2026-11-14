@@ -11,7 +11,8 @@ class Window;
 struct EditorContext
 {
 	Scene& scene;
-	Framebuffer& viewport_framebuffer;
+	unsigned int viewport_framebuffer;
+	Framebuffer& framebuffer_o;
 	Window& window;
 	size_t& selected_entity;
 };

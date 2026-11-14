@@ -26,6 +26,7 @@ struct LightComponent
     float outerCutoff = glm::cos(glm::radians(17.5f));
     glm::vec3 direction{ 0.0f, 0.0f, -1.0f };
     float radius = 1000.0f;
+    bool cast_shadows = true;
 
     void SetDirection(const glm::vec3& dir)
     {

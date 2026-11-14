@@ -31,6 +31,27 @@ public:
     void Bind();
     void Unbind();
 
+    void CopyTexture(GLuint source_texture, int width, int height)
+    {
+        if (width <= 0 || height <= 0)
+            return;
+
+        if (width != width_ || height != height_)
+        {
+            Resize(width, height);
+        }
+
+        glCopyImageSubData(
+            source_texture, GL_TEXTURE_2D,
+            0, 0, 0, 0,
+
+            color_texture_, GL_TEXTURE_2D,
+            0, 0, 0, 0,
+
+            width, height, 1
+        );
+    }
+
     GLuint GetColorTexture() const
     {
         return color_texture_;

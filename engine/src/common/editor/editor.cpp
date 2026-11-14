@@ -21,6 +21,7 @@ void Editor::Init(GLFWwindow* window)
     panels.push_back(std::make_unique<ViewportPanel>());
     panels.push_back(std::make_unique<ComponentsPanel>());
 
+    viewport_copy_.Create(1024, 1024, FramebufferTextureType::ViewPort);
 
 }
 
@@ -37,12 +38,16 @@ void Editor::Update(Framebuffer& framebuffer,Scene& scene,Window& window)
 {
     ImGui::DockSpaceOverViewport( 0, ImGui::GetMainViewport()  );
 
+    viewport_copy_.CopyTexture(framebuffer.GetColorTexture(), framebuffer.GetWidth(), framebuffer.GetHeight());
+
     EditorContext ctx{
         .scene = scene,
-        .viewport_framebuffer = framebuffer,
+        .viewport_framebuffer = viewport_copy_.GetColorTexture(),
+        .framebuffer_o = framebuffer,
         .window = window,
         .selected_entity = selected_entity_
     };
+
 
     for (auto& panel : panels) {
         panel->DrawPanel(ctx);

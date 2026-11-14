@@ -7,8 +7,5 @@ uniform mat4 uLightSpaceMatrix;
 
 void main()
 {
-    gl_Position =
-        uLightSpaceMatrix *
-        uModel *
-        vec4(aPosition, 1.0);
+    gl_Position = uLightSpaceMatrix * uModel * vec4(aPosition, 1.0);
 }

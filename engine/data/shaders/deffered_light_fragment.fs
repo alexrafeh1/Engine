@@ -5,11 +5,15 @@ uniform sampler2D gDiffuse;
 uniform sampler2D gNormal;
 uniform sampler2D gMaterial;
 uniform sampler2D gDepth;
+uniform sampler2D gShadow;
 
 
 uniform int uFirstPass;
 
 in vec2 UV;
+
+//Shadow
+uniform mat4 uLightSpaceMatrix;
 
 //lights
 uniform int light_type;
@@ -29,6 +33,31 @@ uniform mat4 uInverseView;
 out vec4 FragColor;
 
 const float PI = 3.14159265359;
+
+
+float ShadowCalculation(vec4 fragPosLightSpace, vec3 Normal, vec3 L)
+{
+    if (fragPosLightSpace.w <= 0.0)
+        return 0.0;
+
+    vec3 projCoords = fragPosLightSpace.xyz / fragPosLightSpace.w;
+    projCoords = projCoords * 0.5 + 0.5;
+
+    if (projCoords.x < 0.0 || projCoords.x > 1.0 ||
+        projCoords.y < 0.0 || projCoords.y > 1.0 ||
+        projCoords.z < 0.0 || projCoords.z > 1.0)
+        return 0.0;
+
+    float closestDepth = texture(gShadow, projCoords.xy).r;
+    float currentDepth = projCoords.z;
+
+    float bias = max(
+        0.001 * (1.0 - dot(normalize(Normal), normalize(L))),
+        0.0001
+    );
+
+    return currentDepth - bias > closestDepth ? 1.0 : 0.0;
+}
 
 
 vec3 GetWorldPosition(vec2 uv, float depth, mat4 invProjection, mat4 invView) {
@@ -81,8 +110,16 @@ vec3 fresnelSchlick(float cosTheta, vec3 F0)
 }
 
 void main(){
+
     vec4 normalRoughness = texture(gNormal, UV);
     vec3 albedo = texture(gDiffuse, UV).rgb;
+
+    float depth = texture(gDepth, UV).r;
+    if (depth >= 1.0)
+    {
+        discard;
+    }
+
     vec3 worldPos = GetWorldPosition(UV, texture(gDepth, UV).r, UInverseProjection, uInverseView);
     vec3 V = normalize(uCamPos - worldPos);
     vec3 N = normalize(normalRoughness.rgb);
@@ -131,7 +168,7 @@ void main(){
     vec3 kD = (vec3(1.0) - F) * (1.0 - metallic);
     vec3 Lo = (kD * albedo / PI + specular) * radiance * NdotL;
 
-    vec3 color;
+    vec3 color = Lo;
     if(uFirstPass == 1){
       vec3 ambient = vec3(0.03) * albedo * ao;
       color = ambient + Lo;
@@ -139,5 +176,8 @@ void main(){
       color = pow(color, vec3(1.0/2.2));
     }
 
-    FragColor = vec4(color, 1.0);
+    vec4 fragPosLightSpace = uLightSpaceMatrix * vec4(worldPos, 1.0);
+    float shadow = ShadowCalculation(fragPosLightSpace, N, L);
+
+    FragColor = vec4((1.0 - shadow) * color, 1.0);
 }
