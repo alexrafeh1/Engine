@@ -101,16 +101,18 @@ glm::mat4 ShadowRenderer::RenderShadowInfo(RenderContex& render, LightComponent*
         MeshComponent* mesh = *mesh_begin;
         TransformComponent* transform = *transform_begin;
 
-        if (!mesh->HasModel())continue;
+        if (!mesh->IsValid())continue;
 
 
         shadow_program_->SetUniform("uModel", transform->GetWorldMatrix(*render.ecs));
         shadow_program_->SetUniform("uLightSpaceMatrix", lightSpaceMatrix);
 
-        for (const auto& meshData : mesh->GetMeshes()) {
-            glBindVertexArray(meshData->GetVao());
-            glDrawElements(GL_TRIANGLES, meshData->GetCount(), GL_UNSIGNED_INT, nullptr);
-            glBindVertexArray(0);
+        for (const auto& meshData : *mesh->GetMeshes()) {
+            for (const auto& m : meshData.meshes) {
+                glBindVertexArray(m.VAO_);
+                glDrawElements(GL_TRIANGLES, m.index_count_, GL_UNSIGNED_INT, nullptr);
+                glBindVertexArray(0);
+            }
         }
     }
 

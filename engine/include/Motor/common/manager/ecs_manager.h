@@ -9,17 +9,14 @@
 #include <assert.h>
 #include <algorithm>
 #include <iterator>
-#include <sol/sol.hpp>
-#include <nlohmann/json.hpp>
-#include "Motor/common/manager/mesh_manager.h"
 #include "Motor/common/context/deserialize_context.h"
+#include <nlohmann/json.hpp>
 
 class ECSListBase {
 public:
 	virtual void grow() = 0;
 	virtual size_t size() = 0;
 	virtual void erase(size_t entity) = 0;
-	virtual void BindLua(sol::state& lua, size_t entity) = 0;
 	virtual void Serialize(nlohmann::json& json,size_t entity) = 0;
 	virtual void Deserialize(const nlohmann::json& json, size_t entity, struct DeserializeContext& context) = 0;
 
@@ -38,32 +35,27 @@ public:
 
 	virtual void grow() { list_.emplace_back(); }
 	virtual size_t size() { return list_.size(); }
-	virtual void erase(size_t entity) { list_[entity].reset(); }
-	virtual void BindLua(sol::state& lua, size_t entity) override{
-		if (!list_[entity])
+	virtual void erase(size_t entity) { 
+		if (entity >= list_.size())
 			return;
 
-		if constexpr (requires(T & component)
-		{
-			component.BindLua(lua);
-		}) {
-			list_[entity]->BindLua(lua);
-		}
+		list_[entity].reset(); 
 	}
 
 	virtual void Serialize(nlohmann::json& json,size_t entity)override {
+		if (list_.empty())return;
+
 		if (!list_[entity])
 			return;
 
-		if constexpr (requires(T & component)
-		{
-			component.Serialize(json);
-		}) {
+		if constexpr (requires(T & component){component.Serialize(json);}) {
 			list_[entity]->Serialize(json);
 		}
 	}
 
 	virtual void Deserialize(const nlohmann::json& json, size_t entity, DeserializeContext& context)override {
+		if (list_.empty())return;
+
 		if (list_[entity])
 			return;
 
@@ -84,10 +76,18 @@ public:
 	std::string name_;
 };
 
+
+
 class ECSManager {
 public:
 
+
 	size_t AddEntity() {
+
+		if (CheckEmptySlot()) {
+			return GetEmptySlot();
+		}
+
 		size_t size = component.begin()->second->size();
 		for (auto& c : component) {
 			c.second->grow();
@@ -101,15 +101,14 @@ public:
 		for (auto& c : component) {
 			c.second->erase(entity);
 		}
-	}
-	size_t GetSize() const {
-		return component.begin()->second->size();
+
+		Empty_.push_back(entity);
 	}
 
-	void BindComponentsToLua(sol::state& lua,size_t e)const {
-		for (auto& c : component) {
-				c.second->BindLua(lua, e);
-		}
+
+
+	size_t GetSize() const {
+		return component.begin()->second->size();
 	}
 
 	void SerializeComponents(nlohmann::json& json, size_t e) const {
@@ -165,6 +164,17 @@ public:
 		std::vector<std::optional<T>>& list_;
 	};
 
+	bool CheckEmptySlot() {
+		if (Empty_.empty())return false;
+
+		return true;
+	}
+
+	size_t GetEmptySlot() {
+		size_t slot = Empty_.back();
+		Empty_.pop_back();
+		return slot;
+	}
 
 	template<typename T>
 	std::vector<std::optional<T>>& GetComponentVector();
@@ -187,9 +197,8 @@ public:
 	template<typename T>
 	bool HasComponent(size_t entity);
 
-	
-
 	std::unordered_map<std::size_t, std::unique_ptr<ECSListBase>> component;
+	std::vector<size_t> Empty_;
 };
 
 
@@ -265,12 +274,53 @@ void ECSManager::RemoveComponent(size_t entity) {
 template<typename T>
 bool ECSManager::HasComponent(size_t entity)
 {
-	std::vector<std::optional<T>>& vector = GetComponentVector<T>();
-	if (!vector[entity])return false;
+	auto& vector = GetComponentVector<T>();
 
-	return true;
+	if (entity >= vector.size())
+		return false;
+
+	return vector[entity].has_value();
 }
 
 
+
+class EntityHandle {
+
+public:
+	EntityHandle(ECSManager& ecs) : ecs_(ecs) {
+		entity_ = ecs_.AddEntity();
+	}
+
+	EntityHandle(ECSManager& ecs,size_t id) : ecs_(ecs) , entity_(id){
+
+	}
+
+	virtual ~EntityHandle() {
+		ecs_.RemoveEntity(entity_);
+	}
+
+	EntityHandle(const EntityHandle&) = delete;
+	EntityHandle& operator=(const EntityHandle&) = delete;
+
+	template<typename T>
+	T* GetComponent() { return ecs_.GetComponent<T>(entity_); }
+
+	template<typename T>
+	T* AddComponent() { return ecs_.AddComponent<T>(entity_); }
+
+	void Destroy() {
+		ecs_.RemoveEntity(entity_);
+	}
+
+	size_t GetId() const { return entity_; }
+
+	virtual void Init() = 0;
+	virtual void Update(float dt) = 0;
+	virtual std::string GetName() = 0;
+
+private:
+	ECSManager& ecs_;
+	size_t entity_;
+};
 
 #endif // !__ECS_MANAGER_H__

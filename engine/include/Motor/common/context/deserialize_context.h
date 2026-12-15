@@ -1,12 +1,12 @@
 #ifndef __DESERIALIZE_CONTEXT_H__ 
 #define __DESERIALIZE_CONTEXT_H__ 1
 
-class MeshManager;
 class ECSManager;
+class AssetManager;
 
 struct DeserializeContext
 {
-	MeshManager& meshManager;
+	AssetManager& assetManager;
 	ECSManager& ecs;
 };
 

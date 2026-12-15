@@ -32,6 +32,7 @@ private:
 	std::vector<RenderFromDistance> GetGeometry(RenderContex& render);
 	void RenderGeometry(RenderContex& render);
 	void SetLightUniforms(LightComponent* light);
+	void RenderNode(class Model* model, size_t nodeIndex, const glm::mat4& parentMatrix);
 
 	std::unique_ptr<Framebuffer> shadow_buffer_;
 

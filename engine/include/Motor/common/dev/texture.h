@@ -5,7 +5,7 @@
 #include <string>
 #include <optional>
 
-
+class AssetManager;
 struct aiTexture;
 
 class Texture {
@@ -21,7 +21,9 @@ public:
 	Texture& operator=(Texture&& other)noexcept;
 
 	static std::optional<Texture> LoadTexture(std::string_view path);
-	static std::optional<Texture> LoadEmbeddedTexture(const aiTexture* embedded);
+
+	static std::optional<Texture> UploadToGpu(const unsigned char* data, size_t size);
+
 
 
 	const unsigned int& GetID() const {

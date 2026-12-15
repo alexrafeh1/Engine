@@ -3,9 +3,9 @@
 
 #include <memory>
 #include <future>
-#include "Motor/common/asset/model_asset.h"
 #include "Motor/common/dev/texture.h"
 #include <nlohmann/json.hpp>
+#include "Motor/common/component_data/mesh_data.h"
 
 class MeshComponent {
 public:
@@ -18,30 +18,70 @@ public:
 	MeshComponent(MeshComponent&& other);
 	MeshComponent& operator=(MeshComponent&& other);
 
-	void SetModel(std::shared_ptr<ModelAsset> model) {
+	void SetModel(std::shared_future<std::shared_ptr<Model>> model) {
 		model_ = model;
 	}
 
-	void SetFuture(std::shared_future<std::shared_ptr<ModelAsset>> future) {
-		loading_future_ = future;
+	std::vector<Mesh>* GetMeshes() const{
+		if (!IsValid())
+			return nullptr;
+
+		return &model_.get().get()->mesh;
 	}
 
-	const std::vector<std::shared_ptr<MeshData>>& GetMeshes() {
-		return model_->GetMeshes();
+	bool IsReady() const
+	{
+		if (!model_.valid())
+			return false;
+
+		return model_.wait_for(std::chrono::seconds(0)) == std::future_status::ready;
 	}
 
-	bool HasModel() {
-		if (!model_)return false;
+	bool IsValid() const {
+		if (!IsReady())return false;
+
+		if (!model_.get().get())return false;
 
 		return true;
-	}
 
-	const ModelAsset* GetModel() {
-		return model_.get();
 	}
 
 
-	void Update();
+	const std::string& GetPath() {
+		if (!IsValid()) return "Empty";
+
+		return model_.get().get()->path;
+	}
+
+	const std::shared_future<std::shared_ptr<Model>> GetFutureModel() {
+		return model_;
+	}
+
+	void Update()
+	{
+		if (!IsValid() && !dirty_)
+			return;
+
+		const auto* meshes = GetMeshes();
+
+		if (!meshes)
+			return;
+
+		for (const auto& mesh : *meshes){
+			for (const auto& submesh : mesh.meshes)
+			{
+				LoadToGpu::BindToVao(const_cast<GPUSubMesh&>(submesh));
+			}
+		}
+		dirty_ = false;
+	}
+
+	Model* GetModel() {
+		if (!IsValid())
+			return nullptr;
+
+		return model_.get().get();
+	}
 
 	void Serialize(nlohmann::json& json);
 	void Deserialize(const nlohmann::json& json, struct DeserializeContext& context);
@@ -49,8 +89,8 @@ public:
 
 
 private:
-	std::shared_ptr<ModelAsset> model_;
-	std::shared_future<std::shared_ptr<ModelAsset>> loading_future_;
+	std::shared_future<std::shared_ptr<Model>> model_;
+	bool dirty_ = true;
 };
 
 #endif

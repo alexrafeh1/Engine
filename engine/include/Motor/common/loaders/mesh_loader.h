@@ -7,27 +7,29 @@
 #include <string>
 #include "Motor/common/dev/texture.h"
 
-struct aiNode;
-struct aiScene;
-struct aiMesh;
 
+#include <fastgltf/core.hpp>
+#include <fastgltf/tools.hpp>
+#include <fastgltf/glm_element_traits.hpp>
 
-struct ModelSource
-{
-	std::vector<MeshSource> meshes;
-	std::string path;
-};
 
 class MeshLoader {
 public:
 	MeshLoader() = default;
 	~MeshLoader() = default;
 
-    static ModelSource LoadMesh(const std::string& path);
+	static std::optional<Model> LoadModel(std::string_view path);
+	static std::optional<CPUSubMesh> LoadSubMesh(const fastgltf::Asset& asset,const fastgltf::Primitive& source);
+
+
+
+	//static std::optional<ModelSource> LoadMesh(std::string path, AssetManager& asset_manager);
+
+	//static std::optional<ModelAsset> LoadModel(std::string_view path,AssetManager& asset_manager);
 	
 private:
-	static void ProcessNode(struct aiNode* node, const struct aiScene* scene, std::vector<MeshSource>& meshes, const std::string& path);
-	static MeshSource ProcessMesh(struct aiMesh* mesh, const aiScene* scene, const std::string& path);
+	//static void ProcessNode(struct aiNode* node, const struct aiScene* scene, std::vector<MeshSource>& meshes, const std::string& path, AssetManager& asset_manager);
+	//static MeshSource ProcessMesh(struct aiMesh* mesh, const aiScene* scene, const std::string& path, AssetManager& asset_manager);
 };
 
 #endif // !__MESH_LOADER_H__ 

@@ -88,6 +88,96 @@ void DefferedRendering::Render(RenderContex& render)
 }
 
 
+void DefferedRendering::RenderNode(Model* model,size_t nodeIndex,const glm::mat4& parentMatrix)
+{
+    const Hierarchy& node = model->hierarchy[nodeIndex];
+
+    glm::mat4 globalMatrix = parentMatrix * node.localMatrix;
+
+    if (node.meshIndex >= 0)
+    {
+        const Mesh& mesh = model->mesh[node.meshIndex];
+
+        glm::mat4 finalMatrix = globalMatrix;
+
+        G_Buffer_Program_->SetUniform("uModel", finalMatrix);
+
+        for (const auto& m : mesh.meshes)
+        {
+
+            bool albedo = false;
+            bool normal = false;
+            bool roughness = false;
+            bool metallic = false;
+            bool emisive = false;
+            bool ao = false;
+
+            if (m.material_id >= 0 && static_cast<size_t>(m.material_id) < model->material.size()) {
+                Material* mat = &model->material[m.material_id];
+
+                if (mat->baseColorFactor.w != 1.0f)continue;
+
+                G_Buffer_Program_->SetUniform("uColor", mat->baseColorFactor);
+
+                if (mat->albedo >= 0 && model->images[mat->albedo]) {
+                    model->images[mat->albedo]->Bind(0);
+                    albedo = true;
+                }
+
+                if (mat->normal >= 0 && model->images[mat->normal]) {
+                    model->images[mat->normal]->Bind(1);
+                    normal = true;
+                }
+
+                if (mat->metallicRoughness >= 0 && model->images[mat->metallicRoughness]) {
+                    model->images[mat->metallicRoughness]->Bind(2);
+                    roughness = true;
+                    metallic = true;
+                }
+
+                if (mat->emissive >= 0 && model->images[mat->emissive]) {
+                    model->images[mat->emissive]->Bind(3);
+                    emisive = true;
+                }
+
+
+                if (mat->ao >= 0 && model->images[mat->ao]) {
+                    model->images[mat->ao]->Bind(4);
+                    ao = true;
+                }
+
+            }
+
+
+            G_Buffer_Program_->SetUniform("uHasAlbedo", albedo);
+            G_Buffer_Program_->SetUniform("uHasNormal", normal);
+            G_Buffer_Program_->SetUniform("uHasRoughness", roughness);
+            G_Buffer_Program_->SetUniform("uHasMetallic", metallic);
+            G_Buffer_Program_->SetUniform("uHasEmissive", emisive);
+            G_Buffer_Program_->SetUniform("uHasAO", ao);
+
+            G_Buffer_Program_->SetUniform("uDiffuseTexture", 0);
+            G_Buffer_Program_->SetUniform("uNormalTexture", 1);
+            G_Buffer_Program_->SetUniform("uRoughnessTexture", 2);
+            G_Buffer_Program_->SetUniform("uMetallicTexture", 2);
+            G_Buffer_Program_->SetUniform("uEmissiveTexture", 3);
+            G_Buffer_Program_->SetUniform("uAOTexture", 4);
+
+            glEnable(GL_CULL_FACE);
+            glCullFace(GL_BACK);
+            glFrontFace(GL_CCW);
+            glBindVertexArray(m.VAO_);
+            glDrawElements(GL_TRIANGLES, m.index_count_, GL_UNSIGNED_INT, nullptr);
+            glBindVertexArray(0);
+        }
+    }
+
+    for (size_t child : node.children)
+    {
+        RenderNode(model, child, globalMatrix);
+    }
+}
+
 
 void DefferedRendering::RenderGBuffer(RenderContex& render)
 {
@@ -119,73 +209,30 @@ void DefferedRendering::RenderGBuffer(RenderContex& render)
         MaterialComponent* material = *materialIt;
         MeshComponent* mesh = *meshIt;
 
-        if (!mesh->HasModel())continue;
+        if (!mesh->IsValid())continue;
 
-        if (material->GetColor().w != 1.0f)continue;
+
+
 
         float aspect = static_cast<float>(width) / static_cast<float>(height);
-        G_Buffer_Program_->SetUniform("uModel", transform->GetWorldMatrix(*render.ecs));
         G_Buffer_Program_->SetUniform("uView", render.cam.GetViewMatrix());
 
+
         G_Buffer_Program_->SetUniform("uProjection", render.cam.GetProjectionMatrix(aspect));
-        G_Buffer_Program_->SetUniform("uColor", material->GetColor());
         G_Buffer_Program_->SetUniform("uRoughness", material->GetRoughness());
         G_Buffer_Program_->SetUniform("uMetallic", material->GetMetallic());
         G_Buffer_Program_->SetUniform("uAO", material->GetAO());
 
-        for (const auto& meshData : mesh->GetMeshes()) {
-            bool albedo = false;
-            bool normal = false;
-            bool roughness = false;
-            bool metallic = false;
-            bool ao = false;
+        Model* model = mesh->GetModel();
 
-            MaterialTextures& textures = meshData->GetTextures();
+        glm::mat4 entityMatrix =
+            transform->GetWorldMatrix(*render.ecs);
 
-            if (textures.albedo) {
-                textures.albedo.value().Bind(0);
-                albedo = true;
-            }
-
-            if (textures.normal) {
-                textures.normal.value().Bind(1);
-                normal = true;
-            }
-
-            if (textures.roughness) {
-                textures.roughness.value().Bind(2);
-                roughness = true;
-            }
-
-            if (textures.metallic) {
-                textures.metallic.value().Bind(3);
-                metallic = true;
-            }
-
-            if (textures.ao) {
-                textures.ao.value().Bind(4);
-                ao = true;
-            }
-
-            G_Buffer_Program_->SetUniform("uHasAlbedo", albedo);
-            G_Buffer_Program_->SetUniform("uHasNormal", normal);
-            G_Buffer_Program_->SetUniform("uHasRoughness", roughness);
-            G_Buffer_Program_->SetUniform("uHasMetallic", metallic);
-            G_Buffer_Program_->SetUniform("uHasAO", ao);
-                            
-            G_Buffer_Program_->SetUniform("uDiffuseTexture", 0);
-            G_Buffer_Program_->SetUniform("uNormalTexture", 1);
-            G_Buffer_Program_->SetUniform("uRoughnessTexture", 2);
-            G_Buffer_Program_->SetUniform("uMetallicTexture", 3);
-            G_Buffer_Program_->SetUniform("uAOTexture", 4);
-
-            glEnable(GL_CULL_FACE);
-            glCullFace(GL_BACK);
-            glFrontFace(GL_CCW);
-            glBindVertexArray(meshData->GetVao());
-            glDrawElements(GL_TRIANGLES, meshData->GetCount(), GL_UNSIGNED_INT, nullptr);
-            glBindVertexArray(0);
+        for (size_t root : model->roots)
+        {
+            RenderNode(model, root, entityMatrix);
         }
+        
     }
 }
 
@@ -217,12 +264,14 @@ void DefferedRendering::RenderLights(RenderContex& render)
 
     //Multipass
     glViewport(0, 0, width, height);
-    glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-    glClear(GL_COLOR_BUFFER_BIT);
     glDisable(GL_DEPTH_TEST);
+
+    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);   
+    glClear(GL_COLOR_BUFFER_BIT);           
+
     glEnable(GL_BLEND);
     glBlendEquation(GL_FUNC_ADD);
-    glBlendFunc(GL_ONE, GL_ONE);
+    glBlendFuncSeparate(GL_ONE, GL_ONE, GL_ZERO, GL_ONE);  
    
 
     auto lights_container = render.ecs->GetContainer<LightComponent>();

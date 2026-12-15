@@ -20,6 +20,7 @@ private:
 	void RenderGBuffer(RenderContex& render);
 	void RenderLights(RenderContex& render);
 	void SetLightUniforms(LightComponent* light);
+	void RenderNode(struct Model* model, size_t nodeIndex, const glm::mat4& parentMatrix);
 
 	void RenderSSR(RenderContex& render);
 

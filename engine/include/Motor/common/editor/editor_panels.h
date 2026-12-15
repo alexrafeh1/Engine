@@ -7,6 +7,12 @@ class Window;
 
 #include "Motor/common/components/transform_component.h"
 
+enum class EditorState
+{
+	Edit,
+	Playing,
+	Paused
+};
 
 struct EditorContext
 {
@@ -15,7 +21,14 @@ struct EditorContext
 	Framebuffer& framebuffer_o;
 	Window& window;
 	size_t& selected_entity;
+
+	EditorState& state;
+	bool& showColliders;
+	bool& showGrid;
+	int gizmoOperation = 0;
 };
+
+
 
 
 class IEditorPanels {
@@ -31,6 +44,13 @@ public:
 	virtual void DrawPanel(EditorContext& editor_ctx) override;
 };
 
+class ContentBrowserPanel : public IEditorPanels
+{
+public:
+	virtual void DrawPanel(EditorContext& editor_ctx) override;
+
+};
+
 
 class ViewportPanel : public IEditorPanels {
 public:
@@ -41,5 +61,11 @@ class ComponentsPanel : public IEditorPanels {
 public:
 	virtual void DrawPanel(EditorContext& editor_ctx) override;
 };
+
+class ToolbarPanel : public IEditorPanels {
+public:
+	virtual void DrawPanel(EditorContext& editor_ctx) override;
+};
+
 
 #endif // !__EDITOR_PANELS_H__

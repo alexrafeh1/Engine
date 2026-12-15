@@ -2,17 +2,15 @@
 #include "Motor/common/renderer/forward_renderer.h"
 #include "Motor/common/renderer/shadow_renderer.h"
 #include "Motor/common/renderer/deferred_renderer.h"
-
-#include <imgui.h>
-#include <imgui_impl_glfw.h>
-#include <GLFW/glfw3.h>
-#include "../deps/glm/glm.hpp"
+#include "Motor/common/loaders/mesh_loader.h"
 
 #include <filesystem>
+#include <fstream>
+
 namespace fs = std::filesystem;
 
 Scene::Scene(GLFWwindow* window)
-	: job_system_(std::thread::hardware_concurrency() - 1, window), mesh_manager_(job_system_){
+	: job_system_(std::thread::hardware_concurrency() - 1, window),asset_manager_(job_system_){
 }
 
 void Scene::Start() {
@@ -31,44 +29,103 @@ void Scene::Start() {
 	ecs_.AddComponentType<MaterialComponent>("MaterialComponent");
 	ecs_.AddComponentType<MeshComponent>("MeshComponent");
 	ecs_.AddComponentType<LightComponent>("LightComponent");
-	ecs_.AddComponentType<ScriptingComponent>("ScriptingComponent");
+	ecs_.AddComponentType<RigidBodyComponent>("RigidBodyComponent");
+	ecs_.AddComponentType<ColliderComponent>("ColliderComponent");
 	ecs_.AddComponentType<CameraComponent>("CameraComponent");
 	ecs_.AddComponentType<PostProcessComponent>("PostProcess");
-
 
 	view_port_.Create(1024, 1024, FramebufferTextureType::ViewPort);
 
 	render_.Add(std::make_unique<DefferedRendering>(program_manager_.Get("P_Buffer"), program_manager_.Get("P_Light"), program_manager_.Get("P_SSR"), program_manager_.Get("P_Shadow")));
 	render_.Add(std::make_unique<ForwardRendering>(program_manager_.Get("P_Forward"), program_manager_.Get("P_Shadow")));
 
-
-
 	std::string main_directory = "../data/";
 
-	for (const auto& entry : fs::recursive_directory_iterator(main_directory)) {
-		if (entry.is_regular_file() && (entry.path().extension() == ".obj" || entry.path().extension() == ".glb" || entry.path().extension() == ".gltf" || entry.path().extension() == ".fbx")) {
-			std::string obj_path = entry.path().generic_string();
-			mesh_manager_.LoadAsync(obj_path);
-		}
-	}
+	asset_manager_.Register<Texture>(Texture::LoadTexture);
+	asset_manager_.Register<Model>(MeshLoader::LoadModel);
 
-	scene_serializer_.Load(ecs_, "../data/saves/test.json", mesh_manager_);
+	asset_manager_.LoadDirectory(main_directory);
+
+	e_factory_.Register<Player>("Player");
+
+	ecs_.AddEntity();
+	ecs_.AddEntity();
+	ecs_.AddEntity();
+
+	Deserialize();
+
+	for (auto& e : entities_) {
+		e->Init();
+	}
 }
 
 
-void Scene::Update(float dt) {
-	scripting_system_.Update(ecs_.GetContainer<ScriptingComponent>(), dt);
+void Scene::Serialize()
+{
+	nlohmann::json json;
 
-	auto mesh_cont = ecs_.GetContainer<MeshComponent>();
+	json["entities"] = nlohmann::json::array();
 
-	for (auto mesh_it = mesh_cont.begin(); mesh_it != mesh_cont.end(); ++mesh_it) {
-		if (!*mesh_it)continue;
-		MeshComponent* m = *mesh_it;
-		m->Update();
+	for (auto& e : entities_) {
+
+		nlohmann::json entityJson;
+
+		entityJson["type"] = e->GetName();
+		entityJson["id"] = e->GetId();
+
+		ecs_.SerializeComponents(entityJson, e->GetId());
+
+		json["entities"].push_back(entityJson);
 	}
 
+	std::ofstream file("scene.json");
+
+	if (file.is_open()) {
+		file << json.dump(4);
+	}
+}
+
+
+void Scene::Deserialize(){
+		
+	std::ifstream file("scene.json");
+
+		if (!file.is_open())
+			return;
+
+		nlohmann::json json;
+		
+		try
+		{
+			file >> json;
+		}
+		catch (const nlohmann::json::parse_error&)
+		{
+			return;
+		}
+
+		for (const auto& entityJson : json["entities"]) {
+
+			std::string type = entityJson.at("type");
+			size_t id = entityJson.at("id");
+
+			
+			CreateObjectWithId(type, id);
+
+			DeserializeContext context{
+				.assetManager = asset_manager_,
+				.ecs = ecs_,
+			};
+
+			ecs_.DeserializeComponents(entityJson, id,context);
+		}
+}
+
+
+
+void Scene::Update(float dt) {
 	if (Input::IsKeyDown(Key::F4)) {
-		scene_serializer_.Save(ecs_, "../data/saves/test.json");
+		Serialize();
 	}
 
 	if (Input::IsKeyDown(Key::W)) {
@@ -95,7 +152,23 @@ void Scene::Update(float dt) {
 		camera.MoveVertical(-10.0f * dt);
 	}
 
+	auto mesh_cont = ecs_.GetContainer<MeshComponent>();
 
+	for (auto mesh_it = mesh_cont.begin(); mesh_it != mesh_cont.end(); ++mesh_it) {
+		if (!*mesh_it)continue;
+		MeshComponent* m = *mesh_it;
+		m->Update();
+	}
+
+	if (pause_)return;
+
+
+	phy_system_.Update(ecs_.GetContainer<RigidBodyComponent>(), ecs_.GetContainer<ColliderComponent>(), ecs_.GetContainer<TransformComponent>(), dt);
+
+
+	for (auto& e : entities_) {
+		e->Update(dt);
+	}
 
 }
 
@@ -115,3 +188,6 @@ Framebuffer& Scene::Render() {
 
 	return view_port_;
 }
+
+
+

@@ -5,7 +5,6 @@
 #include "../deps/glm/gtc/matrix_transform.hpp"
 #include "../deps/glm/gtc/constants.hpp"
 #include <vector>
-#include <sol/sol.hpp>
 #include <nlohmann/json.hpp>
 
 static constexpr size_t INVALID_ENTITY = std::numeric_limits<size_t>::max();
@@ -37,7 +36,6 @@ public:
 	void SetPosition(const glm::vec3& position) { position_ = position; }
 	void SetRotation(const glm::vec3& rotation) { rotation_ = rotation; }
 
-	void BindLua(sol::state& lua);
 
 	void Serialize(nlohmann::json& json);
 	void Deserialize(const nlohmann::json& json,struct DeserializeContext& context);

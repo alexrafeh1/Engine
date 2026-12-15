@@ -3,9 +3,12 @@
 
 #include "Motor/common/dev/frame_buffer.h"
 
-#include <imgui.h>
-#include <imgui_impl_glfw.h>
-#include <imgui_impl_opengl3.h>
+#include "../deps/imgui/imgui.h"
+#include "../deps/imgui/backends/imgui_impl_glfw.h"
+#include "../deps/imgui/backends/imgui_impl_opengl3.h"
+
+#include <ImGuizmo.h>
+
 
 #include "Motor/common/editor/editor_panels.h"
 

@@ -4,7 +4,6 @@
 
 #include <../deps/glm/glm.hpp>
 #include <../deps/glm/gtc/matrix_transform.hpp>
-#include <sol/sol.hpp>
 #include <nlohmann/json.hpp>
 
 
@@ -17,7 +16,6 @@ public:
 
     glm::mat4 GetProjectionMatrix() const;
 
-    void BindLua(sol::state& lua);
 
     void Serialize(nlohmann::json& json);
     void Deserialize(const nlohmann::json& json, struct DeserializeContext& context);

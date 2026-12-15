@@ -7,78 +7,112 @@
 #include "../deps/glm/glm.hpp"
 #include <vector>
 #include "Motor/common/dev/texture.h"
+#include <future>
 
 
+
+
+struct Vertex {
+	glm::vec3 position;
+	glm::vec3 normal;
+	glm::vec2 uv;
+	glm::vec4 tangent;
+};
+
+
+struct StaticMesh{
+	std::vector<Vertex> veretex;
+	std::vector<uint32_t> index;
+};
 
 struct MaterialTextures
 {
-	std::optional<Texture> albedo;
-	std::optional<Texture> normal;
-	std::optional<Texture> roughness;
-	std::optional<Texture> metallic;
-	std::optional<Texture> ao;
+	std::shared_future<std::shared_ptr<Texture>> albedo;
+	std::shared_future<std::shared_ptr<Texture>> normal;
+	std::shared_future<std::shared_ptr<Texture>> roughness;
+	std::shared_future<std::shared_ptr<Texture>> metallic;
+	std::shared_future<std::shared_ptr<Texture>> ao;
 };
 
-struct Vertex
+struct Material
 {
-	glm::vec3 position;
-	glm::vec3 normals;
-	glm::vec2 uv;
-	glm::vec3 tangent;
+	int32_t albedo = -1;
+	int32_t normal = -1;
+	int32_t metallicRoughness = -1;
+	int32_t ao = -1;
+	int32_t emissive = -1;
 
-	Vertex(glm::vec3 p = {1.0f,1.0f,1.0f}, glm::vec3 n = {1.0f,1.0f,1.0f}, glm::vec2 u = {1.0f,1.0f}, glm::vec3 c = {1.0f,1.0f,1.0f}) {
-		position = p;
-		normals = n;
-		uv = u;
-		tangent = c;
-	}
+	glm::vec4 baseColorFactor{ 1.0f };
+	float metallicFactor = 1.0f;
+	float roughnessFactor = 1.0f;
 };
 
-using VertexList = std::vector<Vertex>;
-using IndexList = std::vector<uint32_t>;
 
-struct MeshSource
-{
-	VertexList vertices;
-	IndexList indices;
-	MaterialTextures textures;
+struct CPUSubMesh {
+	StaticMesh mesh;
+	int32_t material_id;
 };
 
-class MeshData {
-public:
-	MeshData();
-	~MeshData();
-
-	MeshData(const MeshData& other) = delete;
-	MeshData& operator=(const MeshData& other) = delete;
-
-	MeshData(MeshData&& other)noexcept;
-	MeshData& operator=(MeshData&& other)noexcept;
-
-	static std::optional<MeshData> CreateMesh(MeshSource& source);
-	void CreateVAO();
-
-	unsigned int& GetVao() {
-		return VAO_;
-	}
-
-	void Bind() {
-		glBindVertexArray(VAO_);
-	}
-
-	GLsizei GetCount() {
-		return vertex_count_;
-	}
-
-	MaterialTextures& GetTextures() {
-		return textures_;
-	}
-
-	std::unique_ptr<Buffer> buffer_;
+struct GPUSubMesh {
 	unsigned int VAO_;
-	GLsizei vertex_count_;
-	MaterialTextures textures_;
-private:
+	std::unique_ptr<Buffer> buffer_;
+	int32_t material_id;
+	GLsizei index_count_;
+
+	GPUSubMesh() = default;
+
+	GPUSubMesh(const GPUSubMesh&) = delete;
+	GPUSubMesh& operator=(const GPUSubMesh&) = delete;
+
+	GPUSubMesh(GPUSubMesh&&) noexcept = default;
+	GPUSubMesh& operator=(GPUSubMesh&&) noexcept = default;
 };
+
+struct Hierarchy {
+	size_t id;
+	int32_t meshIndex = -1;
+	int32_t parentIndex = -1;
+	glm::mat4 localMatrix{ 1.0f };
+	std::vector<size_t> children;
+};
+
+
+struct Mesh {
+	std::vector<GPUSubMesh> meshes;
+	std::string name;
+
+	Mesh() = default;
+
+	Mesh(const Mesh&) = delete;
+	Mesh& operator=(const Mesh&) = delete;
+
+	Mesh(Mesh&&) noexcept = default;
+	Mesh& operator=(Mesh&&) noexcept = default;
+};
+
+struct Model {
+	std::vector<Mesh> mesh;
+	std::vector<Material> material;
+	std::vector<std::optional<Texture>> images;
+	std::vector<Hierarchy> hierarchy;
+	std::vector<size_t> roots;
+	std::string path;
+
+	Model() = default;
+
+	Model(const Model&) = delete;
+	Model& operator=(const Model&) = delete;
+
+	Model(Model&&)  noexcept = default;
+	Model& operator=(Model&&) noexcept = default;
+};
+
+class LoadToGpu {
+public:
+	static std::optional<GPUSubMesh> CreateMesh(std::optional<CPUSubMesh>& source);
+	static void BindToVao(GPUSubMesh& mesh);
+
+};
+
 
 #endif // !__MESH_DATA_H__

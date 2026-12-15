@@ -51,8 +51,7 @@ std::vector<RenderFromDistance> ForwardRendering::GetGeometry(RenderContex& rend
         MaterialComponent* material = *materialIt;
         MeshComponent* mesh = *meshIt;
 
-        if (!mesh->HasModel())continue;
-        if (material->GetColor().w == 1.0f)continue;
+        if (!mesh->IsValid())continue;
 
         glm::mat4 world = transform->GetWorldMatrix(*render.ecs);
         glm::vec3 position = glm::vec3(world[3]);
@@ -68,6 +67,97 @@ std::vector<RenderFromDistance> ForwardRendering::GetGeometry(RenderContex& rend
     }
 
     return geometry_v;
+}
+
+
+void ForwardRendering::RenderNode(Model* model, size_t nodeIndex, const glm::mat4& parentMatrix)
+{
+    const Hierarchy& node = model->hierarchy[nodeIndex];
+
+    glm::mat4 globalMatrix = parentMatrix * node.localMatrix;
+
+    if (node.meshIndex >= 0)
+    {
+        const Mesh& mesh = model->mesh[node.meshIndex];
+
+        glm::mat4 finalMatrix = globalMatrix;
+
+        lights_program_->SetUniform("uModel", finalMatrix);
+
+        for (const auto& m : mesh.meshes)
+        {
+
+            bool albedo = false;
+            bool normal = false;
+            bool roughness = false;
+            bool metallic = false;
+            bool emisive = false;
+            bool ao = false;
+
+            if (m.material_id >= 0 && static_cast<size_t>(m.material_id) < model->material.size()) {
+                Material* mat = &model->material[m.material_id];
+
+                if (mat->baseColorFactor.w == 1.0f)continue;
+
+                lights_program_->SetUniform("uColor", mat->baseColorFactor);
+
+                if (mat->albedo >= 0 && model->images[mat->albedo]) {
+                    model->images[mat->albedo]->Bind(0);
+                    albedo = true;
+                }
+
+                if (mat->normal >= 0 && model->images[mat->normal]) {
+                    model->images[mat->normal]->Bind(1);
+                    normal = true;
+                }
+
+                if (mat->metallicRoughness >= 0 && model->images[mat->metallicRoughness]) {
+                    model->images[mat->metallicRoughness]->Bind(2);
+                    roughness = true;
+                    metallic = true;
+                }
+
+                if (mat->emissive >= 0 && model->images[mat->emissive]) {
+                    model->images[mat->emissive]->Bind(3);
+                    emisive = true;
+                }
+
+
+                if (mat->ao >= 0 && model->images[mat->ao]) {
+                    model->images[mat->ao]->Bind(4);
+                    ao = true;
+                }
+
+            }
+
+
+            lights_program_->SetUniform("uHasAlbedo", albedo);
+            lights_program_->SetUniform("uHasNormal", normal);
+            lights_program_->SetUniform("uHasRoughness", roughness);
+            lights_program_->SetUniform("uHasMetallic", metallic);
+            lights_program_->SetUniform("uHasEmissive", emisive);
+            lights_program_->SetUniform("uHasAO", ao);
+
+            lights_program_->SetUniform("uDiffuseTexture", 0);
+            lights_program_->SetUniform("uNormalTexture", 1);
+            lights_program_->SetUniform("uRoughnessTexture", 2);
+            lights_program_->SetUniform("uMetallicTexture", 2);
+            lights_program_->SetUniform("uEmissiveTexture", 3);
+            lights_program_->SetUniform("uAOTexture", 4);
+
+            glEnable(GL_CULL_FACE);
+            glCullFace(GL_BACK);
+             glFrontFace(GL_CCW);
+            glBindVertexArray(m.VAO_);
+            glDrawElements(GL_TRIANGLES, m.index_count_, GL_UNSIGNED_INT, nullptr);
+            glBindVertexArray(0);
+        }
+    }
+
+    for (size_t child : node.children)
+    {
+        RenderNode(model, child, globalMatrix);
+    }
 }
 
 void ForwardRendering::RenderGeometry(RenderContex& render)
@@ -100,39 +190,18 @@ void ForwardRendering::RenderGeometry(RenderContex& render)
         LightComponent* light = *lightIt;
         TransformComponent* light_transform = *light_transformIt;
 
-        shadow_buffer_->Bind();
-        glEnable(GL_DEPTH_TEST);
-        glDepthFunc(GL_LESS);
-        glDepthMask(GL_TRUE);
-
-        glClearDepth(1.0);
-        glClear(GL_DEPTH_BUFFER_BIT);
-
-        glDisable(GL_CULL_FACE);
-        glm::mat4 light_matrix = shadow_render_->RenderShadowInfo(render, light, light_transform);
-
-        glEnable(GL_CULL_FACE);
-        glCullFace(GL_BACK);
-        shadow_buffer_->Unbind();
-
         lights_program_->UseProgram();
 
         glViewport(0, 0, width, height);
-
+        glEnable(GL_CULL_FACE);
+        glCullFace(GL_BACK);
         glEnable(GL_DEPTH_TEST);
-        glDepthFunc(GL_LESS);
-        glDepthMask(GL_FALSE);
-
         glEnable(GL_BLEND);
-        glBlendEquation(GL_FUNC_ADD);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        glDepthMask(GL_FALSE);
 
         lights_program_->SetUniform("uFirstLight", first_light);
 
-        //Shadow Info
-        glBindTextureUnit(5, shadow_buffer_->GetDepthTexture());
-        lights_program_->SetUniform("gShadow", 5);
-        lights_program_->SetUniform("uLightSpaceMatrix", light_matrix);
 
     for (auto& g : geomety_v) {
 
@@ -140,16 +209,14 @@ void ForwardRendering::RenderGeometry(RenderContex& render)
         MaterialComponent* material = g.material;
         MeshComponent* mesh = g.mesh;
 
-        if (!mesh->HasModel())continue;
+        if (!mesh->IsValid())continue;
 
-        if (material->GetColor().w == 1.0f)continue;
 
             float aspect = static_cast<float>(width) / static_cast<float>(height);
             lights_program_->SetUniform("uModel", transform->GetWorldMatrix(*render.ecs));
             lights_program_->SetUniform("uView", render.cam.GetViewMatrix());
 
             lights_program_->SetUniform("uProjection", render.cam.GetProjectionMatrix(aspect));
-            lights_program_->SetUniform("uColor", material->GetColor());
             lights_program_->SetUniform("uRoughness", material->GetRoughness());
             lights_program_->SetUniform("uMetallic", material->GetMetallic());
             lights_program_->SetUniform("uAO", material->GetAO());
@@ -160,60 +227,16 @@ void ForwardRendering::RenderGeometry(RenderContex& render)
             glm::vec3 position = glm::vec3(world[3]);
 
             lights_program_->SetUniform("light_pos", position);
+            Model* model = mesh->GetModel();
 
-            for (const auto& meshData : mesh->GetMeshes()) {
-                bool albedo = false;
-                bool normal = false;
-                bool roughness = false;
-                bool metallic = false;
-                bool ao = false;
+            glm::mat4 entityMatrix = transform->GetWorldMatrix(*render.ecs);
 
-                //Material info
-                MaterialTextures& textures = meshData->GetTextures();
-
-                if (textures.albedo) {
-                    textures.albedo.value().Bind(0);
-                    albedo = true;
-                }
-
-                if (textures.normal) {
-                    textures.normal.value().Bind(1);
-                    normal = true;
-                }
-
-                if (textures.roughness) {
-                    textures.roughness.value().Bind(2);
-                    roughness = true;
-                }
-
-                if (textures.metallic) {
-                    textures.metallic.value().Bind(3);
-                    metallic = true;
-                }
-
-                if (textures.ao) {
-                    textures.ao.value().Bind(4);
-                    ao = true;
-                }
-
-                lights_program_->SetUniform("uHasAlbedo", albedo);
-                lights_program_->SetUniform("uHasNormal", normal);
-                lights_program_->SetUniform("uHasRoughness", roughness);
-                lights_program_->SetUniform("uHasMetallic", metallic);
-                lights_program_->SetUniform("uHasAO", ao);
-
-                lights_program_->SetUniform("uDiffuseTexture", 0);
-                lights_program_->SetUniform("uNormalTexture", 1);
-                lights_program_->SetUniform("uRoughnessTexture", 2);
-                lights_program_->SetUniform("uMetallicTexture", 3);
-                lights_program_->SetUniform("uAOTexture", 4);
-
-                glEnable(GL_CULL_FACE);
-                glCullFace(GL_BACK);
-                glBindVertexArray(meshData->GetVao());
-                glDrawElements(GL_TRIANGLES, meshData->GetCount(), GL_UNSIGNED_INT, nullptr);
-                glBindVertexArray(0);
+            for (size_t root : model->roots)
+            {
+                RenderNode(model, root, entityMatrix);
             }
+
+
         }
         first_light = false;
     }

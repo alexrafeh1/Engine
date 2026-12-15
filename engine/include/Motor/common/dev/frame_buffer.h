@@ -3,7 +3,7 @@
 
 
 #include <glad/gl.h>
-#include "../glm/glm.hpp"
+#include "../deps/glm/glm.hpp"
 
 enum class FramebufferTextureType
 {

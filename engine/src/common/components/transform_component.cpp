@@ -76,37 +76,6 @@ glm::mat4 TransformComponent::GetWorldMatrix(ECSManager& ecs)
     return parentTransform->GetWorldMatrix(ecs) * local;
 }
 
-void TransformComponent::BindLua(sol::state& lua)
-{
-    lua["transform"] = this;
-
-    lua.new_usertype<glm::vec3>(
-        "Vec3",
-        "x", &glm::vec3::x,
-        "y", &glm::vec3::y,
-        "z", &glm::vec3::z
-    );
-
-    lua.new_usertype<TransformComponent>(
-        "TransformComponent",
-
-        "position", sol::property([](TransformComponent& transform) -> glm::vec3& {
-            return transform.GetPosition();
-            }
-        ),
-
-        "rotation", sol::property([](TransformComponent& transform) -> glm::vec3& {
-            return transform.GetRotation();
-            }
-        ),
-
-        "scale", sol::property([](TransformComponent& transform) -> glm::vec3& {
-            return transform.GetScale();
-            }
-        )
-    );
-
-}
 
 
 void TransformComponent::Serialize(nlohmann::json& json) {

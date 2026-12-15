@@ -1,153 +1,337 @@
 #include "Motor/common/loaders/mesh_loader.h"
-#include <assimp/Importer.hpp>
-#include <assimp/scene.h>
-#include <assimp/postprocess.h>
-#include <iostream>
 #include <filesystem>
-#include <GLFW/glfw3.h>
+#include <fastgltf/tools.hpp>
+#include <iostream>
 
 
-ModelSource MeshLoader::LoadMesh(const std::string& path)
+std::optional<Model> MeshLoader::LoadModel(std::string_view path)
 {
-    ModelSource meshes;
-    meshes.path = path;
+    Model content;
+    content.path = std::string(path);
 
-    Assimp::Importer importer;
-
-    const aiScene* scene = importer.ReadFile(
-        path,
-        aiProcess_Triangulate |
-        aiProcess_GenSmoothNormals |
-        aiProcess_FlipUVs
+    fastgltf::Parser parser(
+        fastgltf::Extensions::KHR_materials_transmission |
+        fastgltf::Extensions::KHR_materials_volume |
+        fastgltf::Extensions::KHR_materials_ior |
+        fastgltf::Extensions::KHR_materials_clearcoat |
+        fastgltf::Extensions::KHR_materials_sheen |
+        fastgltf::Extensions::KHR_materials_specular |
+        fastgltf::Extensions::KHR_materials_emissive_strength |
+        fastgltf::Extensions::KHR_materials_pbrSpecularGlossiness
     );
 
-    if (!scene ||
-        scene->mFlags & AI_SCENE_FLAGS_INCOMPLETE ||
-        !scene->mRootNode)
+    std::filesystem::path filePath = std::filesystem::absolute(std::filesystem::path(path));
+    std::filesystem::path directory = filePath.parent_path();
+    directory = directory.lexically_normal();
+
+    auto data = fastgltf::GltfDataBuffer::FromPath(filePath);
+
+    if (data.error() != fastgltf::Error::None)
+        return std::nullopt;
+
+    auto asset = parser.loadGltf(
+        data.get(),
+        directory,
+        fastgltf::Options::LoadExternalBuffers 
+    );
+
+    if (asset.error() != fastgltf::Error::None)
     {
-        return {};
+        std::cerr << fastgltf::getErrorMessage(asset.error()) << '\n';
+        return std::nullopt;
     }
 
-    ProcessNode(scene->mRootNode,scene,meshes.meshes,path);
+    if (data.error() != fastgltf::Error::None)
+        return std::nullopt;
+    
 
-    return meshes;
+    const auto& gltf = asset.get();
+
+
+    content.images.resize(gltf.images.size());
+
+    for (size_t i = 0; i < gltf.images.size(); ++i)
+    {
+        const auto& sourceImage = gltf.images[i];
+
+        if (const auto* imageData =
+            std::get_if<fastgltf::sources::URI>(&sourceImage.data))
+        {
+            std::filesystem::path imagePath =
+                imageData->uri->fspath();
+
+            if (imagePath.is_relative())
+                imagePath = directory / imagePath;
+
+            imagePath = std::filesystem::absolute(imagePath).lexically_normal();
+
+            content.images[i] = Texture::LoadTexture(imagePath.string());
+
+        }
+    }
+
+    content.material.resize(gltf.materials.size());
+
+    for (size_t i = 0; i < gltf.materials.size(); ++i)
+    {
+        const auto& sourceMaterial = gltf.materials[i];
+        auto& material = content.material[i];
+
+        const auto& pbr = sourceMaterial.pbrData;
+
+        material.baseColorFactor = glm::vec4(
+            pbr.baseColorFactor[0],
+            pbr.baseColorFactor[1],
+            pbr.baseColorFactor[2],
+            pbr.baseColorFactor[3]
+        );
+
+        material.metallicFactor = pbr.metallicFactor;
+        material.roughnessFactor = pbr.roughnessFactor;
+
+        // Albedo
+        if (pbr.baseColorTexture.has_value())
+        {
+            size_t textureIndex = pbr.baseColorTexture->textureIndex;
+
+            const auto& texture = gltf.textures[textureIndex];
+
+            if (texture.imageIndex.has_value())
+                material.albedo = static_cast<int32_t>(*texture.imageIndex);
+        }
+
+        // Normal
+        if (sourceMaterial.normalTexture.has_value())
+        {
+            size_t textureIndex =
+                sourceMaterial.normalTexture->textureIndex;
+
+            const auto& texture = gltf.textures[textureIndex];
+
+            if (texture.imageIndex.has_value())
+                material.normal = static_cast<int32_t>(*texture.imageIndex);
+        }
+
+        // Metallic / Roughness
+        if (pbr.metallicRoughnessTexture.has_value())
+        {
+            size_t textureIndex =
+                pbr.metallicRoughnessTexture->textureIndex;
+
+            const auto& texture = gltf.textures[textureIndex];
+
+            if (texture.imageIndex.has_value())
+                material.metallicRoughness = static_cast<int32_t>(*texture.imageIndex);
+        }
+
+        // Occlusion
+        if (sourceMaterial.occlusionTexture.has_value())
+        {
+            size_t textureIndex =
+                sourceMaterial.occlusionTexture->textureIndex;
+
+            const auto& texture = gltf.textures[textureIndex];
+
+            if (texture.imageIndex.has_value()) material.ao = static_cast<int32_t>(*texture.imageIndex);
+        }
+
+        // Emissive
+        if (sourceMaterial.emissiveTexture.has_value())
+        {
+            size_t textureIndex = sourceMaterial.emissiveTexture->textureIndex;
+
+            const auto& texture = gltf.textures[textureIndex];
+
+            if (texture.imageIndex.has_value())
+                material.emissive = static_cast<int32_t>(*texture.imageIndex);
+        }
+    }
+
+
+
+    content.mesh.resize(gltf.meshes.size());
+
+    for (size_t i = 0; i < gltf.meshes.size(); ++i)
+    {
+        const auto& sourceMesh = gltf.meshes[i];
+        Mesh& mesh = content.mesh[i];
+
+        for (const auto& sourcePrimitive : sourceMesh.primitives)
+        {
+            auto cpuSubmesh = LoadSubMesh(gltf, sourcePrimitive);
+
+            if (!cpuSubmesh)
+                continue;
+
+            auto gpuSubmesh = LoadToGpu::CreateMesh(cpuSubmesh);
+
+            if (gpuSubmesh)
+                mesh.meshes.push_back(std::move(*gpuSubmesh));
+        }
+    }
+
+
+    content.hierarchy.resize(gltf.nodes.size());
+
+    for (size_t i = 0; i < gltf.nodes.size(); ++i)
+    {
+        const auto& sourceNode = gltf.nodes[i];
+
+        Hierarchy& hierarchy = content.hierarchy[i];
+
+        hierarchy.id = i;
+
+        // Guardar la transformación local del nodo.
+        const auto matrix = fastgltf::getTransformMatrix(sourceNode);
+
+        for (size_t column = 0; column < 4; ++column)
+        {
+            for (size_t row = 0; row < 4; ++row)
+            {
+                hierarchy.localMatrix[column][row] =
+                    static_cast<float>(matrix[column][row]);
+            }
+        }
+
+        // Asociar el nodo con su mesh.
+        if (sourceNode.meshIndex.has_value())
+        {
+            const size_t meshIndex = *sourceNode.meshIndex;
+
+            if (meshIndex < content.mesh.size())
+            {
+                hierarchy.meshIndex =
+                    static_cast<int32_t>(meshIndex);
+            }
+        }
+
+   
+
+        // Guardar los hijos.
+        for (size_t child : sourceNode.children)
+        {
+            hierarchy.children.push_back(child);
+
+            if (child < content.hierarchy.size())
+            {
+                content.hierarchy[child].parentIndex =
+                    static_cast<int32_t>(i);
+            }
+        }
+    }
+
+    // Identificar los nodos raíz.
+    for (size_t i = 0; i < content.hierarchy.size(); ++i)
+    {
+        if (content.hierarchy[i].parentIndex == -1)
+            content.roots.push_back(i);
+    }
+
+
+    return content;
+
 }
 
-
-void MeshLoader::ProcessNode(aiNode* node, const aiScene* scene, std::vector<MeshSource>& meshes, const std::string& path)
+std::optional<CPUSubMesh> MeshLoader::LoadSubMesh(const fastgltf::Asset& asset, const fastgltf::Primitive& source)
 {
-    for (unsigned int i = 0; i < node->mNumMeshes; ++i)
+
+    CPUSubMesh submesh;
+
+    auto position = source.findAttribute("POSITION");
+
+    if (position == source.attributes.end())
     {
-        aiMesh* mesh = scene->mMeshes[node->mMeshes[i]];
-        meshes.push_back(ProcessMesh(mesh,scene,path));
+       return std::nullopt;
     }
 
-    for (unsigned int i = 0; i < node->mNumChildren; ++i)
-    {
-        ProcessNode(node->mChildren[i], scene, meshes,path);
-    }
-}
+    const auto& positionAccessor = asset.accessors[position->accessorIndex];
 
-MeshSource MeshLoader::ProcessMesh(struct aiMesh* mesh, const aiScene* scene, const std::string& path) {
-    MeshSource result;
+    const size_t vertexCount = positionAccessor.count;
 
-    result.vertices.reserve(mesh->mNumVertices);
+    submesh.mesh.veretex.resize(vertexCount);
 
-    for (unsigned int i = 0; i < mesh->mNumVertices; ++i)
-    {
-        Vertex vertex{};
-
-        // Position
-        vertex.position = {
-            mesh->mVertices[i].x,
-            mesh->mVertices[i].y,
-            mesh->mVertices[i].z
-        };
-
-        // Normals
-        if (mesh->HasNormals())
+    // POSITION
+    fastgltf::iterateAccessorWithIndex<glm::vec3>(
+        asset,
+        positionAccessor,
+        [&](glm::vec3 value, size_t index)
         {
-            vertex.normals = {
-                mesh->mNormals[i].x,
-                mesh->mNormals[i].y,
-                mesh->mNormals[i].z
-            };
+            submesh.mesh.veretex[index].position = value;
         }
+    );
 
-        // UVs
-        if (mesh->mTextureCoords[0])
-        {
-            vertex.uv = {
-                mesh->mTextureCoords[0][i].x,
-                mesh->mTextureCoords[0][i].y
-            };
-        }
+    // NORMAL
+    auto normal = source.findAttribute("NORMAL");
 
-        vertex.tangent = { 1.0f, 1.0f, 1.0f };
-
-        result.vertices.push_back(vertex);
-    }
-
-
-    for (unsigned int i = 0; i < mesh->mNumFaces; ++i)
+    if (normal != source.attributes.end())
     {
-        const aiFace& face = mesh->mFaces[i];
+        const auto& accessor =
+            asset.accessors[normal->accessorIndex];
 
-        for (unsigned int j = 0; j < face.mNumIndices; ++j)
-        {
-            result.indices.push_back( face.mIndices[j] );
-        }
+        fastgltf::iterateAccessorWithIndex<glm::vec3>(asset,accessor,
+            [&](glm::vec3 value, size_t index)
+            {
+                submesh.mesh.veretex[index].normal = value;
+            }
+        );
     }
 
-   aiMaterial* mat = scene->mMaterials[mesh->mMaterialIndex];
-   aiString texturePath;
+    // UV
+    auto uv = source.findAttribute("TEXCOORD_0");
 
-   std::filesystem::path modelDirectory = std::filesystem::path(path).parent_path();
+    if (uv != source.attributes.end())
+    {
+        const auto& accessor = asset.accessors[uv->accessorIndex];
 
-   auto texture_fun = [&](aiTextureType type) -> std::optional<Texture> {
-       aiString texturePath;
+        fastgltf::iterateAccessorWithIndex<glm::vec2>(asset,accessor,
+            [&](glm::vec2 value, size_t index)
+            {
+                submesh.mesh.veretex[index].uv = value;
+            }
+        );
+    }
 
-       if (mat->GetTexture(type, 0, &texturePath) != AI_SUCCESS)
-           return std::nullopt;
+    // TANGENT
+    auto tangent = source.findAttribute("TANGENT");
 
-       std::string filename = texturePath.C_Str();
+    if (tangent != source.attributes.end())
+    {
+        const auto& accessor = asset.accessors[tangent->accessorIndex];
 
-       if (!filename.empty() && filename[0] == '*') {
-           const aiTexture* embedded =
-               scene->GetEmbeddedTexture(filename.c_str());
+        fastgltf::iterateAccessorWithIndex<glm::vec4>( asset,accessor,
+            [&](glm::vec4 value, size_t index)
+            {
+                submesh.mesh.veretex[index].tangent = value;
+            }
+        );
+    }
 
-           return Texture::LoadEmbeddedTexture(embedded);
-       }
+    // INDEX
+    if (source.indicesAccessor.has_value())
+    {
+        const auto& accessor =  asset.accessors[*source.indicesAccessor];
 
-       std::filesystem::path textureFile(filename);
+        submesh.mesh.index.resize(accessor.count);
 
-       if (!textureFile.is_absolute())
-           textureFile = modelDirectory / textureFile;
+        fastgltf::iterateAccessorWithIndex<uint32_t>( asset,accessor,
+            [&](uint32_t value, size_t index)
+            {
+                submesh.mesh.index[index] = value;
+            }
+        );
+    }else{
+        submesh.mesh.index.resize(vertexCount);
 
-       textureFile = std::filesystem::absolute(textureFile).lexically_normal();
+        for (uint32_t i = 0; i < vertexCount; ++i)
+            submesh.mesh.index[i] = i;
+    }
 
-       if (!std::filesystem::exists(textureFile)) {
-           std::cerr << "Texture not found: "
-               << textureFile.string() << '\n';
-           return std::nullopt;
-       }
+    if (source.materialIndex.has_value()){
+        submesh.material_id = static_cast<uint32_t>(*source.materialIndex);
+    }
+    else {
+        submesh.material_id = -1;
+    }
 
-       return Texture::LoadTexture(textureFile.string());
-       };
-
-   auto albedo = texture_fun(aiTextureType_BASE_COLOR);
-
-   if (albedo) {
-      result.textures.albedo = std::move(albedo);
-   }
-   else {
-       result.textures.albedo = texture_fun(aiTextureType_DIFFUSE);
-   }
-
-   result.textures.normal = texture_fun(aiTextureType_NORMALS);
-   result.textures.roughness = texture_fun(aiTextureType_DIFFUSE_ROUGHNESS);
-   result.textures.metallic = texture_fun(aiTextureType_METALNESS);
-   result.textures.ao = texture_fun(aiTextureType_AMBIENT_OCCLUSION);
-
-   return result;
+    return submesh;
 }

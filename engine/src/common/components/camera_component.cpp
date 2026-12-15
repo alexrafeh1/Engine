@@ -4,9 +4,7 @@ glm::mat4 CameraComponent::GetProjectionMatrix() const {
     return glm::perspective(glm::radians(fov_), aspect_, near_plane_, far_plane_);
 }
 
-void CameraComponent::BindLua(sol::state& lua) {
-    lua["camera"] = this;
-}
+
 
 void CameraComponent::Serialize(nlohmann::json& json) {
    json["CameraComponent"]["Fov"] = fov_;

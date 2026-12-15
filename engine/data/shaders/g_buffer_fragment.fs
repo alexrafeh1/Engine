@@ -9,13 +9,16 @@ uniform sampler2D uDiffuseTexture;
 uniform sampler2D uNormalTexture;
 uniform sampler2D uRoughnessTexture;
 uniform sampler2D uMetallicTexture;
+uniform sampler2D uEmissiveTexture;
 uniform sampler2D uAOTexture;
+
 
 uniform int uHasAlbedo;
 uniform int uHasNormal;
 uniform int uHasRoughness;
 uniform int uHasMetallic;
 uniform int uHasAO;
+uniform int uHasEmissive;
 
 
 //Color
@@ -26,22 +29,50 @@ uniform float uAO;
 
 in vec3 Normal;
 in vec2 UV;
+in vec3 Tangent;
+in vec3 Bitangent;
 
-void main(){
+void main()
+{
+    vec4 albedo = uColor;
 
-    gAlbedo = texture(uDiffuseTexture ,UV) * uColor;
-    gNormalRoughness = vec4(normalize(Normal),uRoughness);
-    gMaterial = vec2(uMetallic,uAO);
+    if (uHasAlbedo == 1)
+        albedo *= texture(uDiffuseTexture, UV);
 
-    if(uHasRoughness == 1){
-        gNormalRoughness.a = texture(uRoughnessTexture,UV).r;
+    vec3 normal = normalize(Normal);
+
+
+    if (uHasNormal == 1)
+    {
+        vec3 normalMap = texture(uNormalTexture, UV).rgb;
+        normalMap = normalize(normalMap * 2.0 - 1.0);
+
+        mat3 TBN = mat3(
+            normalize(Tangent),
+            normalize(Bitangent),
+            normalize(Normal)
+        );
+
+        normal = normalize(TBN * normalMap);
     }
-    if(uHasMetallic == 1){
-        gMaterial.r = texture(uMetallicTexture,UV).r;
-    }
-    if(uHasAO == 1){
-        gMaterial.g = texture(uAOTexture,UV).r;
-    }
 
+    float roughness = 0.2;
+    float metallic = 0.3;
+    float ao = 1.0;
+
+     if (uHasRoughness == 1)
+         roughness = texture(uRoughnessTexture, UV).g;
+
+     if (uHasMetallic == 1)
+         metallic = texture(uMetallicTexture, UV).b;
+
+     if (uHasAO == 1)
+        ao = texture(uAOTexture, UV).r;
+
+    gAlbedo = albedo;
+    gNormalRoughness = vec4(normal, roughness);
+    gMaterial = vec2(metallic, ao);
+
+    
 }
 

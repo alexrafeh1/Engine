@@ -168,10 +168,10 @@ void main(){
     vec3 kD = (vec3(1.0) - F) * (1.0 - metallic);
     vec3 Lo = (kD * albedo / PI + specular) * radiance * NdotL;
 
-    vec3 color = Lo;
+    vec3 color = Lo ;
     if(uFirstPass == 1){
       vec3 ambient = vec3(0.03) * albedo * ao;
-      color = ambient + Lo;
+      color = ambient + Lo ;
       color = color / (color + vec3(1.0));
       color = pow(color, vec3(1.0/2.2));
     }
