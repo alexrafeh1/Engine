@@ -1,11 +1,13 @@
 #include "Motor/common/scene/scene.h"
-#include "Motor/common/renderer/forward_renderer.h"
 #include "Motor/common/renderer/shadow_renderer.h"
-#include "Motor/common/renderer/deferred_renderer.h"
+#include "Motor/common/renderer/particle_renderer.h"
+#include "Motor/common/renderer/forward_deferred_renderer.h"
+
 #include "Motor/common/loaders/mesh_loader.h"
 
 #include <filesystem>
 #include <fstream>
+#include <glm/gtx/quaternion.hpp>
 
 namespace fs = std::filesystem;
 
@@ -20,6 +22,8 @@ void Scene::Start() {
 	program_manager_.loadProgram("P_Shadow", "../data/shaders/shadow_vertex.vs", "../data/shaders/shadow_fragment.fs");
 	program_manager_.loadProgram("P_Buffer", "../data/shaders/g_buffer_vertex.vs", "../data/shaders/g_buffer_fragment.fs");
 	program_manager_.loadProgram("P_Light", "../data/shaders/deffered_light_vertex.vs", "../data/shaders/deffered_light_fragment.fs");
+	program_manager_.loadProgram("P_Particles", "../data/shaders/particle_vertex.vs", "../data/shaders/particle_fragment.fs");
+
 	program_manager_.loadProgram("P_SSR", "../data/shaders/ssr_vertex.vs", "../data/shaders/ssr_fragment.fs");
 
 	program_manager_.loadProgram("P_Ray", "../data/shaders/ray_marching_vertex.vs", "../data/shaders/ray_marching_fragment.fs");
@@ -33,11 +37,14 @@ void Scene::Start() {
 	ecs_.AddComponentType<ColliderComponent>("ColliderComponent");
 	ecs_.AddComponentType<CameraComponent>("CameraComponent");
 	ecs_.AddComponentType<PostProcessComponent>("PostProcess");
+	ecs_.AddComponentType<ParticleComponent>("ParticleComponent");
+
 
 	view_port_.Create(1024, 1024, FramebufferTextureType::ViewPort);
 
-	render_.Add(std::make_unique<DefferedRendering>(program_manager_.Get("P_Buffer"), program_manager_.Get("P_Light"), program_manager_.Get("P_SSR"), program_manager_.Get("P_Shadow")));
-	render_.Add(std::make_unique<ForwardRendering>(program_manager_.Get("P_Forward"), program_manager_.Get("P_Shadow")));
+	render_.Add(std::make_unique<ForwardDeferredRendering>(program_manager_.Get("P_Buffer"), program_manager_.Get("P_Light"), program_manager_.Get("P_Forward"), program_manager_.Get("P_Shadow")));
+	render_.Add(std::make_unique<ParticleRenderer>(program_manager_.Get("P_Particles")));
+
 
 	std::string main_directory = "../data/";
 
@@ -48,15 +55,9 @@ void Scene::Start() {
 
 	e_factory_.Register<Player>("Player");
 
-	ecs_.AddEntity();
-	ecs_.AddEntity();
-	ecs_.AddEntity();
-
 	Deserialize();
 
-	for (auto& e : entities_) {
-		e->Init();
-	}
+	scene_state_ = SceneState::Edit;
 }
 
 
@@ -71,14 +72,14 @@ void Scene::Serialize()
 		nlohmann::json entityJson;
 
 		entityJson["type"] = e->GetName();
-		entityJson["id"] = e->GetId();
+		entityJson["UUID"] = ecs_.GetUUID(e->GetId());
 
 		ecs_.SerializeComponents(entityJson, e->GetId());
 
 		json["entities"].push_back(entityJson);
 	}
 
-	std::ofstream file("scene.json");
+	std::ofstream file("../data/saves/scene.json");
 
 	if (file.is_open()) {
 		file << json.dump(4);
@@ -88,7 +89,7 @@ void Scene::Serialize()
 
 void Scene::Deserialize(){
 		
-	std::ifstream file("scene.json");
+	std::ifstream file("../data/saves/scene.json");
 
 		if (!file.is_open())
 			return;
@@ -107,64 +108,50 @@ void Scene::Deserialize(){
 		for (const auto& entityJson : json["entities"]) {
 
 			std::string type = entityJson.at("type");
-			size_t id = entityJson.at("id");
-
+			UUID id = entityJson.at("UUID");
 			
-			CreateObjectWithId(type, id);
+			EntityHandle* entity = CreateObjectWithUUID(type, id);
 
 			DeserializeContext context{
 				.assetManager = asset_manager_,
 				.ecs = ecs_,
 			};
 
-			ecs_.DeserializeComponents(entityJson, id,context);
+			ecs_.DeserializeComponents(entityJson, entity->GetId(), context);
 		}
 }
 
 
 
 void Scene::Update(float dt) {
+	
+	
 	if (Input::IsKeyDown(Key::F4)) {
 		Serialize();
 	}
 
-	if (Input::IsKeyDown(Key::W)) {
-		camera.MoveForward(100.0f * dt);
+	camera.Update(dt, view_port_.GetWidth(), view_port_.GetHeight());
+	mesh_system_.Update(ecs_.GetContainer<MeshComponent>());
+
+
+	if (scene_state_ == SceneState::Edit) {
+		inisialize_scene_ = true;
 	}
 
-	if (Input::IsKeyDown(Key::S)) {
-		camera.MoveForward(-100.0f * dt);
+
+	if (scene_state_ != SceneState::Playing) return;
+
+	if (inisialize_scene_) {
+		for (auto& e : entities_) {
+			e->Init();
+		}
+		particle_system_.Init(ecs_.GetContainer<ParticleComponent>());
+		inisialize_scene_ = false;
 	}
 
-	if (Input::IsKeyDown(Key::A)) {
-		camera.MoveRight(-10.0f * dt);
-	}
 
-	if (Input::IsKeyDown(Key::D)) {
-		camera.MoveRight(10.0f * dt);
-	}
-
-	if (Input::IsKeyDown(Key::Q)) {
-		camera.MoveVertical(10.0f * dt);
-	}
-
-	if (Input::IsKeyDown(Key::E)) {
-		camera.MoveVertical(-10.0f * dt);
-	}
-
-	auto mesh_cont = ecs_.GetContainer<MeshComponent>();
-
-	for (auto mesh_it = mesh_cont.begin(); mesh_it != mesh_cont.end(); ++mesh_it) {
-		if (!*mesh_it)continue;
-		MeshComponent* m = *mesh_it;
-		m->Update();
-	}
-
-	if (pause_)return;
-
-
-	phy_system_.Update(ecs_.GetContainer<RigidBodyComponent>(), ecs_.GetContainer<ColliderComponent>(), ecs_.GetContainer<TransformComponent>(), dt);
-
+	phy_system_.Update(ecs_, dt);
+	particle_system_.Update(ecs_.GetContainer<ParticleComponent>(), dt);
 
 	for (auto& e : entities_) {
 		e->Update(dt);
@@ -175,16 +162,67 @@ void Scene::Update(float dt) {
 
 Framebuffer& Scene::Render() {
 
-	glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-	glClear(GL_DEPTH_BUFFER_BIT | GL_COLOR_BUFFER_BIT);
+	glm::mat4 view;
+	glm::mat4 proj;
+
+	glm::vec3 pos;
+
+
+
+	float aspect = static_cast<float>(view_port_.GetWidth()) / static_cast<float>(view_port_.GetHeight());
+
+	if (scene_state_ != SceneState::Playing) {
+		view = camera.GetViewMatrix();
+		proj = camera.GetProjectionMatrix(aspect);
+		pos = camera.position;
+	}else{
+		size_t cameraEntity = scene_settings_.mainCamera;
+
+		auto* cameraComponent = ecs_.GetComponent<CameraComponent>(cameraEntity);
+		auto* transform = ecs_.GetComponent<TransformComponent>(cameraEntity);
+
+		if (cameraComponent && transform) {
+			glm::vec3 position = transform->GetPosition();
+
+			glm::quat rotation = glm::quat(
+				glm::radians(transform->GetRotation())
+			);
+
+			glm::vec3 forward = rotation * glm::vec3(0, 0, -1);
+			glm::vec3 up = rotation * glm::vec3(0, 1, 0);
+
+			view = glm::lookAt(position, position + forward, up);
+			proj = cameraComponent->GetProjectionMatrix(aspect);
+			pos = transform->GetPosition();
+		}
+		else {
+			view = camera.GetViewMatrix();
+			proj = camera.GetProjectionMatrix(aspect);
+			pos = camera.position;
+		}
+	}
 
 	RenderContex context{
 			.ecs = &ecs_,
-			.cam = camera,
+			.proj = proj,
+			.view = view,
+			.cam_pos = pos,
 			.final_viewport = view_port_,
 	};
 
+	view_port_.Bind();
+	glViewport(0, 0, view_port_.GetWidth(), view_port_.GetHeight());
+	glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+	glClear(GL_DEPTH_BUFFER_BIT | GL_COLOR_BUFFER_BIT);
+	glEnable(GL_DEPTH_TEST);
+	glDepthFunc(GL_LESS);
+	glDepthMask(GL_TRUE);
+	glEnable(GL_CULL_FACE);
+	glCullFace(GL_BACK);
+	glDisable(GL_BLEND);
+
 	render_.Render(context);
+	view_port_.Unbind();
 
 	return view_port_;
 }

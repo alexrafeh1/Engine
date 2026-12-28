@@ -4,6 +4,7 @@
 
 #include <GLFW/glfw3.h>
 #include <array>
+#include "../deps/glm/glm.hpp"
 
 enum class Key
 {
@@ -159,10 +160,19 @@ public:
 
     static bool IsMouseButtonDown(int button);
 
+    static glm::vec2 GetMousePosition();
+    static glm::vec2 GetMouseDelta();
+
+
     static std::array<bool, GLFW_KEY_LAST + 1> keys_;
     static std::array<bool, GLFW_KEY_LAST + 1> previousKeys_;
 
     static std::array<bool, GLFW_MOUSE_BUTTON_LAST + 1> mouseButtons_;
+
+    static glm::vec2 mouse_position_;
+    static glm::vec2 previous_mouse_position_;
+    static glm::vec2 mouse_delta_;
+
 private:
     static void KeyCallback(
         GLFWwindow* window,
@@ -179,7 +189,7 @@ private:
         int mods
     );
 
-
+    static void MousePosition(GLFWwindow* window, double xpos, double ypos);
 
 };
 

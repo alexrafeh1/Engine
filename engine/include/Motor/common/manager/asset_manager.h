@@ -120,13 +120,11 @@ public:
 		for (const auto& entry : fs::recursive_directory_iterator(directory_path)) {
 			if (entry.is_regular_file() && (entry.path().extension() == ".obj" || entry.path().extension() == ".glb" || entry.path().extension() == ".gltf" || entry.path().extension() == ".fbx")) {
 				std::string obj_path = entry.path().generic_string();
-				Get<Model>(obj_path);
 				paths_model.push_back(obj_path);
 			}
 
 			if (entry.is_regular_file() && (entry.path().extension() == ".png" || entry.path().extension() == ".jpg")) {
 				std::string obj_path = entry.path().generic_string();
-				Get<Texture>(obj_path);
 				paths_tex.push_back(obj_path);
 			}
 		}
@@ -136,9 +134,7 @@ public:
 	std::vector<std::string> GetPathsModel() {
 		std::vector<std::string> result;
 		for (const auto& p : paths_model) {
-			if (IsReady<Model>(p)) {
 				result.push_back(p);
-			}
 		}
 
 		return result;
@@ -148,9 +144,7 @@ public:
 	std::vector<std::string> GetPathsTextures() {
 		std::vector<std::string> result;
 		for (const auto& p : paths_tex) {
-			if (IsReady<Texture>(p)) {
 				result.push_back(p);
-			}
 		}
 		return result;
 	}

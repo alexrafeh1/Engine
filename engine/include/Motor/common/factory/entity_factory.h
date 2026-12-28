@@ -17,39 +17,33 @@ public:
     template<typename T>
     void Register(const std::string& name) {
 
-        create_[name] = [](ECSManager& ecs, size_t id) -> std::unique_ptr<EntityHandle> {
+        create_[name] = [](ECSManager& ecs, UUID uuid) -> std::unique_ptr<EntityHandle> {
 
-            if (id == SIZE_MAX)
+            if (uuid == " ")
                 return std::make_unique<T>(ecs);
 
-            return std::make_unique<T>(ecs, id);
+            return std::make_unique<T>(ecs, uuid);
             };
     }
 
-    std::unique_ptr<EntityHandle> Create(
-        const std::string& name,
-        ECSManager& ecs
-    ) {
+    std::unique_ptr<EntityHandle> Create(const std::string& name,ECSManager& ecs) {
         auto it = create_.find(name);
 
         if (it == create_.end())
             return nullptr;
 
-        return it->second(ecs, SIZE_MAX);
+        return it->second(ecs, " ");
     }
 
-    std::unique_ptr<EntityHandle> Create(
-        const std::string& name,
-        ECSManager& ecs,
-        size_t id
-    ) {
+    std::unique_ptr<EntityHandle> Create(const std::string& name, ECSManager& ecs, UUID uuid) {
         auto it = create_.find(name);
 
         if (it == create_.end())
             return nullptr;
 
-        return it->second(ecs, id);
+        return it->second(ecs, uuid);
     }
+
 
     std::vector<std::string> GetNames() const {
         std::vector<std::string> names;
@@ -63,6 +57,6 @@ public:
 
 private:
 
-    std::unordered_map< std::string,std::function<std::unique_ptr<EntityHandle>(ECSManager&, size_t)>> create_;
+    std::unordered_map< std::string,std::function<std::unique_ptr<EntityHandle>(ECSManager&, UUID)>> create_;
 };
 #endif // !__ENTITY_FACTORY_H__

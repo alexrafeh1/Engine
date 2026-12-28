@@ -10,11 +10,10 @@
 class CameraComponent {
 public:
     float fov_ = 90.0f;
-    float aspect_ = 1.0f;
     float near_plane_ = 0.1f;
     float far_plane_ = 1000.0f;
 
-    glm::mat4 GetProjectionMatrix() const;
+    glm::mat4 GetProjectionMatrix(float aspect) const;
 
 
     void Serialize(nlohmann::json& json);

@@ -48,7 +48,7 @@ std::optional<Model> MeshLoader::LoadModel(std::string_view path)
     const auto& gltf = asset.get();
 
 
-    content.images.resize(gltf.images.size());
+    content.textures.resize(gltf.images.size());
 
     for (size_t i = 0; i < gltf.images.size(); ++i)
     {
@@ -65,7 +65,7 @@ std::optional<Model> MeshLoader::LoadModel(std::string_view path)
 
             imagePath = std::filesystem::absolute(imagePath).lexically_normal();
 
-            content.images[i] = Texture::LoadTexture(imagePath.string());
+            content.textures[i] = Texture::LoadTexture(imagePath.string());
 
         }
     }
@@ -88,6 +88,19 @@ std::optional<Model> MeshLoader::LoadModel(std::string_view path)
 
         material.metallicFactor = pbr.metallicFactor;
         material.roughnessFactor = pbr.roughnessFactor;
+
+        switch (sourceMaterial.alphaMode) {
+        case fastgltf::AlphaMode::Opaque:
+            material.alphaMode = AlphaMode::Opaque;
+            break;
+        case fastgltf::AlphaMode::Mask:
+            material.alphaMode = AlphaMode::Mask;
+            break;
+        case fastgltf::AlphaMode::Blend:
+            material.alphaMode = AlphaMode::Blend;
+            break;
+        }
+        material.alphaCutoff = sourceMaterial.alphaCutoff;
 
         // Albedo
         if (pbr.baseColorTexture.has_value())
@@ -181,7 +194,6 @@ std::optional<Model> MeshLoader::LoadModel(std::string_view path)
 
         hierarchy.id = i;
 
-        // Guardar la transformación local del nodo.
         const auto matrix = fastgltf::getTransformMatrix(sourceNode);
 
         for (size_t column = 0; column < 4; ++column)
@@ -193,7 +205,6 @@ std::optional<Model> MeshLoader::LoadModel(std::string_view path)
             }
         }
 
-        // Asociar el nodo con su mesh.
         if (sourceNode.meshIndex.has_value())
         {
             const size_t meshIndex = *sourceNode.meshIndex;
@@ -207,7 +218,6 @@ std::optional<Model> MeshLoader::LoadModel(std::string_view path)
 
    
 
-        // Guardar los hijos.
         for (size_t child : sourceNode.children)
         {
             hierarchy.children.push_back(child);
@@ -220,7 +230,6 @@ std::optional<Model> MeshLoader::LoadModel(std::string_view path)
         }
     }
 
-    // Identificar los nodos raíz.
     for (size_t i = 0; i < content.hierarchy.size(); ++i)
     {
         if (content.hierarchy[i].parentIndex == -1)

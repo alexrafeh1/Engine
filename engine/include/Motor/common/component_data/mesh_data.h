@@ -34,8 +34,16 @@ struct MaterialTextures
 	std::shared_future<std::shared_ptr<Texture>> ao;
 };
 
+enum class AlphaMode {
+	Opaque,
+	Mask,
+	Blend
+};
+
 struct Material
 {
+	AlphaMode alphaMode = AlphaMode::Opaque;
+	float alphaCutoff = 0.5f;
 	int32_t albedo = -1;
 	int32_t normal = -1;
 	int32_t metallicRoughness = -1;
@@ -93,7 +101,7 @@ struct Mesh {
 struct Model {
 	std::vector<Mesh> mesh;
 	std::vector<Material> material;
-	std::vector<std::optional<Texture>> images;
+	std::vector<std::optional<Texture>> textures;
 	std::vector<Hierarchy> hierarchy;
 	std::vector<size_t> roots;
 	std::string path;

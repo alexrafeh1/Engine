@@ -16,7 +16,9 @@ struct RenderContex
 {
 	std::vector<ShadowMap> shadows;
 	ECSManager* ecs = nullptr;
-	Camera& cam;
+	glm::mat4 proj;
+	glm::mat4 view;
+	glm::vec3 cam_pos;
 	Framebuffer& final_viewport;
 };
 

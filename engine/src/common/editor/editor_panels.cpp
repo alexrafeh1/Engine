@@ -149,7 +149,7 @@ namespace
         m = glm::rotate(m, r.z, glm::vec3(0, 0, 1));
         m = glm::rotate(m, r.y, glm::vec3(0, 1, 0));
         m = glm::rotate(m, r.x, glm::vec3(1, 0, 0));
-        return glm::scale(m, glm::vec3(transform->GetScale()));
+        return glm::scale(m, glm::vec3(1.0f));
     }
 
     // Rayo en el mundo que pasa por un punto de la pantalla
@@ -527,15 +527,14 @@ namespace
         ImGui::EndTable();
     }
 }
-
 void DrawColliders(EditorContext& ctx, const ImVec2& pos, const ImVec2& size)
 {
-    if (!ctx.showColliders)
+    if (!ctx.showColliders || size.y <= 0.0f)
         return;
 
+    const glm::mat4 view = ctx.scene.GetCamera().GetViewMatrix();
     const glm::mat4 viewProj =
-        ctx.scene.GetCamera().GetProjectionMatrix(size.x / size.y) *
-        ctx.scene.GetCamera().GetViewMatrix();
+        ctx.scene.GetCamera().GetProjectionMatrix(size.x / size.y) * view;
 
     ECSManager& ecs = ctx.scene.GetECS();
     ImDrawList* draw = ImGui::GetWindowDrawList();
@@ -543,62 +542,129 @@ void DrawColliders(EditorContext& ctx, const ImVec2& pos, const ImVec2& size)
 
     auto toScreen = [&](const glm::vec4& c)
         {
-            return ImVec2(pos.x + (c.x / c.w * 0.5f + 0.5f) * size.x,
-                pos.y + (0.5f - c.y / c.w * 0.5f) * size.y);
+            return ImVec2(
+                pos.x + (c.x / c.w * 0.5f + 0.5f) * size.x,
+                pos.y + (0.5f - c.y / c.w * 0.5f) * size.y
+            );
         };
+
+    const glm::mat4 inverseView = glm::inverse(view);
+    const glm::vec3 cameraRight = glm::normalize(glm::vec3(inverseView[0]));
+    const glm::vec3 cameraUp = glm::normalize(glm::vec3(inverseView[1]));
 
     for (auto& e : ctx.scene.GetObjects())
     {
         if (!e)
             continue;
+
         const size_t id = e->GetId();
+
         if (!ecs.HasComponent<TransformComponent>(id) ||
             !ecs.HasComponent<ColliderComponent>(id))
             continue;
 
+        TransformComponent* transform = ecs.GetComponent<TransformComponent>(id);
         ColliderComponent* collider = ecs.GetComponent<ColliderComponent>(id);
-        const glm::mat4 mvp = viewProj * ModelMatrix(ecs.GetComponent<TransformComponent>(id));
+
+        const glm::mat4 model = ModelMatrix(transform);
+        const glm::mat4 mvp = viewProj * model;
         const glm::vec3 center = collider->offset;
-        const glm::vec3 half = glm::vec3(collider->size) * 0.5f;
 
-        // Las 8 esquinas, en espacio de recorte
-        glm::vec4 corner[8];
-        for (int i = 0; i < 8; ++i)
-        {
-            const glm::vec3 sign((i & 1) ? 1.0f : -1.0f,
-                (i & 2) ? 1.0f : -1.0f,
-                (i & 4) ? 1.0f : -1.0f);
-            corner[i] = mvp * glm::vec4(center + half * sign, 1.0f);
-        }
-
-        const ImU32 color = collider->isTrigger ? IM_COL32(255, 210, 40, 255)
+        const ImU32 color = collider->isTrigger
+            ? IM_COL32(255, 210, 40, 255)
             : IM_COL32(60, 230, 110, 255);
+
         const float thickness = id == ctx.selected_entity ? 2.5f : 1.0f;
 
-        // 12 aristas: unen esquinas que difieren en un solo bit
-        for (int i = 0; i < 8; ++i)
+        if (collider->type == ColliderType::Sphere)
         {
-            for (int bit = 1; bit < 8; bit <<= 1)
+            constexpr int segments = 64;
+            const float radius = collider->radius;
+
+            const glm::vec3 worldCenter =
+                transform->GetPosition() + glm::mat3(model) * center;
+
+            const glm::vec4 clipCenter =
+                viewProj * glm::vec4(worldCenter, 1.0f);
+
+            if (clipCenter.w > 0.01f)
             {
-                if (i & bit)
-                    continue;
-                glm::vec4 a = corner[i], b = corner[i | bit];
+                ImVec2 previous;
+                bool hasPrevious = false;
 
-                // Recorta la parte que queda detras de la camara
-                const float nearW = 0.01f;
-                if (a.w < nearW && b.w < nearW)
-                    continue;
-                if (a.w < nearW) a = glm::mix(a, b, (nearW - a.w) / (b.w - a.w));
-                if (b.w < nearW) b = glm::mix(b, a, (nearW - b.w) / (a.w - b.w));
+                for (int i = 0; i <= segments; ++i)
+                {
+                    const float angle =
+                        glm::two_pi<float>() * static_cast<float>(i) / segments;
 
-                draw->AddLine(toScreen(a), toScreen(b), color, thickness);
+                    const glm::vec3 point = worldCenter +
+                        radius * (cameraRight * std::cos(angle) +
+                            cameraUp * std::sin(angle));
+
+                    const glm::vec4 clip =
+                        viewProj * glm::vec4(point, 1.0f);
+
+                    if (clip.w <= 0.01f)
+                    {
+                        hasPrevious = false;
+                        continue;
+                    }
+
+                    const ImVec2 current = toScreen(clip);
+
+                    if (hasPrevious)
+                        draw->AddLine(previous, current, color, thickness);
+
+                    previous = current;
+                    hasPrevious = true;
+                }
+            }
+        }
+        else if (collider->type == ColliderType::Box)
+        {
+            const glm::vec3 half = collider->halfExtent;
+            glm::vec4 corner[8];
+
+            for (int i = 0; i < 8; ++i)
+            {
+                const glm::vec3 sign(
+                    (i & 1) ? 1.0f : -1.0f,
+                    (i & 2) ? 1.0f : -1.0f,
+                    (i & 4) ? 1.0f : -1.0f
+                );
+
+                corner[i] = mvp * glm::vec4(center + half * sign, 1.0f);
+            }
+
+            for (int i = 0; i < 8; ++i)
+            {
+                for (int bit = 1; bit < 8; bit <<= 1)
+                {
+                    if (i & bit)
+                        continue;
+
+                    glm::vec4 a = corner[i];
+                    glm::vec4 b = corner[i | bit];
+
+                    const float nearW = 0.01f;
+
+                    if (a.w < nearW && b.w < nearW)
+                        continue;
+
+                    if (a.w < nearW)
+                        a = glm::mix(a, b, (nearW - a.w) / (b.w - a.w));
+
+                    if (b.w < nearW)
+                        b = glm::mix(b, a, (nearW - b.w) / (a.w - b.w));
+
+                    draw->AddLine(toScreen(a), toScreen(b), color, thickness);
+                }
             }
         }
     }
 
     draw->PopClipRect();
 }
-
 
 void ViewportPanel::DrawPanel(EditorContext& editor_ctx)
 {
@@ -759,6 +825,8 @@ void ComponentsPanel::DrawPanel(EditorContext& editor_ctx)
         if (!ecs.HasComponent<LightComponent>(entity)) { if (ImGui::MenuItem("Light")) { ecs.AddComponent<LightComponent>(entity); } }
         if (!ecs.HasComponent<RigidBodyComponent>(entity)) { if (ImGui::MenuItem("RigidBody")) { ecs.AddComponent<RigidBodyComponent>(entity); } }
         if (!ecs.HasComponent<ColliderComponent>(entity)) { if (ImGui::MenuItem("Collision")) { ecs.AddComponent<ColliderComponent>(entity); } }
+        if (!ecs.HasComponent<ParticleComponent>(entity)) { if (ImGui::MenuItem("Particle")) { ecs.AddComponent<ParticleComponent>(entity); } }
+
 
 
         ImGui::EndPopup();
@@ -904,15 +972,75 @@ void ComponentsPanel::DrawPanel(EditorContext& editor_ctx)
 
     if (ecs.HasComponent<ColliderComponent>(entity))
     {
-        if (ImGui::CollapsingHeader("Collider", ImGuiTreeNodeFlags_DefaultOpen)) {
-
+        if (ImGui::CollapsingHeader("Collider", ImGuiTreeNodeFlags_DefaultOpen))
+        {
             ColliderComponent* collider = ecs.GetComponent<ColliderComponent>(entity);
 
             if (BeginProperties("collider"))
             {
-                Property("Is Trigger"); ImGui::Checkbox("##trigger", &collider->isTrigger);
-                Vec3Control("Size", collider->size, 1.0f, 0.05f, 0.01f, 100.0f);
+                int type = static_cast<int>(collider->type);
+                const char* types[] = { "Box", "Sphere" };
+
+                Property("Shape");
+                if (ImGui::Combo("##shape", &type, types, IM_ARRAYSIZE(types)))
+                    collider->type = static_cast<ColliderType>(type);
+
+                Property("Is Trigger");
+                ImGui::Checkbox("##trigger", &collider->isTrigger);
+
+                if (collider->type == ColliderType::Box)
+                {
+                    Vec3Control("Half Extent", collider->halfExtent, 0.5f, 0.05f, 0.01f, 100.0f);
+                }
+                else if (collider->type == ColliderType::Sphere)
+                {
+                    Property("Radius");
+                    ImGui::DragFloat("##radius", &collider->radius, 0.05f, 0.01f, 100.0f, "%.2f");
+                }
+
                 Vec3Control("Offset", collider->offset, 0.0f, 0.05f);
+                ImGui::EndTable();
+            }
+        }
+    }
+
+    if (ecs.HasComponent<ParticleComponent>(entity))
+    {
+        if (ImGui::CollapsingHeader("Particle", ImGuiTreeNodeFlags_DefaultOpen)) {
+
+            ParticleComponent* particle = ecs.GetComponent<ParticleComponent>(entity);
+            AssetManager& asset_manager = editor_ctx.scene.GetAssetManager();
+
+            if (BeginProperties("particle"))
+            {
+               /* const std::string label = particle->IsValid() ? FileName(particle->GetPath()) : "Arrastra un modelo aqui";
+                ImGui::Button(label.c_str(), ImVec2(-FLT_MIN, 36.0f));
+
+                if (ImGui::BeginDragDropTarget())
+                {
+                    if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("MODEL_TYPE")) {
+                        const char* name = static_cast<const char*>(payload->Data);
+                        particle->SetModel(asset_manager.Get<Model>(name));
+                    }
+                    ImGui::EndDragDropTarget();
+                }*/
+
+                Property("Amount");           ImGui::DragInt("##amount", &particle->amount_, 1, 100,100000);
+                Property("Spawn Rate");       ImGui::DragFloat("##spawn rate", &particle->spawn_rate_,0.01f, 0.01f, 100.0f);
+                Property("Live Time");        ImGui::DragFloat("##live time", &particle->live_time_, 0.01f, 0.01f, 100.0f);
+
+                Vec3Control("Dirrection", particle->dirrection_, 0.0f, 0.05f, -1.0f, 1.0f);
+                Property("Velocity Start");            ImGui::DragFloat("##selocity start", &particle->velocity_start_, 0.01f, 0.01f, 10000.0f);
+                Property("Velocity End");            ImGui::DragFloat("##velocity end", &particle->velocity_end_, 0.01f, 0.01f, 10000.0f);
+
+                Property("Size start");        ImGui::DragFloat("##size start", &particle->size_start_, 0.01f, 0.01f, 100.0f);
+                Property("Size end");        ImGui::DragFloat("##size end", &particle->size_end_, 0.01f, 0.01f, 100.0f);
+
+                Property("Color start"); ImGui::ColorEdit4("##color start", &particle->color_start_.x);
+                Property("Color end"); ImGui::ColorEdit4("##color end", &particle->color_end_.x);
+
+
+
                 ImGui::EndTable();
             }
         }
@@ -984,7 +1112,7 @@ void ToolbarPanel::DrawPanel(EditorContext& ctx)
     if (ImGui::Button(paused ? "Resume" : "Play", ImVec2(buttonWidth, 0)))
     {
         ctx.state = EditorState::Playing;
-        ctx.scene.SetPause(false);
+        ctx.scene.SetSceneState(SceneState::Playing);
     }
     if (playing) ImGui::PopStyleColor();
 
@@ -993,13 +1121,13 @@ void ToolbarPanel::DrawPanel(EditorContext& ctx)
     if (ImGui::Button("Pause", ImVec2(buttonWidth, 0)))
     {
         ctx.state = EditorState::Paused;
-        ctx.scene.SetPause(true);
+        ctx.scene.SetSceneState(SceneState::Paused);
     }
     ImGui::SameLine();
     if (ImGui::Button("Stop", ImVec2(buttonWidth, 0)))
     {
         ctx.state = EditorState::Edit;
-        ctx.scene.SetPause(true);
+        ctx.scene.SetSceneState(SceneState::Edit);
     }
     ImGui::EndDisabled();
 

@@ -3,14 +3,42 @@
 #ifndef __COLLIDER_COMPONENT_H__
 #define __COLLIDER_COMPONENT_H__ 1
 
+class TransformComponent;
+class RigidBodyComponent;
+
+
 enum class ColliderType
 {
     Box,
     Sphere
 };
 
+struct CollisionInfo {
+    glm::vec3 normal{ 0.0f };
+    float penetration = 0.0f;
+    bool hit = false;
+};
+
 class ColliderComponent{
     public:
+
+        CollisionInfo CheckCollision(
+             TransformComponent* tA,
+             ColliderComponent* cA,
+             TransformComponent* tB,
+             ColliderComponent* cB
+        );
+
+
+        void ResolveCollision(
+            TransformComponent* tA,
+            RigidBodyComponent* rbA,
+            TransformComponent* tB,
+            RigidBodyComponent* rbB,
+            const CollisionInfo& contact
+        );
+
+
         ColliderType type = ColliderType::Box;
         glm::vec3 halfExtent{ 0.5f };
         glm::vec3 size = {1.0f,1.0f,1.0f};

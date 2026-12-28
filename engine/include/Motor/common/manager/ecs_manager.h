@@ -11,6 +11,21 @@
 #include <iterator>
 #include "Motor/common/context/deserialize_context.h"
 #include <nlohmann/json.hpp>
+#include <uuid.h>
+#include <string>
+#include <string_view>
+#include <random>
+
+using UUID = std::string;
+
+
+inline UUID GenerateUUID()
+{
+	thread_local std::mt19937 engine{ std::random_device{}() };
+	thread_local uuids::uuid_random_generator generator{ engine };
+
+	return uuids::to_string(generator());
+}
 
 class ECSListBase {
 public:
@@ -84,27 +99,82 @@ public:
 
 	size_t AddEntity() {
 
+		UUID uuid = GenerateUUID();
+
 		if (CheckEmptySlot()) {
 			return GetEmptySlot();
 		}
 
 		size_t size = component.begin()->second->size();
+
+		uuids_.emplace_back();
+
 		for (auto& c : component) {
 			c.second->grow();
 		}
+
+		uuids_[size] = uuid;
+		uuidToEntity_[uuid] = size;
+
+
 		return size;
 	}
 
-	void RemoveEntity(size_t entity) {
-		if (entity > component.begin()->second->size())return;
+	size_t AddEntity(const UUID& uuid) {
+
+		if (CheckEmptySlot()) {
+			return GetEmptySlot();
+		}
+
+		size_t size = component.begin()->second->size();
+
+		uuids_.emplace_back();
 
 		for (auto& c : component) {
-			c.second->erase(entity);
+			c.second->grow();
 		}
+
+		uuids_[size] = uuid;
+		uuidToEntity_[uuid] = size;
+
+
+		return size;
+	}
+
+	UUID GetUUID(size_t entity) const
+	{
+		if (entity >= uuids_.size())
+			return {};
+
+		return uuids_[entity];
+	}
+
+	size_t GetEntityByUUID(const UUID& uuid) const
+	{
+		auto it = uuidToEntity_.find(uuid);
+
+		if (it == uuidToEntity_.end())
+			return SIZE_MAX;
+
+		return it->second;
+	}
+
+	void RemoveEntity(size_t entity)
+	{
+		if (entity >= uuids_.size())
+			return;
+
+		if (uuids_[entity].empty())
+			return;
+
+		uuidToEntity_.erase(uuids_[entity]);
+		uuids_[entity].clear();
+
+		for (auto& c : component)
+			c.second->erase(entity);
 
 		Empty_.push_back(entity);
 	}
-
 
 
 	size_t GetSize() const {
@@ -199,6 +269,9 @@ public:
 
 	std::unordered_map<std::size_t, std::unique_ptr<ECSListBase>> component;
 	std::vector<size_t> Empty_;
+
+	std::vector<UUID> uuids_;
+	std::unordered_map<UUID, size_t> uuidToEntity_;
 };
 
 
@@ -291,8 +364,8 @@ public:
 		entity_ = ecs_.AddEntity();
 	}
 
-	EntityHandle(ECSManager& ecs,size_t id) : ecs_(ecs) , entity_(id){
-
+	EntityHandle(ECSManager& ecs,UUID id) : ecs_(ecs){
+		entity_ = ecs_.AddEntity(id);
 	}
 
 	virtual ~EntityHandle() {

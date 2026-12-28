@@ -5,16 +5,28 @@ std::array<bool, GLFW_KEY_LAST + 1> Input::previousKeys_{};
 
 std::array<bool, GLFW_MOUSE_BUTTON_LAST + 1> Input::mouseButtons_{};
 
+glm::vec2 Input::mouse_position_;
+glm::vec2 Input::previous_mouse_position_;
+glm::vec2 Input::mouse_delta_;
+
+
+
 void Input::Init(GLFWwindow* window)
 {
     glfwSetKeyCallback(window, KeyCallback);
     glfwSetMouseButtonCallback(window, MouseButtonCallback);
+    glfwSetCursorPosCallback(window, MousePosition);
 }
 
 
 void Input::Update()
 {
     previousKeys_ = keys_;
+
+    mouse_delta_ = mouse_position_ - previous_mouse_position_;
+
+    previous_mouse_position_ = mouse_position_;
+
 }
 
 void Input::KeyCallback( GLFWwindow* window,  int key, int scancode,int action, int mods)
@@ -34,6 +46,7 @@ void Input::KeyCallback( GLFWwindow* window,  int key, int scancode,int action, 
 
 void Input::MouseButtonCallback(GLFWwindow* window, int button, int action, int mods)
 {
+
     if (button < 0 || button > GLFW_MOUSE_BUTTON_LAST)
         return;
 
@@ -45,7 +58,15 @@ void Input::MouseButtonCallback(GLFWwindow* window, int button, int action, int 
     {
         mouseButtons_[button] = false;
     }
+
 }
+void Input::MousePosition(GLFWwindow* window, double xpos, double ypos)
+{
+      mouse_position_.x = xpos;
+      mouse_position_.y = ypos;
+}
+
+
 bool Input::IsKeyDown(Key key)
 {
     int glfwKey = static_cast<int>(key);
@@ -83,4 +104,13 @@ bool Input::IsMouseButtonDown(int button)
         return false;
 
     return mouseButtons_[button];
+}
+
+glm::vec2 Input::GetMousePosition(){
+    return mouse_position_;
+}
+
+
+glm::vec2 Input::GetMouseDelta() {
+    return mouse_delta_;
 }

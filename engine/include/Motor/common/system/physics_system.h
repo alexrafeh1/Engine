@@ -16,10 +16,10 @@ public:
 
 public:
 
-	void Update(ECSManager::Container<RigidBodyComponent> rb, ECSManager::Container<ColliderComponent> collider, ECSManager::Container<TransformComponent> tr,float dt);
-	void ResolveCollision(TransformComponent* tA, ColliderComponent* cA, RigidBodyComponent* rbA, TransformComponent* tB, ColliderComponent* cB, RigidBodyComponent* rbB);
-	bool CollisionResult(TransformComponent* tA, ColliderComponent* cA, TransformComponent* tB, ColliderComponent* cB);
-	void CollisionSystem(ECSManager::Container<ColliderComponent> collider, ECSManager::Container<RigidBodyComponent> rb, ECSManager::Container<TransformComponent> tr);
+	void Update(ECSManager& ecs, float dt);
+	void Integrate(RigidBodyComponent* rb, TransformComponent* transform, float dt);
+
+	void CollisionSystem(ECSManager& ecs);
 
 private:
 	glm::vec3 gravity{ 0.0f,-9.8f,0.0f };

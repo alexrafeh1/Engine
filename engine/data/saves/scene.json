@@ -1,0 +1,104 @@
+{
+    "entities": [
+        {
+            "LightComponent": "",
+            "TransformComponent": {
+                "position": [
+                    -102.5999984741211,
+                    -82.30000305175781,
+                    -66.69999694824219
+                ],
+                "rotation": [
+                    0.8410015106201172,
+                    56.266387939453125,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "UUID": "b87d458c-0334-4a5a-9882-4f5f6eb36d5f",
+            "type": "Player"
+        },
+        {
+            "MaterialComponent": {
+                "Color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "Roughness": 0.30000001192092896
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/ToyCar/glTF-Binary/ToyCar.glb"
+            },
+            "TransformComponent": {
+                "position": [
+                    -1.6522867679595947,
+                    0.0,
+                    0.5989222526550293
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    100.0,
+                    100.0,
+                    100.0
+                ]
+            },
+            "UUID": "5d14f434-5352-4522-aacd-f11dddec06e5",
+            "type": "Player"
+        },
+        {
+            "ParticleComponent": {
+                "amount": 100000,
+                "color_end": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "color_start": [
+                    1.0,
+                    0.0,
+                    0.0
+                ],
+                "dirrection": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "live": 3.880000114440918,
+                "size_end": 2.0799999237060547,
+                "size_start": 0.0,
+                "spawn": 0.4699999988079071,
+                "velocity_end": 0.0,
+                "velocity_start": 0.0
+            },
+            "TransformComponent": {
+                "position": [
+                    -2.5299816131591797,
+                    4.447996616363525,
+                    0.0
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "UUID": "e4bfc8d4-f2fe-4b94-bf8c-a7408bc01282",
+            "type": "Player"
+        }
+    ]
+}

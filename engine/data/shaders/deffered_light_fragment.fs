@@ -179,5 +179,5 @@ void main(){
     vec4 fragPosLightSpace = uLightSpaceMatrix * vec4(worldPos, 1.0);
     float shadow = ShadowCalculation(fragPosLightSpace, N, L);
 
-    FragColor = vec4((1.0 - shadow) * color, 1.0);
+    FragColor = vec4(  color, 1.0);
 }

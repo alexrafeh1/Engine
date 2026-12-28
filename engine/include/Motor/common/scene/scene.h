@@ -9,6 +9,10 @@
 
 
 #include "Motor/common/system/physics_system.h"
+#include "Motor/common/system/particle_system.h"
+#include "Motor/common/system/mesh_system.h"
+
+
 
 #include "Motor/common/components/camera_component.h"
 #include "Motor/common/components/transform_component.h"
@@ -18,6 +22,9 @@
 #include "Motor/common/components/post_process_component.h"
 #include "Motor/common/components/collider_component.h"
 #include "Motor/common/components/rigid_body_component.h"
+#include "Motor/common/components/particle_component.h"
+
+
 
 #include "Motor/common/dev/job_system.h"
 #include "Motor/common/input/input.h"
@@ -26,6 +33,21 @@
 #include "Motor/common/factory/entity_factory.h"
 
 
+enum class SceneState
+{
+    Edit,
+    Playing,
+    Paused
+};
+
+class SceneSettings
+{
+public:
+    size_t mainCamera = 0;
+    size_t playerEntity = 0;
+    glm::vec3 gravity = { 0.0f, -9.81f, 0.0f };
+};
+
 class Player : public EntityHandle {
 public:
 
@@ -33,7 +55,7 @@ public:
 
     }
 
-    Player(ECSManager& ecs,size_t id) : EntityHandle(ecs,id) {
+    Player(ECSManager& ecs,UUID id) : EntityHandle(ecs,id) {
 
     }
 
@@ -89,17 +111,14 @@ public:
     }
  
 
-    size_t CreateObject(const std::string& name) {
+    EntityHandle* CreateObject(const std::string& name) {
         entities_.push_back(std::move(e_factory_.Create(name, ecs_)));
-        entities_.back()->Init();
-        return entities_.back()->GetId();
+        return entities_.back().get();
     }
 
-    size_t CreateObjectWithId(const std::string& name,size_t id) {
-        ecs_.AddEntity();
+    EntityHandle* CreateObjectWithUUID(const std::string& name,UUID id) {
         entities_.push_back(std::move(e_factory_.Create(name, ecs_,id)));
-        entities_.back()->Init();
-        return entities_.back()->GetId();
+        return entities_.back().get();
     }
 
     void RemoveEntity(size_t id)
@@ -139,14 +158,13 @@ public:
     void Serialize();
     void Deserialize();
 
-    void SetPause(bool pause) {
-        pause_ = pause;
+    void SetSceneState(SceneState state) {
+        scene_state_ = state;
     }
 
     Camera& GetCamera() {
         return camera;
     }
-
 
 private:
     EntityFactory e_factory_;
@@ -155,12 +173,15 @@ private:
     AssetManager asset_manager_;
     ProgramManager program_manager_;
     PhysicsSystem phy_system_;
+    ParticleSystem particle_system_;
+    MeshSystem mesh_system_;
     JobSystem job_system_;
     Camera camera;
     Framebuffer view_port_;
+    SceneState scene_state_;
+    SceneSettings scene_settings_;
     std::vector<std::unique_ptr<EntityHandle>> entities_;
-
-    bool pause_ = true;
+    bool inisialize_scene_ = true;
 };
 
 #endif // !__SCENE_H__

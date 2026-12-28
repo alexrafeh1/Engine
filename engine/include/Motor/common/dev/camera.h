@@ -10,37 +10,23 @@ class Camera{
 public:
     glm::vec3 position{ 0.0f, 0.0f, 5.0f };
 
-    float yaw = -90.0f;
+    float yaw = -glm::half_pi<float>();
     float pitch = 0.0f;
 
-    float movementSpeed = 5.0f;
-    float mouseSensitivity = 0.1f;
+    glm::vec3 forward;
+    glm::vec3 up = glm::vec3(0, 1, 0);
+    float speed = 10.0f;
 
-    glm::vec3 GetForward() const
-    {
-        const float y = glm::radians(yaw);
-        const float p = glm::radians(pitch);
+    glm::vec2 last_position;
+    float sensitivity = 0.003f;
 
-        return glm::normalize(glm::vec3(
-            std::cos(y) * std::cos(p),
-            std::sin(p),
-            std::sin(y) * std::cos(p)
-        ));
-    }
-
-    glm::vec3 GetRight() const
-    {
-        return glm::normalize(
-            glm::cross(GetForward(), glm::vec3(0, 1, 0))
-        );
-    }
 
     glm::mat4 GetViewMatrix() const
     {
         return glm::lookAt(
             position,
-            position + GetForward(),
-            glm::vec3(0, 1, 0)
+            position + forward,
+            up
         );
     }
 
@@ -54,28 +40,8 @@ public:
         );
     }
 
-    void MoveForward(float amount)
-    {
-        position += GetForward() * amount;
-    }
+    void Update(float dt, int w, int h);
 
-    void MoveRight(float amount)
-    {
-        position += GetRight() * amount;
-    }
-
-    void MoveVertical(float amount)
-    {
-        position.y += amount;
-    }
-
-    void Rotate(float deltaX, float deltaY)
-    {
-        yaw += deltaX * mouseSensitivity;
-        pitch -= deltaY * mouseSensitivity;
-
-        pitch = std::clamp(pitch, -89.0f, 89.0f);
-    }
 };
 
 #endif // !__CAMERA_H__
