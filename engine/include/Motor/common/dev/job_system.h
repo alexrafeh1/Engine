@@ -45,6 +45,7 @@ public:
     }
 
 private:
+    void Stop();
     void WorkerLoop(int i);
 
     std::vector<std::thread> workers_;

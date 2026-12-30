@@ -30,7 +30,10 @@ class ForwardDeferredRendering : public RenderInterface {
 public:
 
 	ForwardDeferredRendering(std::shared_ptr<Program> buffer_program, std::shared_ptr<Program> light_program, std::shared_ptr<Program> SSR_program, std::shared_ptr<Program> Shadow_Program);
-	virtual void Render(RenderContex& render) override;
+	~ForwardDeferredRendering() override;
+    ForwardDeferredRendering(const ForwardDeferredRendering&) = delete;
+    ForwardDeferredRendering& operator=(const ForwardDeferredRendering&) = delete;
+    virtual void Render(RenderContex& render) override;
 
 private:
 	RenderQueue GetGeometry(RenderContex& render);
@@ -57,7 +60,7 @@ private:
 	std::unique_ptr<ShadowRenderer> shadow_render_;
 
 	RenderQueue render_queue_;
-	GLuint VAO, VBO, EBO;
+	GLuint VAO = 0, VBO = 0, EBO = 0;
 };
 
 #endif // !__FORWAR_DEFERRED_RENDERER_H__ 

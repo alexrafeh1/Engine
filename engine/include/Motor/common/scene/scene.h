@@ -71,15 +71,6 @@ public:
     virtual void Update(float dt) override {
         Jump();
 
-        DetectCol();
-    }
-
-    void DetectCol() {
-        ColliderComponent * col = GetComponent<ColliderComponent>();
-        if (!col)return;
-
-        if (col->isTrigger)
-            Destroy();
     }
 
     void Jump() {
@@ -112,12 +103,16 @@ public:
  
 
     EntityHandle* CreateObject(const std::string& name) {
-        entities_.push_back(std::move(e_factory_.Create(name, ecs_)));
+        auto entity = e_factory_.Create(name, ecs_);
+        if (!entity) return nullptr;
+        entities_.push_back(std::move(entity));
         return entities_.back().get();
     }
 
     EntityHandle* CreateObjectWithUUID(const std::string& name,UUID id) {
-        entities_.push_back(std::move(e_factory_.Create(name, ecs_,id)));
+        auto entity = e_factory_.Create(name, ecs_,id);
+        if (!entity) return nullptr;
+        entities_.push_back(std::move(entity));
         return entities_.back().get();
     }
 
@@ -170,12 +165,12 @@ private:
     EntityFactory e_factory_;
     ECSManager ecs_;
     RenderManager render_;
+    JobSystem job_system_;
     AssetManager asset_manager_;
     ProgramManager program_manager_;
     PhysicsSystem phy_system_;
     ParticleSystem particle_system_;
     MeshSystem mesh_system_;
-    JobSystem job_system_;
     Camera camera;
     Framebuffer view_port_;
     SceneState scene_state_;

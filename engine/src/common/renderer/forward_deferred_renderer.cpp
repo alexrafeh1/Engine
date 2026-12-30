@@ -32,7 +32,7 @@ ForwardDeferredRendering::ForwardDeferredRendering(
     Light_Buffer_ = std::make_unique<Framebuffer>();
     Light_Buffer_->Create(1024, 1024, FramebufferTextureType::Lights);
     Shadow_Buffer_ = std::make_unique<Framebuffer>();
-    Shadow_Buffer_->Create(8192, 8192, FramebufferTextureType::Shadows);
+    Shadow_Buffer_->Create(2048, 2048, FramebufferTextureType::Shadows);
     shadow_render_ = std::make_unique<ShadowRenderer>(shadow_program);
 
     glCreateVertexArrays(1, &VAO);
@@ -101,6 +101,7 @@ void ForwardDeferredRendering::RenderTransparent(RenderContex& render)
 
 
     Forward_Program_->SetUniform("uView", render.view);
+    Forward_Program_->SetUniform("uCamPos", render.cam_pos);
     Forward_Program_->SetUniform("uProjection", render.proj);
     Forward_Program_->SetUniform("uRoughness", 0.3f);
     Forward_Program_->SetUniform("uMetallic", 0.5f);
@@ -128,6 +129,8 @@ void ForwardDeferredRendering::RenderTransparent(RenderContex& render)
             Forward_Program_->SetUniform("uModel", transparent.transform);
             Material* mat = &transparent.model->material[transparent.submesh->material_id];
             Forward_Program_->SetUniform("uColor", mat->baseColorFactor);
+            Forward_Program_->SetUniform("uMetallic", mat->metallicFactor);
+            Forward_Program_->SetUniform("uRoughness", mat->roughnessFactor);
 
             bool albedo = false;
             bool normal = false;
@@ -197,6 +200,7 @@ void ForwardDeferredRendering::Render(RenderContex& render)
 
     if (G_Buffer_->GetHeight() != height || G_Buffer_->GetWidth() != width) {
         G_Buffer_->Resize(width, height);
+        Light_Buffer_->Resize(width, height);
     }
 
     render_queue_ = GetGeometry(render);
@@ -350,6 +354,8 @@ void ForwardDeferredRendering::RenderGBuffer(RenderContex& render)
             Material* mat = &opaque.model->material[opaque.submesh->material_id];
 
             G_Buffer_Program_->SetUniform("uColor", mat->baseColorFactor);
+            G_Buffer_Program_->SetUniform("uMetallic", mat->metallicFactor);
+            G_Buffer_Program_->SetUniform("uRoughness", mat->roughnessFactor);
 
             if (mat->albedo >= 0 && opaque.model->textures[mat->albedo]) {
                 opaque.model->textures[mat->albedo]->Bind(0);
@@ -426,6 +432,12 @@ void ForwardDeferredRendering::RenderLights(RenderContex& render)
     Light_Program_->SetUniform("uCamPos", render.cam_pos);
 
 
+    Light_Buffer_->Bind();
+    glClearColor(0, 0, 0, 0);
+    glClear(GL_COLOR_BUFFER_BIT);
+    Light_Program_->SetUniform("uResolve", false);
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_ONE, GL_ONE);
     //Multipass
     glDisable(GL_DEPTH_TEST);
     auto lights_container = render.ecs->GetContainer<LightComponent>();
@@ -440,29 +452,28 @@ void ForwardDeferredRendering::RenderLights(RenderContex& render)
         LightComponent* light = *light_begin;
         TransformComponent* transform = *transform_begin;
 
-        //Get Shadow map
-        Shadow_Buffer_->Bind();
-        glEnable(GL_DEPTH_TEST);
-        glDepthFunc(GL_LESS);
-        glDepthMask(GL_TRUE);
-
-        glClearDepth(1.0);
-        glClear(GL_DEPTH_BUFFER_BIT);
-
-        glDisable(GL_CULL_FACE);
-        glm::mat4 light_space_matrix = shadow_render_->RenderShadowInfo(render, light, transform);
-        glEnable(GL_CULL_FACE);
-        glCullFace(GL_BACK);
-
-        Shadow_Buffer_->Unbind();
-
-        glDisable(GL_DEPTH_TEST);
-
+        // A single depth texture supports directional and spot lights.
+        const bool shadows = light->cast_shadows && light->type_ != LightType::Point_Light;
+        glm::mat4 lightSpace(1.f);
+        if (shadows) {
+            Shadow_Buffer_->Bind();
+            glEnable(GL_DEPTH_TEST);
+            glDepthFunc(GL_LESS);
+            glDepthMask(GL_TRUE);
+            glClearDepth(1.0);
+            glClear(GL_DEPTH_BUFFER_BIT);
+            glDisable(GL_CULL_FACE);
+            lightSpace = shadow_render_->RenderShadowInfo(render, light, transform);
+            glEnable(GL_CULL_FACE);
+            glCullFace(GL_BACK);
+            Shadow_Buffer_->Unbind();
+            glDisable(GL_DEPTH_TEST);
+        }
         Light_Program_->UseProgram();
-        //Shadow Info
         glBindTextureUnit(5, Shadow_Buffer_->GetDepthTexture());
         Light_Program_->SetUniform("gShadow", 5);
-        Light_Program_->SetUniform("uLightSpaceMatrix", light_space_matrix);
+        Light_Program_->SetUniform("uShadows", shadows);
+        Light_Program_->SetUniform("uLightSpaceMatrix", lightSpace);
 
         //Light Info
         SetLightUniforms(Light_Program_.get(), light);
@@ -476,8 +487,14 @@ void ForwardDeferredRendering::RenderLights(RenderContex& render)
         glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
         first = false;
     }
-    glBindVertexArray(0);
     glDisable(GL_BLEND);
+    Light_Buffer_->Unbind();
+    glBindTextureUnit(0, Light_Buffer_->GetLightTexture());
+    Light_Program_->SetUniform("uLighting", 0);
+    Light_Program_->SetUniform("uResolve", true);
+    glBindVertexArray(VAO);
+    glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
+    glBindVertexArray(0);
 
 
 }
@@ -489,6 +506,12 @@ void ForwardDeferredRendering::SetLightUniforms(Program* program,LightComponent*
     program->SetUniform("light_intensity", light->intensity);
     program->SetUniform("light_radius", light->radius);
     program->SetUniform("light_outerCutoff", light->outerCutoff);
-    program->SetUniform("light_inerCutoff", light->inerCutoff);
+    program->SetUniform("light_innerCutoff", light->inerCutoff);
     program->SetUniform("light_type", static_cast<int>(light->type_));
+}
+
+ForwardDeferredRendering::~ForwardDeferredRendering() {
+    const GLuint buffers[] = {VBO, EBO};
+    glDeleteBuffers(sizeof(buffers) / sizeof(buffers[0]), buffers);
+    glDeleteVertexArrays(1, &VAO);
 }

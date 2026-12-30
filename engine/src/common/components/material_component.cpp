@@ -8,6 +8,8 @@ void MaterialComponent::Serialize(nlohmann::json& json) {
     glm::vec4 color = material_.GetColor();
     json["MaterialComponent"]["Color"] = { color.x,color.y,color.z,color.w};
     json["MaterialComponent"]["Roughness"] = material_.GetRoughness();
+    json["MaterialComponent"]["Metallic"] = material_.GetMetallic();
+    json["MaterialComponent"]["AO"] = material_.GetAO();
 }
 
 void MaterialComponent::Deserialize(const nlohmann::json& json, struct DeserializeContext& context) {
@@ -23,7 +25,10 @@ void MaterialComponent::Deserialize(const nlohmann::json& json, struct Deseriali
     color.z = color_data[2];
     color.w = color_data[3];
 
-    material_.GetRoughness() = json["MaterialComponent"]["Roughness"];
+    material_.GetColor() = color;
+    material_.GetRoughness() = data.at("Roughness");
+    material_.GetMetallic() = data.value("Metallic", material_.GetMetallic());
+    material_.GetAO() = data.value("AO", material_.GetAO());
 
 
 }

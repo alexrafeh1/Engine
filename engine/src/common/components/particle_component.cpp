@@ -1,28 +1,21 @@
+#include <algorithm>
+#include <cmath>
 #include "Motor/common/components/particle_component.h"
 
 void ParticleComponent::Init(){
 
+	amount_ = std::clamp(amount_, 0, 100000);
 	count_ = 0;
-
-	//clear 
-	particles_.free_index.clear();
-	particles_.is_alive.clear();
-
-	particles_.color.clear();
-	particles_.posision.clear();
-	particles_.size.clear();
-
-	particles_.dirrection.clear();
-	particles_.live_time.clear();
-	particles_.time_alive.clear();
-	particles_.velocity.clear();
-
-	//resize
-	particles_.free_index.resize(amount_);
-	particles_.is_alive.resize(amount_, false);
+	timer_ = 0.f;
+	render_info_.posision.clear();
+	render_info_.size.clear();
+	render_info_.color.clear();
+	render_info_.posision.reserve(amount_);
+	render_info_.size.reserve(amount_);
+	render_info_.color.reserve(amount_);
 
 	particles_.free_index.resize(amount_);
-	particles_.is_alive.resize(amount_, false);
+	particles_.is_alive.assign(amount_, false);
 	particles_.posision.resize(amount_);
 	particles_.color.resize(amount_);
 	particles_.size.resize(amount_);
@@ -40,17 +33,26 @@ void ParticleComponent::Init(){
 
 
 void ParticleComponent::Update(float dt) {
+	if (amount_ < 0 || static_cast<size_t>(amount_) != particles_.is_alive.size())
+		Init();
+	if (!std::isfinite(dt) || dt < 0.f)
+		return;
+
 	render_info_.color.clear();
 	render_info_.posision.clear();
 	render_info_.size.clear();
 	
 	timer_ += dt;
-	color_time_ += dt;
-	size_time_ += dt;
-
-	if (timer_ >= spawn_rate_) {
-		Spawn();
-		timer_ = 0.0f;
+	if (spawn_rate_ > 0.f && timer_ >= spawn_rate_) {
+		const double due = std::floor(static_cast<double>(timer_) / spawn_rate_);
+		const auto available = particles_.free_index.size();
+		const auto births = std::min<double>(due, available);
+		timer_ = std::fmod(timer_, spawn_rate_);
+		for (size_t i = 0; i < births; ++i) {
+			const auto index = particles_.free_index.back();
+			Spawn();
+			particles_.time_alive[index] = timer_ + i * spawn_rate_ - dt;
+		}
 	}
 
 	for (int i = 0; i < amount_; i++) {
@@ -75,7 +77,7 @@ void ParticleComponent::Update(float dt) {
 		particles_.size[i] = glm::mix(size_start_, size_end_, glm::clamp(t, 0.0f, 1.0f));
 
 		//Position
-		particles_.posision[i] += particles_.velocity[i] * dirrection_ * dt;
+		particles_.posision[i] += particles_.velocity[i] * dirrection_ * std::min(dt, particles_.time_alive[i]);
 
 
 
@@ -103,12 +105,12 @@ void ParticleComponent::Spawn()
 
 	particles_.color[index] = color_start_;
 	particles_.size[index] = size_start_;
-	particles_.velocity[index] = velocity_start_;
 
 }
 
 void ParticleComponent::Kill(size_t index)
 {
+	if (!isAlive(index)) return;
 	count_--;
 
 	particles_.free_index.push_back(index);
@@ -117,14 +119,7 @@ void ParticleComponent::Kill(size_t index)
 
 bool ParticleComponent::isAlive(size_t i)
 {
-		if (i > amount_)
-			return false;
-
-		if (particles_.is_alive[i] == true) {
-			return true;
-		}
-
-		return false;
+	return i < particles_.is_alive.size() && particles_.is_alive[i];
 }
 
 

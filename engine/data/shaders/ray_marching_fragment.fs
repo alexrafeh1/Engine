@@ -1,4 +1,4 @@
-#version 460 core
+#version 450 core
 
 //textures
 uniform sampler2D gDiffuse;
@@ -129,10 +129,10 @@ void main(){
     if(light_type != 0){
         L = normalize(light_pos - worldPos);
         float distance = length(light_pos - worldPos);
-        float cutoff = clamp(1.0 - distance / light_radius, 0.0, 1.0);
+        float cutoff = clamp(1.0 - distance / max(light_radius, 0.0001), 0.0, 1.0);
         float attenuation = cutoff * cutoff;
 
-        if(light_type == 2){
+        if(light_type == 1){
             vec3 spotDir = normalize(light_dirr);
             float theta = dot(normalize(-L), spotDir);
             float epsilon = light_innerCutoff - light_outerCutoff;

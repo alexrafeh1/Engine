@@ -9,7 +9,6 @@ Window::~Window()
 	if (window_) {
 		window_map_.erase(window_);
 		glfwDestroyWindow(window_);
-		window_ = nullptr;
 	}
 }
 
@@ -39,7 +38,10 @@ Window::Window(Window&& right){
 
 Window& Window::operator=(Window&& other){
 	if (this != &other) {
-		if (window_) glfwDestroyWindow(window_);
+		if (window_) {
+			window_map_.erase(window_);
+			glfwDestroyWindow(window_);
+		}
 		window_ = other.window_;
 		if (window_) {
 			window_map_[window_] = this;
@@ -80,13 +82,16 @@ std::optional<Window> Window::createWindow(int width, int height)
 	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE); 
 	GLFWwindow* gw = glfwCreateWindow(width, height, "Engine", NULL, NULL); 
 	
-	if (gw == nullptr) { 
+	if (gw == nullptr) {
+		glfwTerminate();
 		return std::nullopt; 
 	} 
 	glfwMakeContextCurrent(gw); 
 
 	if (!gladLoadGL((GLADloadfunc)glfwGetProcAddress))
 	{
+		glfwDestroyWindow(gw);
+		glfwTerminate();
 		return std::nullopt;
 	}
 
@@ -112,7 +117,7 @@ GLFWwindow* Window::GetWindow() {
 void Window::SetUpOpenGl()
 {
 	glEnable(GL_DEPTH_TEST);
-	glCullFace(GL_FRONT_AND_BACK);
+	glCullFace(GL_BACK);
 	glDepthFunc(GL_LESS);
 }
 void Window::StartFrame()
@@ -120,7 +125,7 @@ void Window::StartFrame()
 	glfwPollEvents();
 
 	current_time = GetTimeD();
-	dt = current_time - last_time;
+	dt = last_time > 0.0 ? current_time - last_time : 0.0;
 	last_time = current_time;
 }
 
@@ -129,7 +134,6 @@ void Window::StartFrame()
 void Window::EndFrame()
 {
 	glfwSwapBuffers(window_);
-	glfwPollEvents();
 }
 
 

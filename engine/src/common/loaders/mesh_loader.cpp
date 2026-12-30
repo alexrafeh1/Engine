@@ -66,11 +66,18 @@ std::optional<Model> MeshLoader::LoadModel(std::string_view path)
             imagePath = std::filesystem::absolute(imagePath).lexically_normal();
 
             content.textures[i] = Texture::LoadTexture(imagePath.string());
+        } else if (auto* view = std::get_if<fastgltf::sources::BufferView>(&sourceImage.data)) {
+            const auto bytes = fastgltf::DefaultBufferDataAdapter{}(gltf, view->bufferViewIndex);
+            content.textures[i] = Texture::UploadToGpu(
+                reinterpret_cast<const unsigned char*>(bytes.data()), bytes.size());
+        } else if (auto* image = std::get_if<fastgltf::sources::Array>(&sourceImage.data)) {
+            content.textures[i] = Texture::UploadToGpu(
+                reinterpret_cast<const unsigned char*>(image->bytes.data()), image->bytes.size());
 
         }
     }
 
-    content.material.resize(gltf.materials.size());
+    content.material.resize(gltf.materials.size() + 1); // glTF default material
 
     for (size_t i = 0; i < gltf.materials.size(); ++i)
     {
@@ -339,7 +346,7 @@ std::optional<CPUSubMesh> MeshLoader::LoadSubMesh(const fastgltf::Asset& asset, 
         submesh.material_id = static_cast<uint32_t>(*source.materialIndex);
     }
     else {
-        submesh.material_id = -1;
+        submesh.material_id = static_cast<int32_t>(asset.materials.size());
     }
 
     return submesh;

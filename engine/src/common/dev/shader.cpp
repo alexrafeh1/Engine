@@ -1,4 +1,6 @@
 #include "Motor/common/dev/shader.h"
+#include <fstream>
+#include <iterator>
 
 
 Shader::Shader()
@@ -31,21 +33,10 @@ Shader& Shader::operator=(Shader&& other)
 }
 
 std::optional<std::string> Slurp(std::string path) {
-	FILE* in_file = nullptr;
-	fopen_s(&in_file, path.c_str(), "rb");
-
-	if (!in_file) {
-		return std::nullopt;
-	}
-
-	fseek(in_file, 0, SEEK_END);
-	long size = ftell(in_file);
-	fseek(in_file, 0, SEEK_SET);
-
-	std::string content(size, '\0');
-	fread(content.data(), 1, size, in_file);
-	fclose(in_file);
-
+	std::ifstream stream(path, std::ios::binary);
+	if (!stream) return std::nullopt;
+	std::string content(std::istreambuf_iterator<char>{stream}, {});
+	if (stream.bad()) return std::nullopt;
 	return content;
 }
 
@@ -90,7 +81,7 @@ std::optional<Shader> Shader::uploadShader(std::string_view path)
 		char infoLog[512];
 		glGetShaderInfoLog(shader.shader_, 512, nullptr, infoLog);
 		printf("Error compiling shader %s: %s\n", p.c_str(), infoLog);
-		glDeleteShader(shader.shader_); 
+
 		return std::nullopt;
 	}
 

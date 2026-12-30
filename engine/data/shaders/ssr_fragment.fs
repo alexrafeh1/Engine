@@ -1,4 +1,4 @@
-#version 460 core
+#version 450 core
 
 // Textures
 uniform sampler2D gLight;

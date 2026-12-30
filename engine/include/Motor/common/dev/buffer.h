@@ -2,6 +2,7 @@
 #define __BUFFER_H__ 1
 
 #include <glad/gl.h>
+#include <stddef.h>
 
 class Buffer {
 public:

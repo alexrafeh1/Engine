@@ -12,7 +12,7 @@ Texture::Texture()
 
 Texture::~Texture()
 {
-    if (glIsTexture(id_)) {
+    if (id_) {
         glDeleteTextures(1, &id_);
     }
 }
@@ -29,7 +29,7 @@ Texture& Texture::operator=(Texture&& other) noexcept
     if (this == &other)
         return *this;
 
-    if (glIsTexture(id_))
+    if (id_)
         glDeleteTextures(1, &id_);
 
     id_ = other.id_;

@@ -12,7 +12,7 @@
 namespace fs = std::filesystem;
 
 Scene::Scene(GLFWwindow* window)
-	: job_system_(std::thread::hardware_concurrency() - 1, window),asset_manager_(job_system_){
+	: job_system_(std::clamp(std::thread::hardware_concurrency(), 2u, 5u) - 1, window),asset_manager_(job_system_){
 }
 
 void Scene::Start() {
@@ -69,6 +69,7 @@ void Scene::Serialize()
 
 	for (auto& e : entities_) {
 
+		if (e->GetId() == SIZE_MAX) continue;
 		nlohmann::json entityJson;
 
 		entityJson["type"] = e->GetName();
@@ -110,7 +111,9 @@ void Scene::Deserialize(){
 			std::string type = entityJson.at("type");
 			UUID id = entityJson.at("UUID");
 			
+			if (id.empty() || ecs_.GetEntityByUUID(id) != SIZE_MAX) id = GenerateUUID();
 			EntityHandle* entity = CreateObjectWithUUID(type, id);
+			if (!entity) continue;
 
 			DeserializeContext context{
 				.assetManager = asset_manager_,
@@ -126,7 +129,7 @@ void Scene::Deserialize(){
 void Scene::Update(float dt) {
 	
 	
-	if (Input::IsKeyDown(Key::F4)) {
+	if (Input::IsKeyPressed(Key::F4)) {
 		Serialize();
 	}
 
@@ -156,6 +159,7 @@ void Scene::Update(float dt) {
 	for (auto& e : entities_) {
 		e->Update(dt);
 	}
+	std::erase_if(entities_, [](const auto& e) { return e->GetId() == SIZE_MAX; });
 
 }
 

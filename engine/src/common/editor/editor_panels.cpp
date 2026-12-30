@@ -894,7 +894,7 @@ void ComponentsPanel::DrawPanel(EditorContext& editor_ctx)
             {
                 if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("MODEL_TYPE")) {
                     const char* name = static_cast<const char*>(payload->Data);
-                    mesh->SetModel(asset_manager.Get<Model>(name));
+                    mesh->SetModel(asset_manager.Get<Model>(name), name);
                 }
                 ImGui::EndDragDropTarget();
             }
@@ -930,7 +930,7 @@ void ComponentsPanel::DrawPanel(EditorContext& editor_ctx)
             LightComponent* light = ecs.GetComponent<LightComponent>(entity);
             if (BeginProperties("light"))
             {
-                Property("Color"); ImGui::ColorEdit4("##color", &light->GetColor().x);
+                Property("Color"); ImGui::ColorEdit3("##color", &light->GetColor().x);
                 Vec3Control("Direction", light->GetDirection(), 0.0f, 0.01f, -1.0f, 1.0f);
 
                 Property("Type");
@@ -1036,8 +1036,8 @@ void ComponentsPanel::DrawPanel(EditorContext& editor_ctx)
                 Property("Size start");        ImGui::DragFloat("##size start", &particle->size_start_, 0.01f, 0.01f, 100.0f);
                 Property("Size end");        ImGui::DragFloat("##size end", &particle->size_end_, 0.01f, 0.01f, 100.0f);
 
-                Property("Color start"); ImGui::ColorEdit4("##color start", &particle->color_start_.x);
-                Property("Color end"); ImGui::ColorEdit4("##color end", &particle->color_end_.x);
+                Property("Color start"); ImGui::ColorEdit3("##color start", &particle->color_start_.x);
+                Property("Color end"); ImGui::ColorEdit3("##color end", &particle->color_end_.x);
 
 
 

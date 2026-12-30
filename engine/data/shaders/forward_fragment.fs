@@ -1,4 +1,4 @@
-#version 460 core
+#version 450 core
 
 //Textures
 uniform sampler2D uDiffuseTexture;
@@ -122,10 +122,10 @@ void main(){
     if(light_type != 0){
         L = normalize(light_pos - worldPos);
         float distance = length(light_pos - worldPos);
-        float cutoff = clamp(1.0 - distance / light_radius, 0.0, 1.0);
+        float cutoff = clamp(1.0 - distance / max(light_radius, 0.0001), 0.0, 1.0);
         float attenuation = cutoff * cutoff;
 
-        if(light_type == 2){
+        if(light_type == 1){
             vec3 spotDir = normalize(light_dirr);
             float theta = dot(normalize(-L), spotDir);
             float epsilon = light_innerCutoff - light_outerCutoff;
@@ -145,11 +145,12 @@ void main(){
 
     float NdotL = max(dot(N, L), 0.0);
     vec3 H = normalize(V + L);
-    float roughness = clamp(0.0, 0.045, 1.0);
-    float metallic = 0.0;
-    float ao = 1.0;
-
-    vec3 albedo = texture(uDiffuseTexture, UV).rgb;
+    float roughness = clamp(uRoughness * (uHasRoughness == 1 ? texture(uRoughnessTexture, UV).g : 1.0), 0.045, 1.0);
+    float metallic = uMetallic * (uHasMetallic == 1 ? texture(uMetallicTexture, UV).b : 1.0);
+    float ao = uHasAO == 1 ? texture(uAOTexture, UV).r : 1.0;
+    vec4 base = uColor;
+    if (uHasAlbedo == 1) base *= texture(uDiffuseTexture, UV);
+    vec3 albedo = base.rgb;
 
     vec3 F0 = mix(vec3(0.04), albedo, metallic);
     float NDF = DistributionGGX(N, H, roughness);
@@ -163,10 +164,10 @@ void main(){
     vec3 kD = (vec3(1.0) - F) * (1.0 - metallic);
     vec3 Lo = (kD * albedo / PI + specular) * radiance * NdotL;
 
-    vec3 color = Lo * uColor.rgb;
+    vec3 color = Lo;
     if(uFirstLight == 1){
         vec3 ambient = vec3(0.03) * albedo * ao;
-        color = ambient + Lo * uColor.rgb;
+        color = ambient + Lo;
         color = color / (color + vec3(1.0));
         color = pow(color, vec3(1.0/2.2));
     }
@@ -174,6 +175,6 @@ void main(){
     vec4 fragPosLightSpace = uLightSpaceMatrix * vec4(worldPos, 1.0);
     float shadow = ShadowCalculation(fragPosLightSpace, N, L);
 
-    FragColor = vec4(color, uColor.a);
+    FragColor = vec4(color, base.a);
 }
 

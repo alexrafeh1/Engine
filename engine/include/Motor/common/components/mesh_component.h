@@ -18,8 +18,10 @@ public:
 	MeshComponent(MeshComponent&& other);
 	MeshComponent& operator=(MeshComponent&& other);
 
-	void SetModel(std::shared_future<std::shared_ptr<Model>> model) {
-		model_ = model;
+	void SetModel(std::shared_future<std::shared_ptr<Model>> model, std::string path = {}) {
+        requested_path_ = std::move(path);
+		model_ = std::move(model);
+		dirty_ = true;
 	}
 
 	std::vector<Mesh>* GetMeshes() const{
@@ -47,7 +49,7 @@ public:
 	}
 
 
-	const std::string& GetPath() {
+	std::string GetPath() const {
 		if (!IsValid()) return "Empty";
 
 		return model_.get().get()->path;
@@ -59,18 +61,18 @@ public:
 
 	void Update()
 	{
-		if (!IsValid() && !dirty_)
+		if (!dirty_ || !IsValid())
 			return;
 
-		const auto* meshes = GetMeshes();
+		auto* meshes = GetMeshes();
 
 		if (!meshes)
 			return;
 
-		for (const auto& mesh : *meshes){
-			for (const auto& submesh : mesh.meshes)
+		for (auto& mesh : *meshes){
+			for (auto& submesh : mesh.meshes)
 			{
-				LoadToGpu::BindToVao(const_cast<GPUSubMesh&>(submesh));
+				LoadToGpu::BindToVao(submesh);
 			}
 		}
 		dirty_ = false;
@@ -90,6 +92,7 @@ public:
 
 private:
 	std::shared_future<std::shared_ptr<Model>> model_;
+    std::string requested_path_;
 	bool dirty_ = true;
 };
 

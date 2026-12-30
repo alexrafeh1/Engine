@@ -1,4 +1,24 @@
 #include "Motor/common/component_data/mesh_data.h"
+#include <utility>
+
+GPUSubMesh::~GPUSubMesh() {
+    if (VAO_) glDeleteVertexArrays(1, &VAO_);
+}
+
+GPUSubMesh::GPUSubMesh(GPUSubMesh&& other) noexcept {
+    *this = std::move(other);
+}
+
+GPUSubMesh& GPUSubMesh::operator=(GPUSubMesh&& other) noexcept {
+    if (this != &other) {
+        if (VAO_) glDeleteVertexArrays(1, &VAO_);
+        VAO_ = std::exchange(other.VAO_, 0);
+        buffer_ = std::move(other.buffer_);
+        material_id = other.material_id;
+        index_count_ = other.index_count_;
+    }
+    return *this;
+}
 
 
 std::optional<GPUSubMesh> LoadToGpu::CreateMesh(std::optional<CPUSubMesh>& source)
@@ -25,6 +45,7 @@ std::optional<GPUSubMesh> LoadToGpu::CreateMesh(std::optional<CPUSubMesh>& sourc
 
 void LoadToGpu::BindToVao(GPUSubMesh& mesh)
 {
+    if (mesh.VAO_) return;
     glCreateVertexArrays(1, &mesh.VAO_);
 
     mesh.buffer_->BindVertexBuffer(sizeof(Vertex), mesh.VAO_);

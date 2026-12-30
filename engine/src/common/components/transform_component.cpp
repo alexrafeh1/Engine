@@ -12,39 +12,10 @@ TransformComponent::~TransformComponent()
 {
 }
 
-TransformComponent::TransformComponent(const TransformComponent& other) :
-    position_(other.position_),
-    rotation_(other.rotation_),
-    scale_(other.scale_)
-{
-}
-
-TransformComponent& TransformComponent::operator=(const TransformComponent& other)
-{
-    if (this != &other) {
-        position_ = other.position_;
-        rotation_ = other.rotation_;
-        scale_ = other.scale_;
-    }
-    return *this;
-}
-
-TransformComponent::TransformComponent(TransformComponent&& other) : 
-    position_(std::move(other.position_)),
-    rotation_(std::move(other.rotation_)),
-    scale_(std::move(other.scale_))
-{
-}
-
-TransformComponent& TransformComponent::operator=(TransformComponent&& other)
-{
-    if (this != &other) {
-        position_ = std::move(other.position_);
-        rotation_ = std::move(other.rotation_);
-        scale_ = std::move(other.scale_);
-    }
-    return *this;
-}
+TransformComponent::TransformComponent(const TransformComponent&) = default;
+TransformComponent& TransformComponent::operator=(const TransformComponent&) = default;
+TransformComponent::TransformComponent(TransformComponent&&) = default;
+TransformComponent& TransformComponent::operator=(TransformComponent&&) = default;
 
 glm::mat4 TransformComponent::GetLocalMatrix() const
 {
@@ -52,9 +23,10 @@ glm::mat4 TransformComponent::GetLocalMatrix() const
 
     matrix = glm::translate(matrix, position_);
 
-    matrix = glm::rotate( matrix,  rotation_.x, glm::vec3(1.0f, 0.0f, 0.0f));
-    matrix = glm::rotate( matrix, rotation_.y, glm::vec3(0.0f, 1.0f, 0.0f) );
-    matrix = glm::rotate(matrix, rotation_.z,  glm::vec3(0.0f, 0.0f, 1.0f));
+    const auto r = glm::radians(rotation_);
+    matrix = glm::rotate(matrix, r.z, glm::vec3(0, 0, 1));
+    matrix = glm::rotate(matrix, r.y, glm::vec3(0, 1, 0));
+    matrix = glm::rotate(matrix, r.x, glm::vec3(1, 0, 0));
 
     matrix = glm::scale(matrix, scale_);
 
@@ -65,15 +37,16 @@ glm::mat4 TransformComponent::GetWorldMatrix(ECSManager& ecs)
 {
     glm::mat4 local = GetLocalMatrix();
 
-    if (parent == INVALID_ENTITY)
-        return local;
-
-    TransformComponent* parentTransform = ecs.GetComponent<TransformComponent>(parent);
-
-    if (!parentTransform)
-        return local;
-
-    return parentTransform->GetWorldMatrix(ecs) * local;
+    auto next = parent;
+    glm::mat4 world = local;
+    for (size_t depth = 0; next != INVALID_ENTITY; ++depth) {
+        if (depth >= ecs.GetSize()) return local; // cyclic hierarchy
+        auto* ancestor = ecs.GetComponent<TransformComponent>(next);
+        if (!ancestor) break;
+        world = ancestor->GetLocalMatrix() * world;
+        next = ancestor->parent;
+    }
+    return world;
 }
 
 

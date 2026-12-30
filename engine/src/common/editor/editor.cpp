@@ -73,6 +73,7 @@ void Editor::Render()
 
 void Editor::Shutdown()
 {
+    ImGui::DestroyPlatformWindows();
     ImGui_ImplOpenGL3_Shutdown();
     ImGui_ImplGlfw_Shutdown();
 

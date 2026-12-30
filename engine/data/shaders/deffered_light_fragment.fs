@@ -1,4 +1,4 @@
-#version 460 core
+#version 450 core
 
 //textures
 uniform sampler2D gDiffuse;
@@ -9,6 +9,9 @@ uniform sampler2D gShadow;
 
 
 uniform int uFirstPass;
+uniform bool uShadows;
+uniform bool uResolve;
+uniform sampler2D uLighting;
 
 in vec2 UV;
 
@@ -111,6 +114,12 @@ vec3 fresnelSchlick(float cosTheta, vec3 F0)
 
 void main(){
 
+    if (uResolve) {
+        vec3 color = texture(uLighting, UV).rgb;
+        color = color / (color + vec3(1.0));
+        FragColor = vec4(pow(max(color, vec3(0)), vec3(1.0/2.2)), 1.0);
+        return;
+    }
     vec4 normalRoughness = texture(gNormal, UV);
     vec3 albedo = texture(gDiffuse, UV).rgb;
 
@@ -129,10 +138,10 @@ void main(){
     if(light_type != 0){
         L = normalize(light_pos - worldPos);
         float distance = length(light_pos - worldPos);
-        float cutoff = clamp(1.0 - distance / light_radius, 0.0, 1.0);
+        float cutoff = clamp(1.0 - distance / max(light_radius, 0.0001), 0.0, 1.0);
         float attenuation = cutoff * cutoff;
 
-        if(light_type == 2){
+        if(light_type == 1){
             vec3 spotDir = normalize(light_dirr);
             float theta = dot(normalize(-L), spotDir);
             float epsilon = light_innerCutoff - light_outerCutoff;
@@ -168,16 +177,8 @@ void main(){
     vec3 kD = (vec3(1.0) - F) * (1.0 - metallic);
     vec3 Lo = (kD * albedo / PI + specular) * radiance * NdotL;
 
-    vec3 color = Lo ;
-    if(uFirstPass == 1){
-      vec3 ambient = vec3(0.03) * albedo * ao;
-      color = ambient + Lo ;
-      color = color / (color + vec3(1.0));
-      color = pow(color, vec3(1.0/2.2));
-    }
-
     vec4 fragPosLightSpace = uLightSpaceMatrix * vec4(worldPos, 1.0);
-    float shadow = ShadowCalculation(fragPosLightSpace, N, L);
-
-    FragColor = vec4(  color, 1.0);
+    float shadow = uShadows ? ShadowCalculation(fragPosLightSpace, N, L) : 0.0;
+    vec3 ambient = uFirstPass == 1 ? vec3(0.03) * albedo * ao : vec3(0);
+    FragColor = vec4(ambient + (1.0 - shadow) * Lo, 1.0);
 }

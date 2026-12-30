@@ -3,6 +3,7 @@
 
 
 #include "../deps/glm/glm.hpp"
+#include <nlohmann/json.hpp>
 
 
 enum class BodyType
@@ -15,6 +16,8 @@ enum class BodyType
 class RigidBodyComponent{
 
 public:
+    void Serialize(nlohmann::json& json);
+    void Deserialize(const nlohmann::json& json, struct DeserializeContext& context);
     BodyType type = BodyType::Dynamic;
 
 
@@ -22,9 +25,9 @@ public:
 
 
     float mass = 1.0f;
-    glm::vec3 accumulator;
-    glm::vec3 position;
-    glm::vec3 velocity;
+    glm::vec3 accumulator{0.f};
+    glm::vec3 position{0.f};
+    glm::vec3 velocity{0.f};
 
 
 

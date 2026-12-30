@@ -3,7 +3,7 @@
 
 #include <vector>
 #include "../deps/glm/glm.hpp"
-#include <glad/gl.h>
+
 #include <nlohmann/json.hpp>
 #include <string>
 

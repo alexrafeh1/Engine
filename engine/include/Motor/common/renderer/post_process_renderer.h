@@ -10,11 +10,14 @@ class PostProcess : public RenderInterface {
 public:
 
 	PostProcess();
-	virtual void Render(RenderContex& render) override;
+	~PostProcess() override;
+    PostProcess(const PostProcess&) = delete;
+    PostProcess& operator=(const PostProcess&) = delete;
+    virtual void Render(RenderContex& render) override;
 
 private:
 
-	GLuint VAO, VBO, EBO;
+	GLuint VAO = 0, VBO = 0, EBO = 0;
 };
 
 #endif // !__POST_PROCESS_RENDERED_H__ 

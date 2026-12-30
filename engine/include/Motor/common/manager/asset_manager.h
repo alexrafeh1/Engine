@@ -81,9 +81,9 @@ public:
 		}
 
 		//if not create
-		auto future_asset = job_system_.Submit([path,asset]() {
+		auto future_asset = job_system_.Submit([path,load = asset->function_]() {
 
-			auto create = asset->function_(path);
+			auto create = load(path);
 			if (!create)return std::shared_ptr<T>{};
 
 			auto shared_asset = std::make_shared<T>(std::move(create.value()));
@@ -118,7 +118,7 @@ public:
 
 	void LoadDirectory(std::string directory_path) {
 		for (const auto& entry : fs::recursive_directory_iterator(directory_path)) {
-			if (entry.is_regular_file() && (entry.path().extension() == ".obj" || entry.path().extension() == ".glb" || entry.path().extension() == ".gltf" || entry.path().extension() == ".fbx")) {
+			if (entry.is_regular_file() && (entry.path().extension() == ".glb" || entry.path().extension() == ".gltf")) {
 				std::string obj_path = entry.path().generic_string();
 				paths_model.push_back(obj_path);
 			}

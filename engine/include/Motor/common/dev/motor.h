@@ -1,5 +1,5 @@
 #ifndef  __MOTOR_H__
-#define __MOTOTR_H__ 1
+#define __MOTOR_H__ 1
 
 #include <Motor/common/dev/window.h>
 #include <optional>

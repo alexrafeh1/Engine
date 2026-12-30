@@ -13,74 +13,18 @@ ShadowRenderer::ShadowRenderer(std::shared_ptr<Program> shadow_program):
 
 glm::mat4 ShadowRenderer::GetLightMatrix(RenderContex& render, LightComponent* light, TransformComponent* transform)
 {
-    glm::mat4 matrix;
-
-    glm::vec3 lightDir = glm::normalize(light->direction);
-    glm::vec3 lightPos = -lightDir * 50.0f;
-
-    glm::mat4 lightView = glm::lookAt(
-        lightPos,
-        glm::vec3(0.0f),
-        glm::vec3(0.0f, 1.0f, 0.0f)
-    );
-
-    glm::mat4 lightProjection;
-
-    float near_plane = 0.1f;
-    float far_plane = 100.0f;
-    float fov = glm::radians(light->outerCutoff * 2.0f);
-    float outerAngle = glm::radians(light->outerCutoff * 2.0f);
-
-    switch (light->type_) {
-    case LightType::Directional_Light:
-
-
-        lightProjection = glm::ortho(
-            -30.0f, 30.0f,
-            -30.0f, 30.0f,
-            near_plane, far_plane
-        );
-
-        matrix = lightProjection * lightView;
-        break;
-
-    case LightType::Point_Light:
-
-        glm::mat4 world = transform->GetWorldMatrix(*render.ecs);
-
-        glm::vec3 position = glm::vec3(world[3]);
-        glm::vec3 direction = glm::normalize(light->direction);
-
-        glm::vec3 up(0.0f, 1.0f, 0.0f);
-
-        // Evitar que direction y up sean paralelos
-        if (abs(glm::dot(direction, up)) > 0.99f)
-            up = glm::vec3(0.0f, 0.0f, 1.0f);
-
-        lightView = glm::lookAt(
-            position,
-            position + direction,
-            up
-        );
-
-        lightProjection = glm::perspective(
-            outerAngle * 2.0f,
-            1.0f,
-            near_plane,
-            light->radius
-        );
-
-        matrix = lightProjection * lightView;
-        break;
-
-    case LightType::Spot_Light:
-
-        break;
-
-
+    const glm::vec3 direction = glm::length(light->direction) > 0.0001f
+        ? glm::normalize(light->direction) : glm::vec3(0, 0, -1);
+    const glm::vec3 up = glm::abs(direction.y) > 0.99f
+        ? glm::vec3(0, 0, 1) : glm::vec3(0, 1, 0);
+    if (light->type_ == LightType::Directional_Light) {
+        const auto view = glm::lookAt(-direction * 50.f, glm::vec3(0), up);
+        return glm::ortho(-30.f, 30.f, -30.f, 30.f, 0.1f, 100.f) * view;
     }
-
-    return matrix;
+    const glm::vec3 position(transform->GetWorldMatrix(*render.ecs)[3]);
+    const auto view = glm::lookAt(position, position + direction, up);
+    const float fov = 2.f * glm::acos(glm::clamp(light->outerCutoff, 0.01f, 0.9999f));
+    return glm::perspective(fov, 1.f, 0.1f, glm::max(0.11f, light->radius)) * view;
 }
 
 
@@ -104,16 +48,22 @@ glm::mat4 ShadowRenderer::RenderShadowInfo(RenderContex& render, LightComponent*
         if (!mesh->IsValid())continue;
 
 
-        shadow_program_->SetUniform("uModel", transform->GetWorldMatrix(*render.ecs));
         shadow_program_->SetUniform("uLightSpaceMatrix", lightSpaceMatrix);
-
-        for (const auto& meshData : *mesh->GetMeshes()) {
-            for (const auto& m : meshData.meshes) {
-                glBindVertexArray(m.VAO_);
-                glDrawElements(GL_TRIANGLES, m.index_count_, GL_UNSIGNED_INT, nullptr);
-                glBindVertexArray(0);
+        const auto* model = mesh->GetModel();
+        auto draw = [&](auto&& self, size_t index, const glm::mat4& parent) -> void {
+            const auto& node = model->hierarchy[index];
+            const auto world = parent * node.localMatrix;
+            if (node.meshIndex >= 0 && size_t(node.meshIndex) < model->mesh.size()) {
+                shadow_program_->SetUniform("uModel", world);
+                for (const auto& m : model->mesh[node.meshIndex].meshes) {
+                    glBindVertexArray(m.VAO_);
+                    glDrawElements(GL_TRIANGLES, m.index_count_, GL_UNSIGNED_INT, nullptr);
+                }
             }
-        }
+            for (auto child : node.children) self(self, child, world);
+        };
+        for (auto root : model->roots)
+            draw(draw, root, transform->GetWorldMatrix(*render.ecs));
     }
 
     return lightSpaceMatrix;

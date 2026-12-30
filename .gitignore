@@ -43,6 +43,9 @@ build/
 Build/
 build-*/
 
+# data
+*data/assets/
+
 # CMake generated files
 CMakeFiles/
 CMakeCache.txt

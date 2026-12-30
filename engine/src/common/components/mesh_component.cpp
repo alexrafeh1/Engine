@@ -12,22 +12,14 @@ MeshComponent::~MeshComponent()
 {
 }
 
-MeshComponent::MeshComponent(MeshComponent&& other):
-model_(std::move(other.model_))
-{
-}
-
-MeshComponent& MeshComponent::operator=(MeshComponent&& other)
-{
-	model_ = std::move(other.model_);
-	return *this;
-}
-
-
+MeshComponent::MeshComponent(MeshComponent&&) = default;
+MeshComponent& MeshComponent::operator=(MeshComponent&&) = default;
 
 void MeshComponent::Serialize(nlohmann::json& json) {
     if (IsValid()) {
         json["MeshComponent"]["Model"] = model_.get().get()->path;
+    } else if (!requested_path_.empty()) {
+        json["MeshComponent"]["Model"] = requested_path_;
     }
 }
 
@@ -35,5 +27,5 @@ void MeshComponent::Deserialize(const nlohmann::json& json, struct DeserializeCo
     const auto& data = json["MeshComponent"];
     std::string path = data["Model"];
 
-    model_ = context.assetManager.Get<Model>(path);
+    SetModel(context.assetManager.Get<Model>(path), path);
 }

@@ -1,4 +1,5 @@
 #include "../deps/glm/glm.hpp"
+#include <nlohmann/json.hpp>
 
 #ifndef __COLLIDER_COMPONENT_H__
 #define __COLLIDER_COMPONENT_H__ 1
@@ -20,7 +21,9 @@ struct CollisionInfo {
 };
 
 class ColliderComponent{
-    public:
+public:
+    void Serialize(nlohmann::json& json);
+    void Deserialize(const nlohmann::json& json, struct DeserializeContext& context);
 
         CollisionInfo CheckCollision(
              TransformComponent* tA,

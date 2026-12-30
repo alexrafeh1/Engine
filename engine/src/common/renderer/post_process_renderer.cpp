@@ -52,3 +52,8 @@ void PostProcess::Render(RenderContex& render)
     }
 
 }
+PostProcess::~PostProcess() {
+    const GLuint buffers[] = {VBO, EBO};
+    glDeleteBuffers(sizeof(buffers) / sizeof(buffers[0]), buffers);
+    glDeleteVertexArrays(1, &VAO);
+}

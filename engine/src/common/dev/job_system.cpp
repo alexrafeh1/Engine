@@ -1,28 +1,37 @@
 #include "Motor/common/dev/job_system.h"
 
 #include <glad/gl.h>
+#include <stdexcept>
 #include <GLFW/glfw3.h>
 
 
 JobSystem::JobSystem(size_t workerCount, GLFWwindow* main_window)
 {
 
+    if (!workerCount) workerCount = 1;
     workers_.reserve(workerCount);
     shared_window_.reserve(workerCount);
-
     glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE);
-
-    for (size_t i = 0; i < workerCount; ++i)
-    {
-
-         GLFWwindow* window = glfwCreateWindow(1, 1, "", nullptr, main_window);
-
-         shared_window_.push_back(window);
-         workers_.emplace_back(&JobSystem::WorkerLoop,this,static_cast<int>(i));
+    for (size_t i = 0; i < workerCount; ++i) {
+        auto* window = glfwCreateWindow(1, 1, "", nullptr, main_window);
+        if (!window) break;
+        shared_window_.push_back(window);
+    }
+    glfwWindowHint(GLFW_VISIBLE, GLFW_TRUE);
+    if (shared_window_.empty())
+        throw std::runtime_error("Cannot create shared OpenGL context");
+    try {
+        for (size_t i = 0; i < shared_window_.size(); ++i)
+            workers_.emplace_back(&JobSystem::WorkerLoop, this, static_cast<int>(i));
+    } catch (...) {
+        Stop();
+        throw;
     }
 }
 
-JobSystem::~JobSystem()
+JobSystem::~JobSystem() { Stop(); }
+
+void JobSystem::Stop()
 {
     {
         std::lock_guard<std::mutex> lock(mutex_);
@@ -37,7 +46,6 @@ JobSystem::~JobSystem()
             worker.join();
     }
 
-    glfwMakeContextCurrent(nullptr);
 
     for (GLFWwindow* window : shared_window_)
     {
@@ -66,8 +74,10 @@ void JobSystem::WorkerLoop(int i)
                     return !jobs_.empty() || !running_;
                 });
 
-            if (!running_ && jobs_.empty())
+            if (!running_ && jobs_.empty()) {
+                glfwMakeContextCurrent(nullptr);
                 return;
+            }
 
             job = std::move(jobs_.front());
             jobs_.pop();

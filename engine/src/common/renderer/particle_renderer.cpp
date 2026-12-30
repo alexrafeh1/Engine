@@ -97,18 +97,26 @@ void ParticleRenderer::Render(RenderContex& render)
         ParticleComponent* particle = *particle_it;
         TransformComponent* transform = *transform_it;
 
-        glNamedBufferData(positionVBO_, particle->GetCount() * sizeof(glm::vec3), particle->GetRenderInfo().posision.data(), GL_STREAM_DRAW);
-        glNamedBufferData(colorVBO_, particle->GetCount() * sizeof(glm::vec3), particle->GetRenderInfo().color.data(), GL_STREAM_DRAW);
-        glNamedBufferData(sizeVBO_, particle->GetCount() * sizeof(float), particle->GetRenderInfo().size.data(), GL_STREAM_DRAW);
+        const auto count = particle->GetRenderInfo().posision.size();
+        if (!count) continue;
+        glNamedBufferData(positionVBO_, count * sizeof(glm::vec3), particle->GetRenderInfo().posision.data(), GL_STREAM_DRAW);
+        glNamedBufferData(colorVBO_, count * sizeof(glm::vec3), particle->GetRenderInfo().color.data(), GL_STREAM_DRAW);
+        glNamedBufferData(sizeVBO_, count * sizeof(float), particle->GetRenderInfo().size.data(), GL_STREAM_DRAW);
 
         program_->SetUniform("uModel", transform->GetWorldMatrix(*render.ecs));
        
        glBindVertexArray(VAO_);
-       glDrawElementsInstanced(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr, static_cast<GLsizei>(particle->GetCount()));
+       glDrawElementsInstanced(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr, static_cast<GLsizei>(count));
 
     }
 
     glBindVertexArray(0);
 
 
+}
+
+ParticleRenderer::~ParticleRenderer() {
+    const GLuint buffers[] = {quadVBO_, EBO_, positionVBO_, colorVBO_, sizeVBO_};
+    glDeleteBuffers(sizeof(buffers) / sizeof(buffers[0]), buffers);
+    glDeleteVertexArrays(1, &VAO_);
 }

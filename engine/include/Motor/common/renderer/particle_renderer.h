@@ -11,7 +11,10 @@
 class ParticleRenderer : public RenderInterface {
 public:
 	ParticleRenderer(std::shared_ptr<Program> program);
-	virtual void Render(RenderContex& render) override;
+	~ParticleRenderer() override;
+    ParticleRenderer(const ParticleRenderer&) = delete;
+    ParticleRenderer& operator=(const ParticleRenderer&) = delete;
+    virtual void Render(RenderContex& render) override;
 
 private:
 	std::shared_ptr<Program> program_;
@@ -19,7 +22,7 @@ private:
 	GLuint VAO_ = 0;
 	GLuint quadVBO_ = 0;
 	GLuint EBO_ = 0;
-	GLuint instanceVBO_;
+
 
 	GLuint positionVBO_;
 	GLuint colorVBO_;

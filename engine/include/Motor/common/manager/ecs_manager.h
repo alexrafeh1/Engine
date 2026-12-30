@@ -15,6 +15,7 @@
 #include <string>
 #include <string_view>
 #include <random>
+#include <stdexcept>
 
 using UUID = std::string;
 
@@ -29,6 +30,7 @@ inline UUID GenerateUUID()
 
 class ECSListBase {
 public:
+	virtual ~ECSListBase() = default;
 	virtual void grow() = 0;
 	virtual size_t size() = 0;
 	virtual void erase(size_t entity) = 0;
@@ -58,7 +60,7 @@ public:
 	}
 
 	virtual void Serialize(nlohmann::json& json,size_t entity)override {
-		if (list_.empty())return;
+		if (entity >= list_.size()) return;
 
 		if (!list_[entity])
 			return;
@@ -69,7 +71,7 @@ public:
 	}
 
 	virtual void Deserialize(const nlohmann::json& json, size_t entity, DeserializeContext& context)override {
-		if (list_.empty())return;
+		if (entity >= list_.size()) return;
 
 		if (list_[entity])
 			return;
@@ -97,48 +99,22 @@ class ECSManager {
 public:
 
 
-	size_t AddEntity() {
-
-		UUID uuid = GenerateUUID();
-
-		if (CheckEmptySlot()) {
-			return GetEmptySlot();
-		}
-
-		size_t size = component.begin()->second->size();
-
-		uuids_.emplace_back();
-
-		for (auto& c : component) {
-			c.second->grow();
-		}
-
-		uuids_[size] = uuid;
-		uuidToEntity_[uuid] = size;
-
-
-		return size;
-	}
+	size_t AddEntity() { return AddEntity(GenerateUUID()); }
 
 	size_t AddEntity(const UUID& uuid) {
+		if (uuid.empty() || uuidToEntity_.contains(uuid))
+			throw std::invalid_argument("Invalid or duplicate entity UUID");
 
+		size_t id = uuids_.size();
 		if (CheckEmptySlot()) {
-			return GetEmptySlot();
+			id = GetEmptySlot();
+		} else {
+			uuids_.emplace_back();
+			for (auto& c : component) c.second->grow();
 		}
-
-		size_t size = component.begin()->second->size();
-
-		uuids_.emplace_back();
-
-		for (auto& c : component) {
-			c.second->grow();
-		}
-
-		uuids_[size] = uuid;
-		uuidToEntity_[uuid] = size;
-
-
-		return size;
+		uuids_[id] = uuid;
+		uuidToEntity_[uuid] = id;
+		return id;
 	}
 
 	UUID GetUUID(size_t entity) const
@@ -178,7 +154,7 @@ public:
 
 
 	size_t GetSize() const {
-		return component.begin()->second->size();
+		return uuids_.size();
 	}
 
 	void SerializeComponents(nlohmann::json& json, size_t e) const {
@@ -188,6 +164,7 @@ public:
 	}
 
 	void DeserializeComponents(const nlohmann::json& json, size_t e, DeserializeContext& context) const {
+		if (e >= uuids_.size() || uuids_[e].empty()) return;
 		for (auto& c : component) {
 			c.second->Deserialize(json, e, context);
 		}
@@ -279,7 +256,8 @@ template<typename T>
 void ECSManager::AddComponentType(std::string name) {
 	size_t hash = typeid(T).hash_code();
 	using vt = std::unordered_map<std::size_t, std::unique_ptr<ECSListBase>>::value_type;
-	std::unique_ptr<ECSListBase> ecslbptr = std::make_unique<ECSList<T>>(name);
+	auto ecslbptr = std::make_unique<ECSList<T>>(name);
+	ecslbptr->list_.resize(uuids_.size());
 	component.insert(vt{ hash,std::move(ecslbptr) });
 }
 
@@ -289,7 +267,7 @@ std::vector<std::optional<T>>& ECSManager::GetComponentVector()
 	std::size_t hash = typeid(T).hash_code();
 	auto it = component.find(hash);
 	if (it == component.end()) {
-		assert(false && "Component unknown");
+		throw std::logic_error("Component unknown");
 	}
 
 	auto derived = static_cast<ECSList<T>*>(it->second.get());
@@ -329,6 +307,7 @@ T* ECSManager::AddComponent(size_t entity) {
 		return nullptr;
 	}
 
+	if (uuids_[entity].empty()) return nullptr;
 	vector[entity].emplace();
 	return &vector[entity].value();
 
@@ -338,7 +317,7 @@ template<typename T>
 void ECSManager::RemoveComponent(size_t entity) {
 	std::vector<std::optional<T>>& vector = GetComponentVector<T>();
 	if (entity >= vector.size()) {
-		vector.resize(entity + 1);
+		return;
 	}
 
 	vector[entity].reset();
@@ -369,7 +348,7 @@ public:
 	}
 
 	virtual ~EntityHandle() {
-		ecs_.RemoveEntity(entity_);
+		Destroy();
 	}
 
 	EntityHandle(const EntityHandle&) = delete;
@@ -383,6 +362,7 @@ public:
 
 	void Destroy() {
 		ecs_.RemoveEntity(entity_);
+		entity_ = SIZE_MAX;
 	}
 
 	size_t GetId() const { return entity_; }

@@ -243,3 +243,32 @@ void ColliderComponent::ResolveCollision(
     if (rbB && invMassB > 0.0f)
         rbB->velocity += frictionImpulse * invMassB;
 }
+void ColliderComponent::Serialize(nlohmann::json& json) {
+    auto& data = json["ColliderComponent"];
+    data["type"] = type;
+    data["radius"] = radius;
+    data["isTrigger"] = isTrigger;
+    data["halfExtent"] = {halfExtent.x, halfExtent.y, halfExtent.z};
+    data["size"] = {size.x, size.y, size.z};
+    data["offset"] = {offset.x, offset.y, offset.z};
+}
+
+void ColliderComponent::Deserialize(const nlohmann::json& json, DeserializeContext&) {
+    const auto& data = json.at("ColliderComponent");
+    if (!data.is_object()) return;
+    type = data.value("type", type);
+    radius = data.value("radius", radius);
+    isTrigger = data.value("isTrigger", isTrigger);
+    if (data.contains("halfExtent")) {
+        const auto& v = data.at("halfExtent");
+        halfExtent = glm::vec3(v.at(0).get<float>(), v.at(1).get<float>(), v.at(2).get<float>());
+    }
+    if (data.contains("size")) {
+        const auto& v = data.at("size");
+        size = glm::vec3(v.at(0).get<float>(), v.at(1).get<float>(), v.at(2).get<float>());
+    }
+    if (data.contains("offset")) {
+        const auto& v = data.at("offset");
+        offset = glm::vec3(v.at(0).get<float>(), v.at(1).get<float>(), v.at(2).get<float>());
+    }
+}

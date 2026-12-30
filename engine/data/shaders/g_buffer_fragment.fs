@@ -1,4 +1,4 @@
-#version 460 core
+#version 450 core
 
 layout(location=0) out vec4 gAlbedo;
 layout(location=1) out vec4 gNormalRoughness;
@@ -56,15 +56,15 @@ void main()
         normal = normalize(TBN * normalMap);
     }
 
-    float roughness = 0.2;
-    float metallic = 0.3;
+    float roughness = uRoughness;
+    float metallic = uMetallic;
     float ao = 1.0;
 
      if (uHasRoughness == 1)
-         roughness = texture(uRoughnessTexture, UV).g;
+         roughness *= texture(uRoughnessTexture, UV).g;
 
      if (uHasMetallic == 1)
-         metallic = texture(uMetallicTexture, UV).b;
+         metallic *= texture(uMetallicTexture, UV).b;
 
      if (uHasAO == 1)
         ao = texture(uAOTexture, UV).r;

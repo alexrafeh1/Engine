@@ -58,22 +58,23 @@ struct Material
 
 struct CPUSubMesh {
 	StaticMesh mesh;
-	int32_t material_id;
+	int32_t material_id = -1;
 };
 
 struct GPUSubMesh {
-	unsigned int VAO_;
+	unsigned int VAO_ = 0;
 	std::unique_ptr<Buffer> buffer_;
-	int32_t material_id;
-	GLsizei index_count_;
+	int32_t material_id = -1;
+	GLsizei index_count_ = 0;
 
 	GPUSubMesh() = default;
 
 	GPUSubMesh(const GPUSubMesh&) = delete;
 	GPUSubMesh& operator=(const GPUSubMesh&) = delete;
 
-	GPUSubMesh(GPUSubMesh&&) noexcept = default;
-	GPUSubMesh& operator=(GPUSubMesh&&) noexcept = default;
+	~GPUSubMesh();
+	GPUSubMesh(GPUSubMesh&&) noexcept;
+	GPUSubMesh& operator=(GPUSubMesh&&) noexcept;
 };
 
 struct Hierarchy {

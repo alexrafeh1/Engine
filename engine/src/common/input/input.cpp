@@ -13,6 +13,10 @@ glm::vec2 Input::mouse_delta_;
 
 void Input::Init(GLFWwindow* window)
 {
+    double x, y;
+    glfwGetCursorPos(window, &x, &y);
+    previous_mouse_position_ = mouse_position_ = glm::vec2(x, y);
+    mouse_delta_ = glm::vec2(0.f);
     glfwSetKeyCallback(window, KeyCallback);
     glfwSetMouseButtonCallback(window, MouseButtonCallback);
     glfwSetCursorPosCallback(window, MousePosition);

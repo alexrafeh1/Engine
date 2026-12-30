@@ -4,9 +4,6 @@
 #include <vector>
 #include "../deps/glm/glm.hpp"
 #include <random>
-#include "Motor/common/component_data/mesh_data.h"
-#include <memory>
-#include <future>
 #include <nlohmann/json.hpp>
 
 
@@ -17,23 +14,23 @@ enum class MeshType {
 
 
 struct RenderParticles {
-	std::vector<glm::vec3> posision = { glm::vec3(0.0f) };
-	std::vector<glm::vec3> color = { glm::vec3(0.0f) };
-	std::vector<float> size = { 0.0f };
+	std::vector<glm::vec3> posision;
+	std::vector<glm::vec3> color;
+	std::vector<float> size;
 };
 
 struct Particles {
-	std::vector<glm::vec3> posision = { glm::vec3(0.0f) };
-	std::vector<float> velocity = { 0.0f };
-	std::vector<float> time_alive = { 0.0f };
-	std::vector<float> live_time = { 0.0f };
-	std::vector<glm::vec3> dirrection = { glm::vec3(0.0f) };
-	std::vector<glm::vec3> color = { glm::vec3(0.0f) };
-	std::vector<float> size = { 0.0f };
+	std::vector<glm::vec3> posision;
+	std::vector<float> velocity;
+	std::vector<float> time_alive;
+	std::vector<float> live_time;
+	std::vector<glm::vec3> dirrection;
+	std::vector<glm::vec3> color;
+	std::vector<float> size;
 
 	//Pool
 	std::vector<size_t> free_index;
-	std::vector<bool> is_alive = { false };
+	std::vector<bool> is_alive;
 };
 
 class ParticleComponent {
@@ -59,24 +56,24 @@ public:
 	void Deserialize(const nlohmann::json& json, struct DeserializeContext& context);
 
 	//Parameters
-	int amount_;
+	int amount_{100};
 
-	float spawn_rate_;
-	float live_time_;
+	float spawn_rate_{0.1f};
+	float live_time_{1.f};
 
-	glm::vec3 dirrection_;
+	glm::vec3 dirrection_{0.f, 1.f, 0.f};
 
 	//Color
-	glm::vec3 color_start_;
-	glm::vec3 color_end_;
+	glm::vec3 color_start_{1.f};
+	glm::vec3 color_end_{0.f};
 
 	//Size
-	float size_start_;
-	float size_end_;
+	float size_start_{1.f};
+	float size_end_{0.f};
 
 	//Velocity
-	float velocity_start_;
-	float velocity_end_;
+	float velocity_start_{1.f};
+	float velocity_end_{0.f};
 
 
 	MeshType type_ = MeshType::Quad;
@@ -84,8 +81,6 @@ public:
 private:
 
 	//time
-	float size_time_;
-	float color_time_;
 	float timer_ = 0.0f;
 
 	size_t count_ = 0;
