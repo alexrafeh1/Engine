@@ -2,10 +2,11 @@
 #include "Motor/common/dev/motor.h"
 #include "Motor/common/scene/scene.h"
 #include "Motor/common/editor/editor.h"
+#include "core_hunt_entities.h"
 
 
 int main() {
-	std::optional<Motor> mo = Motor::create(1024, 1024);
+	std::optional<Motor> mo = Motor::create(1440, 900);
 	if (!mo.has_value())return 1;
 	Motor m = std::move(mo.value());
 	Window window = std::move(m.GetWindow());
@@ -13,7 +14,9 @@ int main() {
 	Editor editor;
 
 	Scene scene(window.GetWindow());
+	core_hunt::Register(scene);
 	scene.Start();
+	core_hunt::Configure(scene);
 
 	editor.Init(window.GetWindow());
 
@@ -37,7 +40,7 @@ int main() {
 		window.EndFrame();
 	}
 	
-	//editor.Shutdown();
+	editor.Shutdown();
 
 	return 0;
 }

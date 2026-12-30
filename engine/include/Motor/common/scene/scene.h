@@ -60,7 +60,7 @@ public:
     }
 
     virtual std::string GetName() override {
-        return "Player";
+        return "Empty";
     }
 
 

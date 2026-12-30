@@ -1,0 +1,5773 @@
+{
+    "entities": [
+        {
+            "type": "Player",
+            "UUID": "d0eee355-cdda-5668-9488-2581d20dd2ff",
+            "TransformComponent": {
+                "position": [
+                    4.5,
+                    4.25,
+                    10.8
+                ],
+                "rotation": [
+                    -10.166499555492088,
+                    19.230672375661285,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "CameraComponent": {
+                "Fov": 49,
+                "Nearplane": 0.1,
+                "FarPLane": 135
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "742b5b4e-dd1f-5d46-a82f-11dd976b7471",
+            "TransformComponent": {
+                "position": [
+                    -8,
+                    14,
+                    7
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "LightComponent": {
+                "type_": 0,
+                "color": [
+                    1.0,
+                    0.84,
+                    0.61
+                ],
+                "intensity": 3.7,
+                "direction": [
+                    0.61,
+                    -1,
+                    -0.49
+                ],
+                "radius": 10,
+                "cast_shadows": true,
+                "shadow_distance": 46,
+                "shadow_softness": 1.4,
+                "shadow_bias": 1.0,
+                "inerCutoff": 0.9135454576426009,
+                "outerCutoff": 0.8191520442889918
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "b04e4f27-c5f4-50f9-843a-f89e1b00c531",
+            "TransformComponent": {
+                "position": [
+                    0,
+                    12,
+                    -7
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "LightComponent": {
+                "type_": 0,
+                "color": [
+                    0.48,
+                    0.72,
+                    1
+                ],
+                "intensity": 1.22,
+                "direction": [
+                    -0.3,
+                    -0.85,
+                    0.54
+                ],
+                "radius": 10,
+                "cast_shadows": false,
+                "shadow_distance": 46,
+                "shadow_softness": 1.4,
+                "shadow_bias": 1.0,
+                "inerCutoff": 0.9135454576426009,
+                "outerCutoff": 0.8191520442889918
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "bfae749e-cbf1-552d-9e15-b4a85e15ac11",
+            "TransformComponent": {
+                "position": [
+                    -6.3,
+                    9.8,
+                    -2.8
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "LightComponent": {
+                "type_": 1,
+                "color": [
+                    1,
+                    0.87,
+                    0.63
+                ],
+                "intensity": 9.5,
+                "direction": [
+                    5.6,
+                    -7.2,
+                    -1
+                ],
+                "radius": 20,
+                "cast_shadows": false,
+                "shadow_distance": 46,
+                "shadow_softness": 1.4,
+                "shadow_bias": 1.0,
+                "inerCutoff": 0.9205048534524404,
+                "outerCutoff": 0.7986355100472928
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "4141abb0-e65c-5377-97d8-b8e01a79fb1b",
+            "TransformComponent": {
+                "position": [
+                    0,
+                    1.6,
+                    -3.1
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "LightComponent": {
+                "type_": 2,
+                "color": [
+                    0.24,
+                    0.77,
+                    0.9
+                ],
+                "intensity": 3.7,
+                "direction": [
+                    0,
+                    -1,
+                    0
+                ],
+                "radius": 6.9,
+                "cast_shadows": false,
+                "shadow_distance": 46,
+                "shadow_softness": 1.4,
+                "shadow_bias": 1.0,
+                "inerCutoff": 0.9135454576426009,
+                "outerCutoff": 0.8191520442889918
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "e614e671-93fb-5727-83fd-cd6a8dbdf4e7",
+            "TransformComponent": {
+                "position": [
+                    0,
+                    0,
+                    0
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/forest_terrain.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "a579874b-7107-5c69-b988-f8c6555cef96",
+            "TransformComponent": {
+                "position": [
+                    0,
+                    0,
+                    0
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/forest_pond.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "2e5d0e39-d538-508f-8662-22beb3e0e074",
+            "TransformComponent": {
+                "position": [
+                    0,
+                    0,
+                    0
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/waterfall_cliff.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "e9d626c1-d403-5e41-865e-4b9dd9c1f5af",
+            "TransformComponent": {
+                "position": [
+                    0,
+                    0,
+                    0
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/waterfall.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "9bafe063-feed-5989-8ea2-69f39444086c",
+            "TransformComponent": {
+                "position": [
+                    0,
+                    0,
+                    0
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/distant_hills.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "e84bf795-efad-5201-8f7c-5904d14a551a",
+            "TransformComponent": {
+                "position": [
+                    0,
+                    0,
+                    0
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/sky_backdrop.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "e58a0296-9e20-555e-afe9-7104795e0c9a",
+            "TransformComponent": {
+                "position": [
+                    -10.0,
+                    0.5203534393415177,
+                    7.7
+                ],
+                "rotation": [
+                    0,
+                    251.2132324709465,
+                    0
+                ],
+                "scale": [
+                    0.98,
+                    0.98,
+                    0.98
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_1.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "47159405-6fa3-5907-a18e-d71c73ce80e9",
+            "TransformComponent": {
+                "position": [
+                    -8.1,
+                    0.02258576318868144,
+                    3.2
+                ],
+                "rotation": [
+                    0,
+                    238.81593835613813,
+                    0
+                ],
+                "scale": [
+                    0.89,
+                    0.89,
+                    0.89
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_2.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "bb927258-ae0c-5c07-89b3-08244389fb58",
+            "TransformComponent": {
+                "position": [
+                    -10.8,
+                    0.4893831910138351,
+                    -1.6
+                ],
+                "rotation": [
+                    0,
+                    120.27265370796704,
+                    0
+                ],
+                "scale": [
+                    1.19,
+                    1.19,
+                    1.19
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_1.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "31a70acd-052d-5821-be23-5dfa22b64781",
+            "TransformComponent": {
+                "position": [
+                    -8.5,
+                    0.47238434982481514,
+                    -4.8
+                ],
+                "rotation": [
+                    0,
+                    301.4337916834084,
+                    0
+                ],
+                "scale": [
+                    0.91,
+                    0.91,
+                    0.91
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_2.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "15dcad51-d869-5969-9134-278aeaf1d94b",
+            "TransformComponent": {
+                "position": [
+                    -7.3,
+                    2.845487018294947,
+                    -7.4
+                ],
+                "rotation": [
+                    0,
+                    103.79122520078892,
+                    0
+                ],
+                "scale": [
+                    1.04,
+                    1.04,
+                    1.04
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_1.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "18652e08-9231-58e7-8e68-868ddeaaa189",
+            "TransformComponent": {
+                "position": [
+                    -5.8,
+                    4.5888455275625555,
+                    -9.6
+                ],
+                "rotation": [
+                    0,
+                    126.16574749721384,
+                    0
+                ],
+                "scale": [
+                    0.98,
+                    0.98,
+                    0.98
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_2.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "d1659daa-cf16-54b6-9b39-b5aa44fc2320",
+            "TransformComponent": {
+                "position": [
+                    -3.6,
+                    4.888102611725258,
+                    -10.7
+                ],
+                "rotation": [
+                    0,
+                    297.06631839714635,
+                    0
+                ],
+                "scale": [
+                    0.89,
+                    0.89,
+                    0.89
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_1.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "4ef3e228-6178-5dbd-9e87-e869f8ad3709",
+            "TransformComponent": {
+                "position": [
+                    -1.1,
+                    4.577465506759235,
+                    -12.3
+                ],
+                "rotation": [
+                    0,
+                    195.00809391049913,
+                    0
+                ],
+                "scale": [
+                    1.22,
+                    1.22,
+                    1.22
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_2.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "85e83ae8-eb8a-523f-9b66-b9b43438c3fe",
+            "TransformComponent": {
+                "position": [
+                    1.6,
+                    4.576765104590933,
+                    -11.3
+                ],
+                "rotation": [
+                    0,
+                    8.623574026179725,
+                    0
+                ],
+                "scale": [
+                    0.99,
+                    0.99,
+                    0.99
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_1.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "dd4c02ae-09db-5a8c-810c-49ffa9a93269",
+            "TransformComponent": {
+                "position": [
+                    3.7,
+                    4.712117386609435,
+                    -10.4
+                ],
+                "rotation": [
+                    0,
+                    341.5441487885633,
+                    0
+                ],
+                "scale": [
+                    1.1,
+                    1.1,
+                    1.1
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_2.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "0b68a1d3-4120-5ee0-a527-b005e4767754",
+            "TransformComponent": {
+                "position": [
+                    6.1,
+                    4.142958571884775,
+                    -9.5
+                ],
+                "rotation": [
+                    0,
+                    43.46782287152383,
+                    0
+                ],
+                "scale": [
+                    0.87,
+                    0.87,
+                    0.87
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_1.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "7f7161c2-7d1b-51fd-bba4-03b58b313213",
+            "TransformComponent": {
+                "position": [
+                    8.2,
+                    2.526306860169793,
+                    -7.3
+                ],
+                "rotation": [
+                    0,
+                    68.96002460402643,
+                    0
+                ],
+                "scale": [
+                    1.08,
+                    1.08,
+                    1.08
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_2.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "bca7bf0a-a6fb-53ef-a235-eb9745c24311",
+            "TransformComponent": {
+                "position": [
+                    9.4,
+                    -0.09309352135617999,
+                    -3.4
+                ],
+                "rotation": [
+                    0,
+                    139.14217331908364,
+                    0
+                ],
+                "scale": [
+                    1.16,
+                    1.16,
+                    1.16
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_1.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "48f1a65a-8646-5a64-a571-887a51e7dc1c",
+            "TransformComponent": {
+                "position": [
+                    11.4,
+                    0.07535918990103307,
+                    0.9
+                ],
+                "rotation": [
+                    0,
+                    134.56641088295356,
+                    0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_2.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "ba0572fe-6c59-5df6-89a5-344781579212",
+            "TransformComponent": {
+                "position": [
+                    11.8,
+                    0.34824717443,
+                    5.2
+                ],
+                "rotation": [
+                    0,
+                    104.83695732761625,
+                    0
+                ],
+                "scale": [
+                    0.94,
+                    0.94,
+                    0.94
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_1.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "fb129439-82c3-563a-b48c-add5b8a41ff4",
+            "TransformComponent": {
+                "position": [
+                    12.4,
+                    0.37957889826492175,
+                    10.0
+                ],
+                "rotation": [
+                    0,
+                    337.40152806613236,
+                    0
+                ],
+                "scale": [
+                    1.14,
+                    1.14,
+                    1.14
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_2.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "0413e41e-2ce6-5003-abfc-26101019e3eb",
+            "TransformComponent": {
+                "position": [
+                    -14,
+                    1.89452205247678,
+                    -8
+                ],
+                "rotation": [
+                    0,
+                    66.86210899713733,
+                    0
+                ],
+                "scale": [
+                    1.17,
+                    1.17,
+                    1.17
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_1.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "6ad33e2d-eb46-57c1-ae82-af14301a8d86",
+            "TransformComponent": {
+                "position": [
+                    -15,
+                    2.5500795705151504,
+                    -12.7
+                ],
+                "rotation": [
+                    0,
+                    167.72219273697237,
+                    0
+                ],
+                "scale": [
+                    1.34,
+                    1.34,
+                    1.34
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_2.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "48bd1723-f1df-53ac-9fe7-252a8deddc0d",
+            "TransformComponent": {
+                "position": [
+                    -11.9,
+                    2.286157457865052,
+                    -15.8
+                ],
+                "rotation": [
+                    0,
+                    174.21966083029582,
+                    0
+                ],
+                "scale": [
+                    1.21,
+                    1.21,
+                    1.21
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_1.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "4e6fdbc2-a70c-58ab-a34b-01f617a8963c",
+            "TransformComponent": {
+                "position": [
+                    -8.2,
+                    2.262282049601305,
+                    -16.2
+                ],
+                "rotation": [
+                    0,
+                    234.19892171712266,
+                    0
+                ],
+                "scale": [
+                    0.98,
+                    0.98,
+                    0.98
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_2.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "24620a8f-4b79-5767-8be5-29de8720a313",
+            "TransformComponent": {
+                "position": [
+                    -5.5,
+                    1.8505261539501872,
+                    -17.8
+                ],
+                "rotation": [
+                    0,
+                    72.93596070787788,
+                    0
+                ],
+                "scale": [
+                    1.25,
+                    1.25,
+                    1.25
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_1.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "027ddfba-20a6-57e5-bd8d-9baf37100102",
+            "TransformComponent": {
+                "position": [
+                    -2.8,
+                    2.410088094335825,
+                    -16.2
+                ],
+                "rotation": [
+                    0,
+                    108.04322701594143,
+                    0
+                ],
+                "scale": [
+                    1.18,
+                    1.18,
+                    1.18
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_2.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "02940193-2cd2-504e-85b8-ff0678b40b14",
+            "TransformComponent": {
+                "position": [
+                    0.5,
+                    1.237285167017982,
+                    -18.5
+                ],
+                "rotation": [
+                    0,
+                    329.19417670057913,
+                    0
+                ],
+                "scale": [
+                    1.33,
+                    1.33,
+                    1.33
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_1.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "bbbb620d-a545-59d8-aa0b-0f3ecf112cd2",
+            "TransformComponent": {
+                "position": [
+                    3.9,
+                    1.7894921619459256,
+                    -17.9
+                ],
+                "rotation": [
+                    0,
+                    173.9721443695375,
+                    0
+                ],
+                "scale": [
+                    1.2,
+                    1.2,
+                    1.2
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_2.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "43c3fd2b-0d82-5b14-895f-6fa79d3e7c32",
+            "TransformComponent": {
+                "position": [
+                    7.4,
+                    2.5582438471482636,
+                    -17.2
+                ],
+                "rotation": [
+                    0,
+                    262.20346745247076,
+                    0
+                ],
+                "scale": [
+                    1.34,
+                    1.34,
+                    1.34
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_1.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "1892c088-8a2a-5d67-92fa-653c63b0bfb3",
+            "TransformComponent": {
+                "position": [
+                    11.3,
+                    2.7785676414513776,
+                    -14.5
+                ],
+                "rotation": [
+                    0,
+                    335.8352468478006,
+                    0
+                ],
+                "scale": [
+                    1.28,
+                    1.28,
+                    1.28
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_2.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "8a8fbf5a-5a1b-55c6-9484-e1fa5b65b993",
+            "TransformComponent": {
+                "position": [
+                    14.6,
+                    1.5761500599120963,
+                    -10.6
+                ],
+                "rotation": [
+                    0,
+                    51.62231520236015,
+                    0
+                ],
+                "scale": [
+                    1.23,
+                    1.23,
+                    1.23
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_1.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "bfc6ad75-f40c-595e-b98f-71ba4de3b97f",
+            "TransformComponent": {
+                "position": [
+                    16.0,
+                    0.7412422003559764,
+                    -5.8
+                ],
+                "rotation": [
+                    0,
+                    95.68495028380427,
+                    0
+                ],
+                "scale": [
+                    1.26,
+                    1.26,
+                    1.26
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/pine_2.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "64b15f3f-1ebe-5bb3-869d-6598d76e0fb7",
+            "TransformComponent": {
+                "position": [
+                    -7.1,
+                    0.19529696238158079,
+                    5.7
+                ],
+                "rotation": [
+                    0,
+                    283.3238856859326,
+                    0
+                ],
+                "scale": [
+                    1.03,
+                    1.03,
+                    1.03
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/broadleaf_tree.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "14df3c8d-eae1-5172-a593-1d555f878289",
+            "TransformComponent": {
+                "position": [
+                    -7.7,
+                    0.5125359920137558,
+                    -0.5
+                ],
+                "rotation": [
+                    0,
+                    271.3202473169762,
+                    0
+                ],
+                "scale": [
+                    0.99,
+                    0.99,
+                    0.99
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/broadleaf_tree.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "934f0541-9cf0-5f05-99f8-ca26ab97ef3c",
+            "TransformComponent": {
+                "position": [
+                    -10.4,
+                    2.7565665212760897,
+                    -8.0
+                ],
+                "rotation": [
+                    0,
+                    274.1826302627593,
+                    0
+                ],
+                "scale": [
+                    1.15,
+                    1.15,
+                    1.15
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/broadleaf_tree.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "435dbcc9-64ec-572c-b123-b97d296d0fde",
+            "TransformComponent": {
+                "position": [
+                    7.7,
+                    0.16953174628250595,
+                    -4.8
+                ],
+                "rotation": [
+                    0,
+                    318.44200254004005,
+                    0
+                ],
+                "scale": [
+                    1.07,
+                    1.07,
+                    1.07
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/broadleaf_tree.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "4cb456c7-fd11-5f95-b47b-6df1a278a28e",
+            "TransformComponent": {
+                "position": [
+                    9.1,
+                    0.20239610824705,
+                    2.8
+                ],
+                "rotation": [
+                    0,
+                    117.28593005371837,
+                    0
+                ],
+                "scale": [
+                    0.96,
+                    0.96,
+                    0.96
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/broadleaf_tree.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "b867ba55-f0d1-59d6-ac8f-b1ca42a61c10",
+            "TransformComponent": {
+                "position": [
+                    6.7,
+                    4.093213438417232,
+                    -11.7
+                ],
+                "rotation": [
+                    0,
+                    205.23503276984871,
+                    0
+                ],
+                "scale": [
+                    0.99,
+                    0.99,
+                    0.99
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/broadleaf_tree.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "7e8a5597-052f-5ff7-879b-f9efc3bff660",
+            "TransformComponent": {
+                "position": [
+                    -5.4,
+                    0.5729836490262749,
+                    -2.0
+                ],
+                "rotation": [
+                    0,
+                    293.8312641542144,
+                    0
+                ],
+                "scale": [
+                    1.0465,
+                    0.7280000000000001,
+                    0.91
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/boulder_1.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "891fca28-e07e-5a9b-b147-23b9434fd38d",
+            "TransformComponent": {
+                "position": [
+                    -5.45,
+                    0.2506208971147126,
+                    0.4
+                ],
+                "rotation": [
+                    0,
+                    221.7718585742472,
+                    0
+                ],
+                "scale": [
+                    0.759,
+                    0.528,
+                    0.66
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/boulder_2.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "304fdfd1-4ce5-5769-8abc-9bd25402e019",
+            "TransformComponent": {
+                "position": [
+                    -4.9,
+                    -0.03714197331822511,
+                    2.15
+                ],
+                "rotation": [
+                    0,
+                    200.75170433741712,
+                    0
+                ],
+                "scale": [
+                    0.621,
+                    0.43200000000000005,
+                    0.54
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/boulder_3.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "750a1ef2-22d7-5c85-bc8f-4d519c4d2825",
+            "TransformComponent": {
+                "position": [
+                    -3.9,
+                    -0.16939156369773237,
+                    3.25
+                ],
+                "rotation": [
+                    0,
+                    140.70695519061275,
+                    0
+                ],
+                "scale": [
+                    0.713,
+                    0.496,
+                    0.62
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/boulder_1.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "4a210a0d-0f90-5f44-bdcd-515842671816",
+            "TransformComponent": {
+                "position": [
+                    -2.4,
+                    0.20821751272308298,
+                    4.2
+                ],
+                "rotation": [
+                    0,
+                    298.6283995898986,
+                    0
+                ],
+                "scale": [
+                    0.598,
+                    0.41600000000000004,
+                    0.52
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/boulder_2.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "2983423a-6ee3-546c-a9f2-44d0837623f2",
+            "TransformComponent": {
+                "position": [
+                    -0.7,
+                    0.3001522467152665,
+                    4.55
+                ],
+                "rotation": [
+                    0,
+                    30.778397380031436,
+                    0
+                ],
+                "scale": [
+                    0.4255,
+                    0.296,
+                    0.37
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/boulder_3.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "beb1c846-032c-5991-9dc3-4e7c3fa7baf3",
+            "TransformComponent": {
+                "position": [
+                    1.3,
+                    0.441843164008591,
+                    4.48
+                ],
+                "rotation": [
+                    0,
+                    355.2948606048298,
+                    0
+                ],
+                "scale": [
+                    0.48299999999999993,
+                    0.336,
+                    0.42
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/boulder_1.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "aa9e4042-0c61-5030-ad6e-ce2cd6c84681",
+            "TransformComponent": {
+                "position": [
+                    3.4,
+                    0.7082348739453637,
+                    3.75
+                ],
+                "rotation": [
+                    0,
+                    157.19898784750765,
+                    0
+                ],
+                "scale": [
+                    0.7474999999999999,
+                    0.52,
+                    0.65
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/boulder_2.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "03b37a8e-8040-50dc-b2e7-464362bde128",
+            "TransformComponent": {
+                "position": [
+                    4.8,
+                    0.6254792283974806,
+                    2.2
+                ],
+                "rotation": [
+                    0,
+                    258.34000345998265,
+                    0
+                ],
+                "scale": [
+                    0.782,
+                    0.544,
+                    0.68
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/boulder_3.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "0c5d0577-11e2-517a-be69-75034bf3258b",
+            "TransformComponent": {
+                "position": [
+                    5.4,
+                    0.2439181487564684,
+                    0.05
+                ],
+                "rotation": [
+                    0,
+                    328.7455235068797,
+                    0
+                ],
+                "scale": [
+                    0.8049999999999999,
+                    0.5599999999999999,
+                    0.7
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/boulder_1.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "a58d7c6e-6095-51c7-b591-049e24925460",
+            "TransformComponent": {
+                "position": [
+                    5.1,
+                    0.43081691135516953,
+                    -2.0
+                ],
+                "rotation": [
+                    0,
+                    179.84425072445615,
+                    0
+                ],
+                "scale": [
+                    1.012,
+                    0.7040000000000001,
+                    0.88
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/boulder_2.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "a49d5c6d-6f14-55f2-a018-bdef1688a3b6",
+            "TransformComponent": {
+                "position": [
+                    -3.5,
+                    -0.07112518462876563,
+                    -3.7
+                ],
+                "rotation": [
+                    0,
+                    37.846456797141045,
+                    0
+                ],
+                "scale": [
+                    1.0465,
+                    0.7280000000000001,
+                    0.91
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/boulder_3.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "65c51a46-e4e4-515b-a8ad-c8431b71796f",
+            "TransformComponent": {
+                "position": [
+                    3.6,
+                    0.5976259663674648,
+                    -3.65
+                ],
+                "rotation": [
+                    0,
+                    179.92846069073164,
+                    0
+                ],
+                "scale": [
+                    1.035,
+                    0.7200000000000001,
+                    0.9
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/boulder_1.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "1f9a77a2-7b73-56f0-b99f-c2039a8015cc",
+            "TransformComponent": {
+                "position": [
+                    -1.65,
+                    -0.6748050950528856,
+                    -3.55
+                ],
+                "rotation": [
+                    0,
+                    123.78860157004746,
+                    0
+                ],
+                "scale": [
+                    0.45999999999999996,
+                    0.32000000000000006,
+                    0.4
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/boulder_2.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "611fb902-afb6-57b2-a1d3-5a0906512830",
+            "TransformComponent": {
+                "position": [
+                    1.68,
+                    -0.6004094978913204,
+                    -3.75
+                ],
+                "rotation": [
+                    0,
+                    347.03102168388716,
+                    0
+                ],
+                "scale": [
+                    0.5175,
+                    0.36000000000000004,
+                    0.45
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/boulder_3.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "a2d4b951-cbbd-5feb-83cc-1d163a69d549",
+            "TransformComponent": {
+                "position": [
+                    -7.6,
+                    0.5624549916245603,
+                    7.4
+                ],
+                "rotation": [
+                    0,
+                    1.119566531820193,
+                    0
+                ],
+                "scale": [
+                    0.8739999999999999,
+                    0.6080000000000001,
+                    0.76
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/boulder_1.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "524f2172-f3b6-5f33-9cd5-bd676b1c5fe0",
+            "TransformComponent": {
+                "position": [
+                    -8.7,
+                    0.5143407589950354,
+                    2.1
+                ],
+                "rotation": [
+                    0,
+                    71.16015482652851,
+                    0
+                ],
+                "scale": [
+                    0.8164999999999999,
+                    0.568,
+                    0.71
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/boulder_2.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "265a3d33-d951-582d-9f0c-ac05a70d2824",
+            "TransformComponent": {
+                "position": [
+                    7.4,
+                    0.2144676527315927,
+                    6.1
+                ],
+                "rotation": [
+                    0,
+                    143.62582657145063,
+                    0
+                ],
+                "scale": [
+                    1.0234999999999999,
+                    0.7120000000000001,
+                    0.89
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/boulder_3.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "b1f5735e-6787-57c9-8d4a-2ab701ade95a",
+            "TransformComponent": {
+                "position": [
+                    8.6,
+                    0.19298696542337154,
+                    -0.6
+                ],
+                "rotation": [
+                    0,
+                    10.83179727708968,
+                    0
+                ],
+                "scale": [
+                    0.9544999999999999,
+                    0.664,
+                    0.83
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/boulder_1.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "c8bffd74-95cb-5639-8ef3-4f924c496854",
+            "TransformComponent": {
+                "position": [
+                    -6.5,
+                    3.0975124525581856,
+                    -7.4
+                ],
+                "rotation": [
+                    0,
+                    204.23124496756046,
+                    0
+                ],
+                "scale": [
+                    0.9315,
+                    0.6480000000000001,
+                    0.81
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/boulder_2.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "cf9d2f85-55f8-51fa-8578-ab618a4046f0",
+            "TransformComponent": {
+                "position": [
+                    6.3,
+                    2.7954678500810792,
+                    -6.9
+                ],
+                "rotation": [
+                    0,
+                    148.47417554290976,
+                    0
+                ],
+                "scale": [
+                    0.8969999999999999,
+                    0.6240000000000001,
+                    0.78
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/boulder_3.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "b16e1b21-add9-5dd6-a33d-29c9212b266b",
+            "TransformComponent": {
+                "position": [
+                    -2.1,
+                    2.7882623598380873,
+                    -7.25
+                ],
+                "rotation": [
+                    0,
+                    213.82674102954246,
+                    0
+                ],
+                "scale": [
+                    0.6669999999999999,
+                    0.46399999999999997,
+                    0.58
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/boulder_1.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "f4d7f8be-e604-574a-b5d1-06545825169d",
+            "TransformComponent": {
+                "position": [
+                    2.8,
+                    3.322420265079606,
+                    -7.4
+                ],
+                "rotation": [
+                    0,
+                    75.71216490845082,
+                    0
+                ],
+                "scale": [
+                    0.7474999999999999,
+                    0.52,
+                    0.65
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/boulder_2.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "a9f876d6-3e9b-50b9-ae18-2b1bed995d6b",
+            "TransformComponent": {
+                "position": [
+                    -8,
+                    0.2748777553737506,
+                    4.5
+                ],
+                "rotation": [
+                    0,
+                    3.497238145218473,
+                    0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/shrub.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "39df537c-0940-55da-b416-0aeeacc0c9c7",
+            "TransformComponent": {
+                "position": [
+                    -6.9,
+                    0.10635984865021209,
+                    1.7
+                ],
+                "rotation": [
+                    0,
+                    268.59708282612377,
+                    0
+                ],
+                "scale": [
+                    0.91,
+                    0.91,
+                    0.91
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/shrub.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "43ab3cef-2886-5c6b-8051-0449d4ce0ff0",
+            "TransformComponent": {
+                "position": [
+                    -6.6,
+                    0.6362361670577973,
+                    -2.8
+                ],
+                "rotation": [
+                    0,
+                    284.52192237610444,
+                    0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/shrub.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "6cd22c0d-55bd-5507-b7e9-c8b71c500843",
+            "TransformComponent": {
+                "position": [
+                    -7.9,
+                    0.5968936102387342,
+                    -5.1
+                ],
+                "rotation": [
+                    0,
+                    310.90102861616526,
+                    0
+                ],
+                "scale": [
+                    1.06,
+                    1.06,
+                    1.06
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/shrub.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "38e68f5a-d64e-5968-9e6c-17602b46f51f",
+            "TransformComponent": {
+                "position": [
+                    6.7,
+                    0.25100934780415607,
+                    -2.5
+                ],
+                "rotation": [
+                    0,
+                    213.31838380165675,
+                    0
+                ],
+                "scale": [
+                    1.09,
+                    1.09,
+                    1.09
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/shrub.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "cdc2f206-848e-5010-9660-213689195d8b",
+            "TransformComponent": {
+                "position": [
+                    6.45,
+                    0.40175082287570973,
+                    1.5
+                ],
+                "rotation": [
+                    0,
+                    266.2964677666166,
+                    0
+                ],
+                "scale": [
+                    0.86,
+                    0.86,
+                    0.86
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/shrub.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "6a529cb9-b9cd-5285-9606-a8484ed85270",
+            "TransformComponent": {
+                "position": [
+                    7.9,
+                    0.09037512469585196,
+                    5.1
+                ],
+                "rotation": [
+                    0,
+                    315.4457562553102,
+                    0
+                ],
+                "scale": [
+                    0.93,
+                    0.93,
+                    0.93
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/shrub.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "b88fca85-4a9b-5c3e-a70b-e5edafa8c15f",
+            "TransformComponent": {
+                "position": [
+                    -4.7,
+                    -0.09285188896381513,
+                    5.3
+                ],
+                "rotation": [
+                    0,
+                    114.44813966480713,
+                    0
+                ],
+                "scale": [
+                    0.71,
+                    0.71,
+                    0.71
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/shrub.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "1ee548b1-e246-5184-b72f-0bfeed177a0b",
+            "TransformComponent": {
+                "position": [
+                    4.8,
+                    0.15032762337233951,
+                    4.9
+                ],
+                "rotation": [
+                    0,
+                    32.01753784909466,
+                    0
+                ],
+                "scale": [
+                    0.78,
+                    0.78,
+                    0.78
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/shrub.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "d816276c-f2cc-5df2-957e-21ddc6ef55b0",
+            "TransformComponent": {
+                "position": [
+                    -9.1,
+                    3.001080412905002,
+                    -7.7
+                ],
+                "rotation": [
+                    0,
+                    51.653873679449084,
+                    0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/shrub.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "2d774657-4cb0-5e6c-b1f3-87e71fe881d5",
+            "TransformComponent": {
+                "position": [
+                    8.1,
+                    2.305100808701362,
+                    -7.0
+                ],
+                "rotation": [
+                    0,
+                    341.3641780097275,
+                    0
+                ],
+                "scale": [
+                    1.12,
+                    1.12,
+                    1.12
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/shrub.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "5f181f06-df5a-5c58-a13e-0da1825b78bf",
+            "TransformComponent": {
+                "position": [
+                    -3.8,
+                    4.235335826993038,
+                    -8.8
+                ],
+                "rotation": [
+                    0,
+                    171.1255379601722,
+                    0
+                ],
+                "scale": [
+                    0.83,
+                    0.83,
+                    0.83
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/shrub.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "778f7d86-2d1e-5067-8b74-9ff031da202f",
+            "TransformComponent": {
+                "position": [
+                    3.8,
+                    3.8856728829927394,
+                    -8.1
+                ],
+                "rotation": [
+                    0,
+                    147.8388432955669,
+                    0
+                ],
+                "scale": [
+                    0.9,
+                    0.9,
+                    0.9
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/shrub.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "a10f1691-5e3d-58ea-8ceb-d62380939838",
+            "TransformComponent": {
+                "position": [
+                    7.955511257044735,
+                    2.7820184596652893,
+                    -7.369204274507032
+                ],
+                "rotation": [
+                    0,
+                    9.548757036431784,
+                    0
+                ],
+                "scale": [
+                    0.8377885566375188,
+                    0.8377885566375188,
+                    0.8377885566375188
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "d31978fe-e3d6-5a0a-9f16-ca7f03054094",
+            "TransformComponent": {
+                "position": [
+                    -7.645180143183397,
+                    0.2302544954680165,
+                    1.338358149896564
+                ],
+                "rotation": [
+                    0,
+                    65.05347013526108,
+                    0
+                ],
+                "scale": [
+                    1.0951672768621648,
+                    1.0951672768621648,
+                    1.0951672768621648
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/fern.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "1238b4d3-1754-5bf5-9e86-a148f0dfaeba",
+            "TransformComponent": {
+                "position": [
+                    -7.722898996100674,
+                    2.084896075601469,
+                    -6.7376280428916235
+                ],
+                "rotation": [
+                    0,
+                    74.12099719986261,
+                    0
+                ],
+                "scale": [
+                    1.0830116719781058,
+                    1.0830116719781058,
+                    1.0830116719781058
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "5faf9d9c-f6fb-55e5-96fb-c0646c526204",
+            "TransformComponent": {
+                "position": [
+                    5.469270228978504,
+                    0.08077365103468782,
+                    5.703687404591895
+                ],
+                "rotation": [
+                    0,
+                    331.18761655643726,
+                    0
+                ],
+                "scale": [
+                    0.6998527118363689,
+                    0.6998527118363689,
+                    0.6998527118363689
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/wildflowers.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "c61e229b-2cb7-5d20-a857-43996a9fde87",
+            "TransformComponent": {
+                "position": [
+                    6.113086440846407,
+                    0.15536438942749134,
+                    3.8892525097187445
+                ],
+                "rotation": [
+                    0,
+                    63.033884862308376,
+                    0
+                ],
+                "scale": [
+                    0.9243971684463537,
+                    0.9243971684463537,
+                    0.9243971684463537
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "82145971-9b59-5a41-9bcf-1331cb0d467c",
+            "TransformComponent": {
+                "position": [
+                    10.56185234771407,
+                    0.21359747555379502,
+                    -4.905777610242367
+                ],
+                "rotation": [
+                    0,
+                    314.8503442887546,
+                    0
+                ],
+                "scale": [
+                    1.053513527375297,
+                    1.053513527375297,
+                    1.053513527375297
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "d3336280-8ee9-5380-9d91-1249b4937025",
+            "TransformComponent": {
+                "position": [
+                    8.696690472512342,
+                    -0.04764747206569307,
+                    -0.6166550972858023
+                ],
+                "rotation": [
+                    0,
+                    179.11200569260836,
+                    0
+                ],
+                "scale": [
+                    1.0595162015006743,
+                    1.0595162015006743,
+                    1.0595162015006743
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/fern.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "d01c28c4-7205-5d7c-9059-679d4bde0474",
+            "TransformComponent": {
+                "position": [
+                    8.437566790423679,
+                    0.21172855378403158,
+                    4.004293407173467
+                ],
+                "rotation": [
+                    0,
+                    113.02004786817955,
+                    0
+                ],
+                "scale": [
+                    0.6601209120994622,
+                    0.6601209120994622,
+                    0.6601209120994622
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "f9e10122-18cc-5dda-bd41-a63f7b2c609c",
+            "TransformComponent": {
+                "position": [
+                    1.8153875471896246,
+                    0.4993880793428601,
+                    5.983348342730945
+                ],
+                "rotation": [
+                    0,
+                    217.760719004636,
+                    0
+                ],
+                "scale": [
+                    1.1841117322078547,
+                    1.1841117322078547,
+                    1.1841117322078547
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "16bc01ce-8f4b-5124-826a-87e458097ac4",
+            "TransformComponent": {
+                "position": [
+                    -8.935372988226748,
+                    0.5881544657503267,
+                    6.762637786487531
+                ],
+                "rotation": [
+                    0,
+                    81.50446156067437,
+                    0
+                ],
+                "scale": [
+                    1.0801696381261898,
+                    1.0801696381261898,
+                    1.0801696381261898
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "f2074df2-4db8-556f-98f7-07f127a69bb7",
+            "TransformComponent": {
+                "position": [
+                    -8.462930760655887,
+                    0.5723951316912207,
+                    -4.822875501406843
+                ],
+                "rotation": [
+                    0,
+                    61.88167489171487,
+                    0
+                ],
+                "scale": [
+                    0.7163422672425954,
+                    0.7163422672425954,
+                    0.7163422672425954
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/wildflowers.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "cce42985-8eeb-5ed9-8287-f1d95927f87a",
+            "TransformComponent": {
+                "position": [
+                    -9.77906918242064,
+                    0.4189254072060292,
+                    9.715087736476622
+                ],
+                "rotation": [
+                    0,
+                    261.78156982645163,
+                    0
+                ],
+                "scale": [
+                    0.6758430563254451,
+                    0.6758430563254451,
+                    0.6758430563254451
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/fern.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "0a021930-e703-5358-abee-b077e3979d9e",
+            "TransformComponent": {
+                "position": [
+                    -10.719249341855491,
+                    0.797753849495245,
+                    -5.647235654595484
+                ],
+                "rotation": [
+                    0,
+                    288.67943271407376,
+                    0
+                ],
+                "scale": [
+                    0.7347210549102938,
+                    0.7347210549102938,
+                    0.7347210549102938
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "c0bc104a-dd3e-53cd-b004-a685c425e502",
+            "TransformComponent": {
+                "position": [
+                    7.653505908007551,
+                    0.18717748859078723,
+                    -3.8141483127189604
+                ],
+                "rotation": [
+                    0,
+                    245.30995450251743,
+                    0
+                ],
+                "scale": [
+                    1.0699051764675769,
+                    1.0699051764675769,
+                    1.0699051764675769
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "817d1b8a-84ee-5f48-a643-05b82d01cfa5",
+            "TransformComponent": {
+                "position": [
+                    -9.611603597108113,
+                    0.8576471749397584,
+                    -5.351900635537934
+                ],
+                "rotation": [
+                    0,
+                    104.04507490320825,
+                    0
+                ],
+                "scale": [
+                    0.9483295005877622,
+                    0.9483295005877622,
+                    0.9483295005877622
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "4b0d44ca-d150-56c3-84d1-3d979f889e5e",
+            "TransformComponent": {
+                "position": [
+                    5.090621997368688,
+                    0.2813443625992399,
+                    -2.830900579138235
+                ],
+                "rotation": [
+                    0,
+                    95.90562586832915,
+                    0
+                ],
+                "scale": [
+                    1.285253300074163,
+                    1.285253300074163,
+                    1.285253300074163
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "09030fd3-aef0-5b5e-afcf-f567b26ebbc2",
+            "TransformComponent": {
+                "position": [
+                    -3.631503563420914,
+                    0.3413489735612468,
+                    7.746704275338612
+                ],
+                "rotation": [
+                    0,
+                    7.932808858864253,
+                    0
+                ],
+                "scale": [
+                    1.3050921099701625,
+                    1.3050921099701625,
+                    1.3050921099701625
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/fern.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "b63658b6-0937-5a19-b08f-db88754032e7",
+            "TransformComponent": {
+                "position": [
+                    -0.1573581226797085,
+                    0.19234134054399124,
+                    5.456205826422684
+                ],
+                "rotation": [
+                    0,
+                    67.9890887633317,
+                    0
+                ],
+                "scale": [
+                    0.9359047897795303,
+                    0.9359047897795303,
+                    0.9359047897795303
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/wildflowers.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "8ca666ae-acff-5c8e-b017-11e6e07f8397",
+            "TransformComponent": {
+                "position": [
+                    9.701733936499773,
+                    2.920528615565841,
+                    -8.208528856313698
+                ],
+                "rotation": [
+                    0,
+                    72.10896921449627,
+                    0
+                ],
+                "scale": [
+                    1.3097664215465827,
+                    1.3097664215465827,
+                    1.3097664215465827
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "d56a4773-f95c-5275-a6a1-06b27054314f",
+            "TransformComponent": {
+                "position": [
+                    1.1524182506030893,
+                    0.6109007936319549,
+                    7.2949574534765915
+                ],
+                "rotation": [
+                    0,
+                    244.11159813477508,
+                    0
+                ],
+                "scale": [
+                    1.0529001708829837,
+                    1.0529001708829837,
+                    1.0529001708829837
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "07530592-3640-57ad-b7b2-72822062fa74",
+            "TransformComponent": {
+                "position": [
+                    3.9620546311683533,
+                    0.1482119416868012,
+                    6.649818693391866
+                ],
+                "rotation": [
+                    0,
+                    358.4480060662082,
+                    0
+                ],
+                "scale": [
+                    0.7794570211171733,
+                    0.7794570211171733,
+                    0.7794570211171733
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "4ff6cb29-0365-5e6c-9010-a27037d8ab8e",
+            "TransformComponent": {
+                "position": [
+                    -1.7266109522322992,
+                    0.4091431118792007,
+                    8.300106024590303
+                ],
+                "rotation": [
+                    0,
+                    304.1848661303811,
+                    0
+                ],
+                "scale": [
+                    0.6280462857406907,
+                    0.6280462857406907,
+                    0.6280462857406907
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/fern.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "1f7d4292-70f8-5d93-b7c4-8666f3b95c30",
+            "TransformComponent": {
+                "position": [
+                    4.256544833120991,
+                    0.3005090123823638,
+                    4.46523572787819
+                ],
+                "rotation": [
+                    0,
+                    107.89802343242299,
+                    0
+                ],
+                "scale": [
+                    1.3636344774961229,
+                    1.3636344774961229,
+                    1.3636344774961229
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "495d42e7-a9da-5444-bb07-7f48179dfc0f",
+            "TransformComponent": {
+                "position": [
+                    10.17159249715066,
+                    -0.018669665178196664,
+                    -0.6962097814373269
+                ],
+                "rotation": [
+                    0,
+                    208.3303975226157,
+                    0
+                ],
+                "scale": [
+                    0.7326514324531592,
+                    0.7326514324531592,
+                    0.7326514324531592
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "b67ac4e5-ee13-5214-b9a6-e854772d711b",
+            "TransformComponent": {
+                "position": [
+                    6.424284359850242,
+                    0.18828102357256196,
+                    -2.920308415343955
+                ],
+                "rotation": [
+                    0,
+                    15.386242260978555,
+                    0
+                ],
+                "scale": [
+                    1.1377388121606258,
+                    1.1377388121606258,
+                    1.1377388121606258
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/wildflowers.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "9def6d17-bc15-50b8-9570-716d5a89972d",
+            "TransformComponent": {
+                "position": [
+                    5.668089294648455,
+                    0.1503053295031697,
+                    9.884098187744033
+                ],
+                "rotation": [
+                    0,
+                    238.5997628124955,
+                    0
+                ],
+                "scale": [
+                    1.1422705363747427,
+                    1.1422705363747427,
+                    1.1422705363747427
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "3a0ace28-92c6-551c-ad78-eba17d87c85e",
+            "TransformComponent": {
+                "position": [
+                    -0.9446126494036715,
+                    0.20880497876459594,
+                    6.274948260996606
+                ],
+                "rotation": [
+                    0,
+                    116.34880135426921,
+                    0
+                ],
+                "scale": [
+                    1.219389594935889,
+                    1.219389594935889,
+                    1.219389594935889
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/fern.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "e0c15a0c-c267-5f76-9069-1f03ff6a2625",
+            "TransformComponent": {
+                "position": [
+                    -8.30776262743454,
+                    0.23966269680521438,
+                    9.097658154987396
+                ],
+                "rotation": [
+                    0,
+                    25.139539748399518,
+                    0
+                ],
+                "scale": [
+                    0.919614768562941,
+                    0.919614768562941,
+                    0.919614768562941
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "d62a8014-e69c-5226-b1c2-c96b2aae62d9",
+            "TransformComponent": {
+                "position": [
+                    10.772235533930454,
+                    0.2007793581837937,
+                    3.113823528176841
+                ],
+                "rotation": [
+                    0,
+                    301.04487425344655,
+                    0
+                ],
+                "scale": [
+                    1.1640788403262297,
+                    1.1640788403262297,
+                    1.1640788403262297
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "0aeb5610-2c85-5f16-afbb-9fe65787efd0",
+            "TransformComponent": {
+                "position": [
+                    -7.7783559480810425,
+                    4.093114410064161,
+                    -9.07018363398135
+                ],
+                "rotation": [
+                    0,
+                    231.07083527119573,
+                    0
+                ],
+                "scale": [
+                    0.8671473456121168,
+                    0.8671473456121168,
+                    0.8671473456121168
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "a33a466f-f37d-5fbf-b798-4e13478a2ae2",
+            "TransformComponent": {
+                "position": [
+                    -4.751287516700244,
+                    0.27585614052558116,
+                    7.5706056868144245
+                ],
+                "rotation": [
+                    0,
+                    328.6138645041709,
+                    0
+                ],
+                "scale": [
+                    0.7494412078333312,
+                    0.7494412078333312,
+                    0.7494412078333312
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "34cc761c-ae3b-5741-8e39-1b35e664a4af",
+            "TransformComponent": {
+                "position": [
+                    -8.192749893840332,
+                    0.4658524020222453,
+                    5.849324019739397
+                ],
+                "rotation": [
+                    0,
+                    41.72667518831703,
+                    0
+                ],
+                "scale": [
+                    1.1419293635521068,
+                    1.1419293635521068,
+                    1.1419293635521068
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/fern.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "c4be46f2-ec05-582f-9325-7ed2c7337421",
+            "TransformComponent": {
+                "position": [
+                    -7.217277976392616,
+                    0.08405717339525666,
+                    3.0332905850297944
+                ],
+                "rotation": [
+                    0,
+                    325.6317783677764,
+                    0
+                ],
+                "scale": [
+                    1.1663064256091142,
+                    1.1663064256091142,
+                    1.1663064256091142
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "9ae42cc5-560a-5f55-975f-d12096ffe171",
+            "TransformComponent": {
+                "position": [
+                    9.421258130614339,
+                    -0.055069747172359226,
+                    6.88676676939469
+                ],
+                "rotation": [
+                    0,
+                    224.0975677446126,
+                    0
+                ],
+                "scale": [
+                    1.0552517282971399,
+                    1.0552517282971399,
+                    1.0552517282971399
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "3db3edc1-41b3-5bfc-ac1f-4e81e3bfaca6",
+            "TransformComponent": {
+                "position": [
+                    9.980314953771783,
+                    0.2954997265300682,
+                    2.0282083160766167
+                ],
+                "rotation": [
+                    0,
+                    123.37411573053329,
+                    0
+                ],
+                "scale": [
+                    0.7569530842580414,
+                    0.7569530842580414,
+                    0.7569530842580414
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "49d6a475-5d65-577c-a58b-64aaa19b2a57",
+            "TransformComponent": {
+                "position": [
+                    8.609689878545593,
+                    0.20860338820678118,
+                    9.515100974284142
+                ],
+                "rotation": [
+                    0,
+                    199.98766229093854,
+                    0
+                ],
+                "scale": [
+                    0.9857200805981405,
+                    0.9857200805981405,
+                    0.9857200805981405
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "249c1a42-8a49-5165-959e-2f0c1fe1c654",
+            "TransformComponent": {
+                "position": [
+                    8.063417799980543,
+                    0.1393317800697608,
+                    -2.416386743990775
+                ],
+                "rotation": [
+                    0,
+                    273.57607824673715,
+                    0
+                ],
+                "scale": [
+                    1.1398801453522764,
+                    1.1398801453522764,
+                    1.1398801453522764
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/fern.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "b1512cc8-ee62-53f1-995b-713dfe8b6888",
+            "TransformComponent": {
+                "position": [
+                    -10.595790540280175,
+                    0.3948569685390705,
+                    1.5184382087068364
+                ],
+                "rotation": [
+                    0,
+                    352.42842014075364,
+                    0
+                ],
+                "scale": [
+                    0.9040729242407628,
+                    0.9040729242407628,
+                    0.9040729242407628
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "fa37e16b-6eec-5540-940d-5db3242270c2",
+            "TransformComponent": {
+                "position": [
+                    11.02760430996827,
+                    0.1635544790152065,
+                    8.284823618187808
+                ],
+                "rotation": [
+                    0,
+                    148.46299886194925,
+                    0
+                ],
+                "scale": [
+                    1.262155594049966,
+                    1.262155594049966,
+                    1.262155594049966
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/wildflowers.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "d8c48158-5dbf-5282-ac16-5c813ff002e7",
+            "TransformComponent": {
+                "position": [
+                    10.380943932668123,
+                    -0.19495213460095226,
+                    -2.509308873469654
+                ],
+                "rotation": [
+                    0,
+                    248.05968807698446,
+                    0
+                ],
+                "scale": [
+                    1.2389443614739952,
+                    1.2389443614739952,
+                    1.2389443614739952
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "6bca220f-d8a2-5cc9-9206-68f73723238c",
+            "TransformComponent": {
+                "position": [
+                    3.4209658613336487,
+                    0.5979957822663008,
+                    10.18996098508726
+                ],
+                "rotation": [
+                    0,
+                    12.54678942593424,
+                    0
+                ],
+                "scale": [
+                    0.907271194599927,
+                    0.907271194599927,
+                    0.907271194599927
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "a5303521-557f-5484-b22c-dfeb63d7606f",
+            "TransformComponent": {
+                "position": [
+                    8.755764019822616,
+                    0.3131864385249564,
+                    2.9322325913276206
+                ],
+                "rotation": [
+                    0,
+                    327.73991904560444,
+                    0
+                ],
+                "scale": [
+                    1.251628875766857,
+                    1.251628875766857,
+                    1.251628875766857
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/fern.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "9f5415e2-f8b5-52f3-bb7e-583b4a70def0",
+            "TransformComponent": {
+                "position": [
+                    -9.983039160175297,
+                    3.1787004249787874,
+                    -8.470592828761733
+                ],
+                "rotation": [
+                    0,
+                    46.67980655129156,
+                    0
+                ],
+                "scale": [
+                    0.8385522743878434,
+                    0.8385522743878434,
+                    0.8385522743878434
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "f5dce4f2-a188-521e-ae6c-82ed76fee5da",
+            "TransformComponent": {
+                "position": [
+                    6.676507509593796,
+                    -0.027182411248282117,
+                    9.007412323286477
+                ],
+                "rotation": [
+                    0,
+                    168.22089143001233,
+                    0
+                ],
+                "scale": [
+                    1.2930466999765002,
+                    1.2930466999765002,
+                    1.2930466999765002
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "4a63c118-70c9-5288-8df1-6355548cc6e2",
+            "TransformComponent": {
+                "position": [
+                    -2.2514978426899663,
+                    0.2447030973030381,
+                    6.6542898158541455
+                ],
+                "rotation": [
+                    0,
+                    332.0742396574942,
+                    0
+                ],
+                "scale": [
+                    1.0912309971637204,
+                    1.0912309971637204,
+                    1.0912309971637204
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "ade13cbc-baa1-5a94-a4c0-a91c2bd1b226",
+            "TransformComponent": {
+                "position": [
+                    -9.392674855843065,
+                    0.3404704181937338,
+                    3.389307543080996
+                ],
+                "rotation": [
+                    0,
+                    283.7096417312494,
+                    0
+                ],
+                "scale": [
+                    1.1973926676410769,
+                    1.1973926676410769,
+                    1.1973926676410769
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/wildflowers.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "23d5641b-01f1-5a66-a1f3-4020a7dfde7b",
+            "TransformComponent": {
+                "position": [
+                    -8.370750170220125,
+                    0.5390780029738061,
+                    -3.419717237977295
+                ],
+                "rotation": [
+                    0,
+                    99.12522714512181,
+                    0
+                ],
+                "scale": [
+                    0.9552355291481421,
+                    0.9552355291481421,
+                    0.9552355291481421
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/fern.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "9e909200-1ed5-5ce7-bcca-0d19d323b9e8",
+            "TransformComponent": {
+                "position": [
+                    6.899125622962716,
+                    0.10485700163340152,
+                    5.45434486631663
+                ],
+                "rotation": [
+                    0,
+                    82.30624952630238,
+                    0
+                ],
+                "scale": [
+                    0.7587417150222625,
+                    0.7587417150222625,
+                    0.7587417150222625
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "e2677ef3-530c-5d18-8f37-441b6cfc2320",
+            "TransformComponent": {
+                "position": [
+                    -4.909174927350223,
+                    0.29156915410175943,
+                    9.409299495333542
+                ],
+                "rotation": [
+                    0,
+                    176.86147485544006,
+                    0
+                ],
+                "scale": [
+                    0.9788953798371618,
+                    0.9788953798371618,
+                    0.9788953798371618
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "ca039d8c-f0b8-52fd-9b97-b84acab4332b",
+            "TransformComponent": {
+                "position": [
+                    9.23451268820906,
+                    0.4482007307544661,
+                    -5.092805009433922
+                ],
+                "rotation": [
+                    0,
+                    40.670343445244576,
+                    0
+                ],
+                "scale": [
+                    0.9392041273055809,
+                    0.9392041273055809,
+                    0.9392041273055809
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "674b7e99-95a0-56a2-be94-0e63d77aea71",
+            "TransformComponent": {
+                "position": [
+                    6.957680774525992,
+                    1.2125559441907403,
+                    -5.951138761433527
+                ],
+                "rotation": [
+                    0,
+                    5.625534010313089,
+                    0
+                ],
+                "scale": [
+                    0.955209056254136,
+                    0.955209056254136,
+                    0.955209056254136
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "96bba60d-5847-594a-9ffa-548ec8afef21",
+            "TransformComponent": {
+                "position": [
+                    -0.19258845579373407,
+                    0.6877175055484003,
+                    8.22363223120593
+                ],
+                "rotation": [
+                    0,
+                    113.42711922352146,
+                    0
+                ],
+                "scale": [
+                    1.3141271187896155,
+                    1.3141271187896155,
+                    1.3141271187896155
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/fern.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "492dbb6f-4268-5db0-8a62-476fe05365c4",
+            "TransformComponent": {
+                "position": [
+                    -10.831640385608928,
+                    0.6953080931442633,
+                    -3.437302719759913
+                ],
+                "rotation": [
+                    0,
+                    252.38974448488017,
+                    0
+                ],
+                "scale": [
+                    0.8561469814029751,
+                    0.8561469814029751,
+                    0.8561469814029751
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/wildflowers.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "be4aa352-d7c2-5bc1-a042-88713afbfb1f",
+            "TransformComponent": {
+                "position": [
+                    -4.583951732813547,
+                    -0.1153816407803354,
+                    5.2557881095493215
+                ],
+                "rotation": [
+                    0,
+                    203.68839284074232,
+                    0
+                ],
+                "scale": [
+                    1.0848304587220101,
+                    1.0848304587220101,
+                    1.0848304587220101
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "76a7ee8f-779c-59df-8027-53973585b410",
+            "TransformComponent": {
+                "position": [
+                    -8.262132314862185,
+                    0.25074892127031767,
+                    4.464661419873119
+                ],
+                "rotation": [
+                    0,
+                    132.59800700718267,
+                    0
+                ],
+                "scale": [
+                    0.6499486984509215,
+                    0.6499486984509215,
+                    0.6499486984509215
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "56a71ba6-cc20-50c5-b81d-5904fa8279a7",
+            "TransformComponent": {
+                "position": [
+                    -3.081982000965507,
+                    0.1334482641684777,
+                    5.5129482584330045
+                ],
+                "rotation": [
+                    0,
+                    27.91938855980574,
+                    0
+                ],
+                "scale": [
+                    0.9017582668558324,
+                    0.9017582668558324,
+                    0.9017582668558324
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "e0ae6dc4-acca-517d-a8f5-b2ba01304ec2",
+            "TransformComponent": {
+                "position": [
+                    -6.314270209970765,
+                    0.20435178738304752,
+                    9.302132583008206
+                ],
+                "rotation": [
+                    0,
+                    95.97857169844254,
+                    0
+                ],
+                "scale": [
+                    0.6595047164522435,
+                    0.6595047164522435,
+                    0.6595047164522435
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/fern.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "5dd20e22-0650-55ec-af1b-61ec56404077",
+            "TransformComponent": {
+                "position": [
+                    9.423072665442087,
+                    1.4009783199600268,
+                    -6.322852409222453
+                ],
+                "rotation": [
+                    0,
+                    317.1798035244325,
+                    0
+                ],
+                "scale": [
+                    1.1158522048195765,
+                    1.1158522048195765,
+                    1.1158522048195765
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "04c854db-5907-5a0e-a42b-0af58c03914e",
+            "TransformComponent": {
+                "position": [
+                    6.021328987278936,
+                    4.190373095714618,
+                    -9.202674613595791
+                ],
+                "rotation": [
+                    0,
+                    94.69548009697843,
+                    0
+                ],
+                "scale": [
+                    0.7975260222617608,
+                    0.7975260222617608,
+                    0.7975260222617608
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "22afa342-ef82-5672-afed-1b76e624058e",
+            "TransformComponent": {
+                "position": [
+                    6.7415180560361545,
+                    3.835788793467484,
+                    -8.15257252071818
+                ],
+                "rotation": [
+                    0,
+                    37.04626258539564,
+                    0
+                ],
+                "scale": [
+                    0.6883981841161184,
+                    0.6883981841161184,
+                    0.6883981841161184
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/wildflowers.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "9bcdd4ef-bfaa-5870-bbaf-f39dc37b687f",
+            "TransformComponent": {
+                "position": [
+                    5.98557436563045,
+                    0.35630919086535295,
+                    2.4545562132681553
+                ],
+                "rotation": [
+                    0,
+                    134.04853073135735,
+                    0
+                ],
+                "scale": [
+                    1.02532913963553,
+                    1.02532913963553,
+                    1.02532913963553
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "42fa7332-97ce-5071-8d6c-7a852c1c50aa",
+            "TransformComponent": {
+                "position": [
+                    7.245555466778137,
+                    -0.1314364160510186,
+                    7.332653306911897
+                ],
+                "rotation": [
+                    0,
+                    332.11573239328277,
+                    0
+                ],
+                "scale": [
+                    0.9925978454783609,
+                    0.9925978454783609,
+                    0.9925978454783609
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/fern.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "589c7709-bd90-5bc9-a468-c27efa0a8ef2",
+            "TransformComponent": {
+                "position": [
+                    10.807221325392772,
+                    0.22541562630849957,
+                    1.0292339525869973
+                ],
+                "rotation": [
+                    0,
+                    73.04145189648156,
+                    0
+                ],
+                "scale": [
+                    0.676070814058084,
+                    0.676070814058084,
+                    0.676070814058084
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "0e7611de-548f-5b2d-91ef-448943dcb397",
+            "TransformComponent": {
+                "position": [
+                    9.989768007457238,
+                    0.010367570074031347,
+                    -3.952300911181097
+                ],
+                "rotation": [
+                    0,
+                    66.5646007082052,
+                    0
+                ],
+                "scale": [
+                    1.1964311502209595,
+                    1.1964311502209595,
+                    1.1964311502209595
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "35307739-6c39-58ad-8a3f-e3a0d17a2bb9",
+            "TransformComponent": {
+                "position": [
+                    4.672425433081738,
+                    0.39926559888245106,
+                    9.36534217756072
+                ],
+                "rotation": [
+                    0,
+                    143.45504724316262,
+                    0
+                ],
+                "scale": [
+                    0.7432630673661115,
+                    0.7432630673661115,
+                    0.7432630673661115
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "81d0d5db-81d9-5525-bd84-bffbeda75c79",
+            "TransformComponent": {
+                "position": [
+                    -4.82,
+                    -0.10290354864420503,
+                    5.2
+                ],
+                "rotation": [
+                    0,
+                    62.02235658046044,
+                    0
+                ],
+                "scale": [
+                    0.95,
+                    0.95,
+                    0.95
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/fern.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "90aad1b2-1752-5974-8528-6c0069142cb5",
+            "TransformComponent": {
+                "position": [
+                    -3.55,
+                    0.06037220846178615,
+                    5.4
+                ],
+                "rotation": [
+                    0,
+                    282.32658572261437,
+                    0
+                ],
+                "scale": [
+                    0.95,
+                    0.95,
+                    0.95
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/wildflowers.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "b0ab2955-5315-58ba-97a3-02f8e6067f66",
+            "TransformComponent": {
+                "position": [
+                    -2.2,
+                    0.22697065669863703,
+                    5.75
+                ],
+                "rotation": [
+                    0,
+                    8.626843436737488,
+                    0
+                ],
+                "scale": [
+                    0.9,
+                    0.9,
+                    0.9
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "b585f991-7dc6-5a60-ab94-2df7423cb8d8",
+            "TransformComponent": {
+                "position": [
+                    3.8,
+                    0.351013817373267,
+                    4.8
+                ],
+                "rotation": [
+                    0,
+                    176.2552135876899,
+                    0
+                ],
+                "scale": [
+                    1.15,
+                    1.15,
+                    1.15
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/fern.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "80c2f776-383d-5d01-8cf7-7c605f17255c",
+            "TransformComponent": {
+                "position": [
+                    5.1,
+                    0.09409061160529819,
+                    5.4
+                ],
+                "rotation": [
+                    0,
+                    138.79233171757065,
+                    0
+                ],
+                "scale": [
+                    1.15,
+                    1.15,
+                    1.15
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/wildflowers.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "c17ed5c3-82a3-5018-aa3b-ce4a70f4ec01",
+            "TransformComponent": {
+                "position": [
+                    6.2,
+                    0.13478283990842288,
+                    4.8
+                ],
+                "rotation": [
+                    0,
+                    294.29898754383925,
+                    0
+                ],
+                "scale": [
+                    1.25,
+                    1.25,
+                    1.25
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/grass_patch.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "69c6f2eb-2922-54eb-95a2-5701a189dd0e",
+            "TransformComponent": {
+                "position": [
+                    -6.0,
+                    0.1089674224231797,
+                    3.5
+                ],
+                "rotation": [
+                    0,
+                    234.56611632523848,
+                    0
+                ],
+                "scale": [
+                    1.02,
+                    1.02,
+                    1.02
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/wildflowers.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "c16f9cc1-2522-508b-b05e-779ef5ed1c0f",
+            "TransformComponent": {
+                "position": [
+                    5.9,
+                    0.33900988341019433,
+                    -0.6
+                ],
+                "rotation": [
+                    0,
+                    273.78047303482214,
+                    0
+                ],
+                "scale": [
+                    0.94,
+                    0.94,
+                    0.94
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/emerald_falls/fern.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.65,
+                "Metallic": 0,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "45a25c3e-46b6-55b8-9e16-9483f2c8a3b2",
+            "TransformComponent": {
+                "position": [
+                    0,
+                    3.72,
+                    -4.15
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    0.105,
+                    0.058,
+                    0.05
+                ]
+            },
+            "ParticleComponent": {
+                "amount": 1700,
+                "spawn": 0.0036,
+                "live": 3.7,
+                "dirrection": [
+                    0,
+                    -1.75,
+                    0.25
+                ],
+                "color_start": [
+                    0.8,
+                    0.97,
+                    1
+                ],
+                "color_end": [
+                    0.14,
+                    0.53,
+                    0.63
+                ],
+                "size_start": 0.053,
+                "size_end": 0.018,
+                "velocity_start": 15,
+                "velocity_end": 0.9
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "7a566e73-b266-5d94-b34e-32dfeecd38dd",
+            "TransformComponent": {
+                "position": [
+                    0,
+                    3.0,
+                    -3.92
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    0.12,
+                    0.078,
+                    0.042
+                ]
+            },
+            "ParticleComponent": {
+                "amount": 850,
+                "spawn": 0.0065,
+                "live": 2.6,
+                "dirrection": [
+                    0.04,
+                    -1.7,
+                    0.08
+                ],
+                "color_start": [
+                    1,
+                    1,
+                    0.91
+                ],
+                "color_end": [
+                    0.24,
+                    0.67,
+                    0.72
+                ],
+                "size_start": 0.041,
+                "size_end": 0.01,
+                "velocity_start": 9,
+                "velocity_end": 1.5
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "7a6610ed-5a45-5b2f-8b6c-c86590af2190",
+            "TransformComponent": {
+                "position": [
+                    0,
+                    0.3,
+                    -3.48
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    0.125,
+                    0.036,
+                    0.089
+                ]
+            },
+            "ParticleComponent": {
+                "amount": 1050,
+                "spawn": 0.0045,
+                "live": 2.1,
+                "dirrection": [
+                    0,
+                    2.6,
+                    0.75
+                ],
+                "color_start": [
+                    0.94,
+                    1,
+                    1
+                ],
+                "color_end": [
+                    0.34,
+                    0.67,
+                    0.72
+                ],
+                "size_start": 0.07,
+                "size_end": 0.009,
+                "velocity_start": 9.5,
+                "velocity_end": 0.3
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "1a9a308b-2a43-5abf-bd3e-ab354a0ff767",
+            "TransformComponent": {
+                "position": [
+                    0.4,
+                    0.55,
+                    -2.3
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    0.26,
+                    0.04,
+                    0.25
+                ]
+            },
+            "ParticleComponent": {
+                "amount": 650,
+                "spawn": 0.009,
+                "live": 3.7,
+                "dirrection": [
+                    0.35,
+                    0.75,
+                    0.3
+                ],
+                "color_start": [
+                    0.7,
+                    0.97,
+                    1
+                ],
+                "color_end": [
+                    0.15,
+                    0.4,
+                    0.45
+                ],
+                "size_start": 0.03,
+                "size_end": 0.008,
+                "velocity_start": 2.1,
+                "velocity_end": 0.3
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "fc34ba6c-b6fa-556e-a60a-b64ac041dab5",
+            "TransformComponent": {
+                "position": [
+                    -4.7,
+                    1.9,
+                    1.7
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    0.36,
+                    0.14,
+                    0.33
+                ]
+            },
+            "ParticleComponent": {
+                "amount": 800,
+                "spawn": 0.013,
+                "live": 6.4,
+                "dirrection": [
+                    0.45,
+                    0.75,
+                    0.08
+                ],
+                "color_start": [
+                    1,
+                    0.89,
+                    0.41
+                ],
+                "color_end": [
+                    0.58,
+                    0.38,
+                    0.1
+                ],
+                "size_start": 0.034,
+                "size_end": 0.01,
+                "velocity_start": 1.5,
+                "velocity_end": 0.3
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "0c57cab4-3006-5446-a255-56b23e0f733e",
+            "TransformComponent": {
+                "position": [
+                    4.5,
+                    1.95,
+                    0.5
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    0.32,
+                    0.14,
+                    0.3
+                ]
+            },
+            "ParticleComponent": {
+                "amount": 800,
+                "spawn": 0.012,
+                "live": 6.0,
+                "dirrection": [
+                    -0.38,
+                    0.7,
+                    0.15
+                ],
+                "color_start": [
+                    1,
+                    0.95,
+                    0.56
+                ],
+                "color_end": [
+                    0.68,
+                    0.37,
+                    0.08
+                ],
+                "size_start": 0.034,
+                "size_end": 0.01,
+                "velocity_start": 1.5,
+                "velocity_end": 0.25
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "e280ea88-c324-5ad6-897e-24c8068c8037",
+            "TransformComponent": {
+                "position": [
+                    -1.9,
+                    0.98,
+                    3.65
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    0.3,
+                    0.068,
+                    0.2
+                ]
+            },
+            "ParticleComponent": {
+                "amount": 440,
+                "spawn": 0.02,
+                "live": 6.0,
+                "dirrection": [
+                    0.12,
+                    0.58,
+                    -0.2
+                ],
+                "color_start": [
+                    0.93,
+                    1,
+                    0.38
+                ],
+                "color_end": [
+                    0.35,
+                    0.48,
+                    0.11
+                ],
+                "size_start": 0.042,
+                "size_end": 0.016,
+                "velocity_start": 0.9,
+                "velocity_end": 0.2
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "691d290f-40e2-5ade-9281-7841aa240090",
+            "TransformComponent": {
+                "position": [
+                    0,
+                    4.6,
+                    -1.1
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    0.57,
+                    0.16,
+                    0.37
+                ]
+            },
+            "ParticleComponent": {
+                "amount": 650,
+                "spawn": 0.016,
+                "live": 6.2,
+                "dirrection": [
+                    0.2,
+                    -0.25,
+                    0.25
+                ],
+                "color_start": [
+                    1,
+                    0.95,
+                    0.74
+                ],
+                "color_end": [
+                    0.51,
+                    0.59,
+                    0.33
+                ],
+                "size_start": 0.025,
+                "size_end": 0.008,
+                "velocity_start": 1.1,
+                "velocity_end": 0.25
+            }
+        }
+    ]
+}

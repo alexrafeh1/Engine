@@ -1,0 +1,979 @@
+{
+    "entities": [
+        {
+            "type": "Player",
+            "UUID": "12954504-7775-55c7-92c5-b6e07460da0b",
+            "TransformComponent": {
+                "position": [
+                    7.5,
+                    8,
+                    20.8
+                ],
+                "rotation": [
+                    -13.968632151933635,
+                    19.828133771307787,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "CameraComponent": {
+                "Fov": 51,
+                "Nearplane": 0.1,
+                "FarPLane": 100
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "be57ce50-d999-5ba2-a9c1-c2946fb7cd14",
+            "TransformComponent": {
+                "position": [
+                    0,
+                    10,
+                    5
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "LightComponent": {
+                "type_": 0,
+                "color": [
+                    1,
+                    0.91,
+                    0.77
+                ],
+                "intensity": 3.7,
+                "direction": [
+                    -0.48,
+                    -1,
+                    -0.38
+                ],
+                "radius": 10,
+                "cast_shadows": true,
+                "shadow_distance": 37,
+                "shadow_softness": 1.4,
+                "shadow_bias": 1.0,
+                "inerCutoff": 0.9135454576426009,
+                "outerCutoff": 0.8191520442889918
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "b2bf7706-627d-5fd8-b66c-c352d46d75a1",
+            "TransformComponent": {
+                "position": [
+                    0,
+                    8,
+                    -3
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "LightComponent": {
+                "type_": 0,
+                "color": [
+                    0.42,
+                    0.65,
+                    1
+                ],
+                "intensity": 1.2,
+                "direction": [
+                    0.65,
+                    -0.55,
+                    0.72
+                ],
+                "radius": 10,
+                "cast_shadows": false,
+                "shadow_distance": 37,
+                "shadow_softness": 1.4,
+                "shadow_bias": 1.0,
+                "inerCutoff": 0.9135454576426009,
+                "outerCutoff": 0.8191520442889918
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "608b6c2a-4154-5074-9709-1dd6755e95e3",
+            "TransformComponent": {
+                "position": [
+                    -5.4,
+                    7.2,
+                    -4.7
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "LightComponent": {
+                "type_": 1,
+                "color": [
+                    0.6,
+                    0.37,
+                    1
+                ],
+                "intensity": 15,
+                "direction": [
+                    5.4,
+                    -5.1,
+                    4.7
+                ],
+                "radius": 20,
+                "cast_shadows": true,
+                "shadow_distance": 37,
+                "shadow_softness": 1.4,
+                "shadow_bias": 1.0,
+                "inerCutoff": 0.9063077870366499,
+                "outerCutoff": 0.8090169943749475
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "2169490d-f774-5e0d-bada-71bb54e01e22",
+            "TransformComponent": {
+                "position": [
+                    0,
+                    3.4,
+                    0.48
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "LightComponent": {
+                "type_": 2,
+                "color": [
+                    0.12,
+                    0.75,
+                    1
+                ],
+                "intensity": 12,
+                "direction": [
+                    0,
+                    -1,
+                    0
+                ],
+                "radius": 7.8,
+                "cast_shadows": false,
+                "shadow_distance": 37,
+                "shadow_softness": 1.4,
+                "shadow_bias": 1.0,
+                "inerCutoff": 0.9135454576426009,
+                "outerCutoff": 0.8191520442889918
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "9fc11ab9-43a8-517b-8181-5aaee3003fca",
+            "TransformComponent": {
+                "position": [
+                    4.6,
+                    2.15,
+                    0.8
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "LightComponent": {
+                "type_": 2,
+                "color": [
+                    1,
+                    0.25,
+                    0.055
+                ],
+                "intensity": 12,
+                "direction": [
+                    0,
+                    -1,
+                    0
+                ],
+                "radius": 8.0,
+                "cast_shadows": false,
+                "shadow_distance": 37,
+                "shadow_softness": 1.4,
+                "shadow_bias": 1.0,
+                "inerCutoff": 0.9135454576426009,
+                "outerCutoff": 0.8191520442889918
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "71759090-65bb-51e3-86ec-d239beb9dcb8",
+            "TransformComponent": {
+                "position": [
+                    -4.6,
+                    2.1,
+                    0.8
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "LightComponent": {
+                "type_": 2,
+                "color": [
+                    0.055,
+                    0.74,
+                    1
+                ],
+                "intensity": 10,
+                "direction": [
+                    0,
+                    -1,
+                    0
+                ],
+                "radius": 7.4,
+                "cast_shadows": false,
+                "shadow_distance": 37,
+                "shadow_softness": 1.4,
+                "shadow_bias": 1.0,
+                "inerCutoff": 0.9135454576426009,
+                "outerCutoff": 0.8191520442889918
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "b6737e36-5ab3-5823-abc7-1ba6186ff26c",
+            "TransformComponent": {
+                "position": [
+                    1.4,
+                    4.6,
+                    6.4
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "LightComponent": {
+                "type_": 2,
+                "color": [
+                    1,
+                    0.95,
+                    0.82
+                ],
+                "intensity": 9,
+                "direction": [
+                    0,
+                    -1,
+                    0
+                ],
+                "radius": 8.5,
+                "cast_shadows": false,
+                "shadow_distance": 37,
+                "shadow_softness": 1.4,
+                "shadow_bias": 1.0,
+                "inerCutoff": 0.9135454576426009,
+                "outerCutoff": 0.8191520442889918
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "743d6c0a-de82-521b-962d-b34a949c7ced",
+            "TransformComponent": {
+                "position": [
+                    0,
+                    0,
+                    0
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/aurora_render/deck.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.45,
+                "Metallic": 0.25,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "d0c1a3a1-94b9-5c91-aad4-bca7eeb2112f",
+            "TransformComponent": {
+                "position": [
+                    0,
+                    0.1,
+                    0
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/aurora_render/reactor_base.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.45,
+                "Metallic": 0.25,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "9e39d6ef-c9e3-56d4-b16b-4c15864a69fe",
+            "TransformComponent": {
+                "position": [
+                    0,
+                    3.55,
+                    0
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/aurora_render/containment_ring.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.45,
+                "Metallic": 0.25,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "719586dd-a677-5b89-872a-3890a680b0f7",
+            "TransformComponent": {
+                "position": [
+                    0,
+                    3.5,
+                    0.06
+                ],
+                "rotation": [
+                    0,
+                    18,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/aurora_render/energy_crystal.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.45,
+                "Metallic": 0.25,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "a7d05c04-281c-5393-be10-f9950833e418",
+            "TransformComponent": {
+                "position": [
+                    -4.6,
+                    0.11,
+                    0.8
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/aurora_render/vent.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.45,
+                "Metallic": 0.25,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "3c766024-93ad-5a0b-8159-2003b37c21c3",
+            "TransformComponent": {
+                "position": [
+                    4.6,
+                    0.11,
+                    0.8
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/aurora_render/vent.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.45,
+                "Metallic": 0.25,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "8a04e25a-68bd-5bdc-a20f-0e5fe6c38248",
+            "TransformComponent": {
+                "position": [
+                    -6.15,
+                    0.11,
+                    -3.9
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/aurora_render/power_column.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.45,
+                "Metallic": 0.25,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "0ca2be41-e9e5-5599-bf65-39411cc8d15d",
+            "TransformComponent": {
+                "position": [
+                    6.15,
+                    0.11,
+                    -3.9
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/aurora_render/power_column.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.45,
+                "Metallic": 0.25,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "f4305586-aeec-5678-b588-5d99aebcd572",
+            "TransformComponent": {
+                "position": [
+                    -5.55,
+                    0.1,
+                    -1.55
+                ],
+                "rotation": [
+                    0,
+                    -16,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/aurora_render/glass_guard.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.45,
+                "Metallic": 0.25,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "58d54e82-1b6b-5f2d-97d1-c1b09523bc52",
+            "TransformComponent": {
+                "position": [
+                    5.55,
+                    0.1,
+                    -1.55
+                ],
+                "rotation": [
+                    0,
+                    16,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/aurora_render/glass_guard.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.45,
+                "Metallic": 0.25,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "caa6d202-9c55-5d51-8d68-992fbde1db24",
+            "TransformComponent": {
+                "position": [
+                    0.45,
+                    0.11,
+                    4.15
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    1,
+                    1,
+                    1
+                ]
+            },
+            "MeshComponent": {
+                "Model": "../data/assets/aurora_render/material_samples.glb"
+            },
+            "MaterialComponent": {
+                "Color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ],
+                "Roughness": 0.45,
+                "Metallic": 0.25,
+                "AO": 1
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "9bacb4af-8596-5165-befa-4d5b62f7becb",
+            "TransformComponent": {
+                "position": [
+                    0,
+                    3.5,
+                    0.53
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    0.145,
+                    0.16,
+                    0.135
+                ]
+            },
+            "ParticleComponent": {
+                "amount": 1500,
+                "spawn": 0.0045,
+                "live": 4.2,
+                "dirrection": [
+                    0,
+                    1.4,
+                    0
+                ],
+                "color_start": [
+                    0.45,
+                    1.0,
+                    1.0
+                ],
+                "color_end": [
+                    0.045,
+                    0.22,
+                    0.65
+                ],
+                "size_start": 0.055,
+                "size_end": 0.012,
+                "velocity_start": 3.0,
+                "velocity_end": 0.4
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "fc6b3b41-d720-5e9d-8b8f-2057c0d4e0a1",
+            "TransformComponent": {
+                "position": [
+                    0,
+                    3.55,
+                    -0.08
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    0.29,
+                    0.215,
+                    0.24
+                ]
+            },
+            "ParticleComponent": {
+                "amount": 900,
+                "spawn": 0.009,
+                "live": 5.2,
+                "dirrection": [
+                    0.15,
+                    0.32,
+                    -0.1
+                ],
+                "color_start": [
+                    0.65,
+                    0.43,
+                    1
+                ],
+                "color_end": [
+                    0.14,
+                    0.08,
+                    0.42
+                ],
+                "size_start": 0.04,
+                "size_end": 0.01,
+                "velocity_start": 2.2,
+                "velocity_end": 0.35
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "2e533b20-72af-5c1d-b2f0-fc88994c17da",
+            "TransformComponent": {
+                "position": [
+                    -4.6,
+                    1.92,
+                    0.8
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    0.076,
+                    0.08,
+                    0.076
+                ]
+            },
+            "ParticleComponent": {
+                "amount": 900,
+                "spawn": 0.0048,
+                "live": 3.0,
+                "dirrection": [
+                    0,
+                    2.6,
+                    0
+                ],
+                "color_start": [
+                    0.48,
+                    1,
+                    1
+                ],
+                "color_end": [
+                    0.035,
+                    0.31,
+                    0.74
+                ],
+                "size_start": 0.065,
+                "size_end": 0.009,
+                "velocity_start": 6.1,
+                "velocity_end": 0.5
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "c5fe4292-0fe7-51e3-8ce9-f3904087e3d8",
+            "TransformComponent": {
+                "position": [
+                    4.6,
+                    1.92,
+                    0.8
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    0.076,
+                    0.08,
+                    0.076
+                ]
+            },
+            "ParticleComponent": {
+                "amount": 900,
+                "spawn": 0.0048,
+                "live": 3.0,
+                "dirrection": [
+                    0,
+                    2.6,
+                    0
+                ],
+                "color_start": [
+                    1,
+                    0.76,
+                    0.19
+                ],
+                "color_end": [
+                    0.67,
+                    0.055,
+                    0.006
+                ],
+                "size_start": 0.065,
+                "size_end": 0.009,
+                "velocity_start": 6.1,
+                "velocity_end": 0.5
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "4d926910-fda5-53b7-8ed3-d3463f2c16f4",
+            "TransformComponent": {
+                "position": [
+                    0,
+                    5.45,
+                    -0.75
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    0.57,
+                    0.135,
+                    0.34
+                ]
+            },
+            "ParticleComponent": {
+                "amount": 900,
+                "spawn": 0.009,
+                "live": 4.4,
+                "dirrection": [
+                    0.25,
+                    0.25,
+                    0
+                ],
+                "color_start": [
+                    0.52,
+                    0.68,
+                    1
+                ],
+                "color_end": [
+                    0.12,
+                    0.2,
+                    0.54
+                ],
+                "size_start": 0.035,
+                "size_end": 0.009,
+                "velocity_start": 1.8,
+                "velocity_end": 0.4
+            }
+        },
+        {
+            "type": "Player",
+            "UUID": "b92acaec-dc96-53e0-a8b0-565eb1792ead",
+            "TransformComponent": {
+                "position": [
+                    0,
+                    3.66,
+                    0.35
+                ],
+                "rotation": [
+                    0,
+                    0,
+                    0
+                ],
+                "scale": [
+                    0.095,
+                    0.105,
+                    0.083
+                ]
+            },
+            "ParticleComponent": {
+                "amount": 600,
+                "spawn": 0.009,
+                "live": 2.1,
+                "dirrection": [
+                    0,
+                    -0.35,
+                    0
+                ],
+                "color_start": [
+                    0.9,
+                    1,
+                    1
+                ],
+                "color_end": [
+                    0.16,
+                    0.55,
+                    0.95
+                ],
+                "size_start": 0.078,
+                "size_end": 0.012,
+                "velocity_start": 1.2,
+                "velocity_end": 0.1
+            }
+        }
+    ]
+}

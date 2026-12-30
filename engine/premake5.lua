@@ -85,3 +85,14 @@ end
             links "Motor"
             conan_config_exec()
             files "example/window.cpp"
+
+    -- Standalone demo: original Motor library and the same Conan configuration.
+    project "reactor"
+            kind "ConsoleApp"
+            language "c++"
+            targetdir "build/%{prj.name}/%{cfg.buildcfg}"
+            debugdir "."
+            includedirs { "include", "deps", "deps/imgui", "deps/imgui/backends" }
+            links "Motor"
+            conan_config_exec()
+            files { "example/reactor.cpp", "example/reactor_rules.h" }

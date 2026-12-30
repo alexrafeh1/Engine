@@ -53,7 +53,7 @@ void Scene::Start() {
 
 	asset_manager_.LoadDirectory(main_directory);
 
-	e_factory_.Register<Player>("Player");
+	e_factory_.Register<Player>("Empty");
 
 	Deserialize();
 
