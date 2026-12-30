@@ -4,9 +4,11 @@
 #include "Motor/common/interface/render_interface.h"
 #include "Motor/common/dev/program.h"
 #include "Motor/common/dev/frame_buffer.h"
+#include "Motor/common/renderer/render_queue.h"
+#include "Motor/common/renderer/shadow_projection.h"
 
 class TransformComponent;
-class LightComponent;
+struct LightComponent;
 
 class ShadowRenderer{
 public:
@@ -14,8 +16,8 @@ public:
 	ShadowRenderer(std::shared_ptr<Program> shadow_program);
     ~ShadowRenderer() = default;
 
-     glm::mat4 RenderShadowInfo(RenderContex& render, LightComponent* light, TransformComponent* transform);
-     glm::mat4 GetLightMatrix(RenderContex& render, LightComponent* light, TransformComponent* transform);
+    ShadowProjection RenderShadowInfo(RenderContex& render, const LightComponent& light,
+        TransformComponent& transform, int resolution, const std::vector<RenderItem>& casters);
 
 private:
     std::shared_ptr<Program> shadow_program_;

@@ -6,7 +6,7 @@ uniform sampler2D uNormalTexture;
 uniform sampler2D uRoughnessTexture;
 uniform sampler2D uMetallicTexture;
 uniform sampler2D uAOTexture;
-uniform sampler2D gShadow;
+uniform sampler2DShadow gShadow;
 
 uniform int uHasAlbedo;
 uniform int uHasNormal;
@@ -33,7 +33,13 @@ uniform float light_innerCutoff;
 uniform float light_outerCutoff;
 
 //shadows
+uniform bool uShadows;
 uniform mat4 uLightSpaceMatrix;
+uniform mat4 uView;
+uniform float uShadowTexelWorldSize;
+uniform float uShadowDistance;
+uniform float uShadowSoftness;
+uniform float uShadowBias;
 
 out vec4 FragColor;
 
@@ -46,29 +52,47 @@ const float PI = 3.14159265359;
 //Cam
 uniform vec3 uCamPos;
 
-float ShadowCalculation(vec4 fragPosLightSpace, vec3 Normal, vec3 L)
+// Percentage-closer filtering: average depth comparisons, not depth values.
+// The comparison sampler also bilinearly filters each 2x2 footprint.
+float ShadowCalculation(vec3 worldPosition, vec3 N, vec3 L)
 {
-    if (fragPosLightSpace.w <= 0.0)
+    vec4 clip = uLightSpaceMatrix * vec4(worldPosition, 1.0);
+    if (clip.w <= 0.0)
         return 0.0;
 
-    vec3 projCoords = fragPosLightSpace.xyz / fragPosLightSpace.w;
-    projCoords = projCoords * 0.5 + 0.5;
-
-    if (projCoords.x < 0.0 || projCoords.x > 1.0 ||
-        projCoords.y < 0.0 || projCoords.y > 1.0 ||
-        projCoords.z < 0.0 || projCoords.z > 1.0)
+    vec3 proj = clip.xyz / clip.w * 0.5 + 0.5;
+    if (any(lessThan(proj, vec3(0.0))) || any(greaterThan(proj, vec3(1.0))))
         return 0.0;
 
-    float closestDepth = texture(gShadow, projCoords.xy).r;
-    float currentDepth = projCoords.z;
+    // Express the receiver bias in world texels; scale it with perspective
+    // distance for spot lights instead of using a fixed normalized-depth bias.
+    float texelWorld = uShadowTexelWorldSize * (light_type == 1 ? clip.w : 1.0);
+    float slope = 1.0 - clamp(dot(N, L), 0.0, 1.0);
+    float bias = texelWorld * uShadowBias * (0.25 + 1.25 * slope);
+    vec4 biasedClip = clip + uLightSpaceMatrix * vec4(L * bias, 0.0);
+    float referenceDepth = biasedClip.z / max(biasedClip.w, 0.00001) * 0.5 + 0.5;
 
-    float bias = max(
-        0.001 * (1.0 - dot(normalize(Normal), normalize(L))),
-        0.0001
-    );
+    vec2 texel = 1.0 / vec2(textureSize(gShadow, 0));
+    float visibility = 0.0;
+    if (uShadowSoftness <= 0.0) {
+        visibility = texture(gShadow, vec3(proj.xy, referenceDepth));
+    } else {
+        for (int y = -1; y <= 1; ++y)
+            for (int x = -1; x <= 1; ++x)
+                visibility += texture(gShadow, vec3(
+                    proj.xy + vec2(x, y) * texel * uShadowSoftness, referenceDepth));
+        visibility /= 9.0;
+    }
 
-    return currentDepth - bias > closestDepth ? 1.0 : 0.0;
+    float shadow = 1.0 - visibility;
+    // Fade distant directional shadows instead of exposing a hard map boundary.
+    if (light_type == 0) {
+        float viewDepth = -(uView * vec4(worldPosition, 1.0)).z;
+        shadow *= 1.0 - smoothstep(uShadowDistance * 0.85, uShadowDistance, viewDepth);
+    }
+    return shadow;
 }
+
 
 
 float DistributionGGX(vec3 N, vec3 H, float roughness)
@@ -164,6 +188,9 @@ void main(){
     vec3 kD = (vec3(1.0) - F) * (1.0 - metallic);
     vec3 Lo = (kD * albedo / PI + specular) * radiance * NdotL;
 
+    float shadow = uShadows && NdotL > 0.0 && any(greaterThan(radiance, vec3(0.0)))
+        ? ShadowCalculation(worldPos, N, L) : 0.0;
+    Lo *= 1.0 - shadow;
     vec3 color = Lo;
     if(uFirstLight == 1){
         vec3 ambient = vec3(0.03) * albedo * ao;
@@ -171,9 +198,6 @@ void main(){
         color = color / (color + vec3(1.0));
         color = pow(color, vec3(1.0/2.2));
     }
-
-    vec4 fragPosLightSpace = uLightSpaceMatrix * vec4(worldPos, 1.0);
-    float shadow = ShadowCalculation(fragPosLightSpace, N, L);
 
     FragColor = vec4(color, base.a);
 }

@@ -943,6 +943,19 @@ void ComponentsPanel::DrawPanel(EditorContext& editor_ctx)
                     }
                     ImGui::EndCombo();
                 }
+                if (light->type_ != LightType::Point_Light) {
+                    Property("Cast shadows"); ImGui::Checkbox("##cast_shadows", &light->cast_shadows);
+                    if (light->cast_shadows) {
+                        if (light->type_ == LightType::Directional_Light) {
+                            Property("Shadow distance");
+                            ImGui::DragFloat("##shadow_distance", &light->shadow_distance, 0.5f, 1.0f, 500.0f, "%.1f");
+                        }
+                        Property("Shadow softness");
+                        ImGui::SliderFloat("##shadow_softness", &light->shadow_softness, 0.0f, 3.0f, "%.2f");
+                        Property("Shadow bias");
+                        ImGui::SliderFloat("##shadow_bias", &light->shadow_bias, 0.0f, 4.0f, "%.2f");
+                    }
+                }
                 ImGui::EndTable();
             }
         }

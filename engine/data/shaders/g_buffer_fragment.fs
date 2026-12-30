@@ -23,6 +23,8 @@ uniform int uHasEmissive;
 
 //Color
 uniform vec4 uColor;
+uniform bool uAlphaMasked;
+uniform float uAlphaCutoff;
 uniform float uRoughness;
 uniform float uMetallic;
 uniform float uAO;
@@ -38,6 +40,9 @@ void main()
 
     if (uHasAlbedo == 1)
         albedo *= texture(uDiffuseTexture, UV);
+
+    if (uAlphaMasked && albedo.a < uAlphaCutoff)
+        discard;
 
     vec3 normal = normalize(Normal);
 

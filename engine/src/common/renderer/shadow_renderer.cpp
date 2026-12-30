@@ -1,71 +1,44 @@
 #include "Motor/common/renderer/shadow_renderer.h"
 #include "Motor/common/components/light_component.h"
-#include "Motor/common/components/mesh_component.h"
 #include "Motor/common/components/transform_component.h"
 #include "Motor/common/component_data/mesh_data.h"
 
-ShadowRenderer::ShadowRenderer(std::shared_ptr<Program> shadow_program):
-    shadow_program_(std::move(shadow_program))
+ShadowRenderer::ShadowRenderer(std::shared_ptr<Program> shadow_program)
+    : shadow_program_(std::move(shadow_program))
 {
-
 }
 
-
-glm::mat4 ShadowRenderer::GetLightMatrix(RenderContex& render, LightComponent* light, TransformComponent* transform)
+ShadowProjection ShadowRenderer::RenderShadowInfo(RenderContex& render, const LightComponent& light,
+    TransformComponent& transform, int resolution, const std::vector<RenderItem>& casters)
 {
-    const glm::vec3 direction = glm::length(light->direction) > 0.0001f
-        ? glm::normalize(light->direction) : glm::vec3(0, 0, -1);
-    const glm::vec3 up = glm::abs(direction.y) > 0.99f
-        ? glm::vec3(0, 0, 1) : glm::vec3(0, 1, 0);
-    if (light->type_ == LightType::Directional_Light) {
-        const auto view = glm::lookAt(-direction * 50.f, glm::vec3(0), up);
-        return glm::ortho(-30.f, 30.f, -30.f, 30.f, 0.1f, 100.f) * view;
-    }
-    const glm::vec3 position(transform->GetWorldMatrix(*render.ecs)[3]);
-    const auto view = glm::lookAt(position, position + direction, up);
-    const float fov = 2.f * glm::acos(glm::clamp(light->outerCutoff, 0.01f, 0.9999f));
-    return glm::perspective(fov, 1.f, 0.1f, glm::max(0.11f, light->radius)) * view;
-}
+    const ShadowProjection projection = light.type_ == LightType::Directional_Light
+        ? ShadowMath::Directional(render.proj, render.view, light.direction, light.shadow_distance, resolution)
+        : ShadowMath::Spot(glm::vec3(transform.GetWorldMatrix(*render.ecs)[3]), light.direction,
+            light.outerCutoff, light.radius, resolution);
 
-
-glm::mat4 ShadowRenderer::RenderShadowInfo(RenderContex& render, LightComponent* light, TransformComponent* transform) {
-    auto mesh_container = render.ecs->GetContainer<MeshComponent>();
-    auto transform_container = render.ecs->GetContainer<TransformComponent>();
-
-    auto mesh_begin = mesh_container.begin();
-    auto transform_begin = transform_container.begin();
-
-    //Scene from light
-    glm::mat4 lightSpaceMatrix = GetLightMatrix(render, light, transform);
-
+    // Reuse the opaque/masked render queue so depth and visible geometry agree,
+    // including the transforms of glTF hierarchy nodes.
     shadow_program_->UseProgram();
-    for (mesh_begin, transform_begin; mesh_begin != mesh_container.end() && transform_begin != transform_container.end(); ++mesh_begin, ++transform_begin) {
-        if (!*mesh_begin || !*transform_begin)continue;
+    shadow_program_->SetUniform("uLightSpaceMatrix", projection.light_space);
+    shadow_program_->SetUniform("uDiffuseTexture", 0);
 
-        MeshComponent* mesh = *mesh_begin;
-        TransformComponent* transform = *transform_begin;
+    for (const auto& item : casters) {
+        const auto& material = item.model->material[item.submesh->material_id];
+        const bool masked = material.alphaMode == AlphaMode::Mask;
+        const auto& textures = item.model->textures;
+        const bool hasAlbedo = masked && material.albedo >= 0 &&
+            static_cast<size_t>(material.albedo) < textures.size() && textures[material.albedo].has_value();
+        if (hasAlbedo)
+            textures[material.albedo]->Bind(0);
 
-        if (!mesh->IsValid())continue;
-
-
-        shadow_program_->SetUniform("uLightSpaceMatrix", lightSpaceMatrix);
-        const auto* model = mesh->GetModel();
-        auto draw = [&](auto&& self, size_t index, const glm::mat4& parent) -> void {
-            const auto& node = model->hierarchy[index];
-            const auto world = parent * node.localMatrix;
-            if (node.meshIndex >= 0 && size_t(node.meshIndex) < model->mesh.size()) {
-                shadow_program_->SetUniform("uModel", world);
-                for (const auto& m : model->mesh[node.meshIndex].meshes) {
-                    glBindVertexArray(m.VAO_);
-                    glDrawElements(GL_TRIANGLES, m.index_count_, GL_UNSIGNED_INT, nullptr);
-                }
-            }
-            for (auto child : node.children) self(self, child, world);
-        };
-        for (auto root : model->roots)
-            draw(draw, root, transform->GetWorldMatrix(*render.ecs));
+        shadow_program_->SetUniform("uModel", item.transform);
+        shadow_program_->SetUniform("uAlphaMasked", masked);
+        shadow_program_->SetUniform("uHasAlbedo", hasAlbedo);
+        shadow_program_->SetUniform("uBaseAlpha", material.baseColorFactor.a);
+        shadow_program_->SetUniform("uAlphaCutoff", material.alphaCutoff);
+        glBindVertexArray(item.submesh->VAO_);
+        glDrawElements(GL_TRIANGLES, item.submesh->index_count_, GL_UNSIGNED_INT, nullptr);
     }
-
-    return lightSpaceMatrix;
+    glBindVertexArray(0);
+    return projection;
 }
-

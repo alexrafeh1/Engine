@@ -27,6 +27,9 @@ struct LightComponent
     glm::vec3 direction{ 0.0f, 0.0f, -1.0f };
     float radius = 1000.0f;
     bool cast_shadows = true;
+    float shadow_distance = 40.0f; // Directional shadow coverage in world units.
+    float shadow_softness = 1.25f; // PCF sample spacing in texels.
+    float shadow_bias = 1.0f; // Receiver bias multiplier.
 
     void SetDirection(const glm::vec3& dir)
     {

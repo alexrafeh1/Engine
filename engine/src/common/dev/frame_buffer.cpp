@@ -108,10 +108,13 @@ bool Framebuffer::CreateTextures()
         glCreateTextures( GL_TEXTURE_2D, 1, &depth_texture_ );
 
         glTextureStorage2D(depth_texture_, 1, GL_DEPTH_COMPONENT32F, width_, height_ );
-        glTextureParameteri(depth_texture_, GL_TEXTURE_MIN_FILTER, GL_NEAREST );
-        glTextureParameteri(depth_texture_,GL_TEXTURE_MAG_FILTER, GL_NEAREST );
+        glTextureParameteri(depth_texture_, GL_TEXTURE_MIN_FILTER, GL_LINEAR );
+        glTextureParameteri(depth_texture_,GL_TEXTURE_MAG_FILTER, GL_LINEAR );
         glTextureParameteri(depth_texture_, GL_TEXTURE_WRAP_S,GL_CLAMP_TO_BORDER);
         glTextureParameteri(depth_texture_, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_BORDER);
+
+        glTextureParameteri(depth_texture_, GL_TEXTURE_COMPARE_MODE, GL_COMPARE_REF_TO_TEXTURE);
+        glTextureParameteri(depth_texture_, GL_TEXTURE_COMPARE_FUNC, GL_LEQUAL);
 
         constexpr float borderColor[] =
         {

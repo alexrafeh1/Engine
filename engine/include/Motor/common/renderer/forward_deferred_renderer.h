@@ -4,26 +4,13 @@
 #include "Motor/common/components/light_component.h"
 #include "Motor/common/interface/render_interface.h"
 #include "Motor/common/renderer/shadow_renderer.h"
+#include "Motor/common/renderer/render_queue.h"
 #include "Motor/common/dev/program.h"
 
 
 class TransformComponent;
 class MaterialComponent;
 class MeshComponent;
-
-
-struct RenderItem {
-	struct Model* model;
-	struct GPUSubMesh* submesh;
-	glm::mat4 transform;
-	float distance;
-};
-
-struct RenderQueue
-{
-	std::vector<RenderItem> opaque;
-	std::vector<RenderItem> transparent;
-};
 
 
 class ForwardDeferredRendering : public RenderInterface {
@@ -45,6 +32,7 @@ private:
 	void RenderGBuffer(RenderContex& render);
 	void RenderLights(RenderContex& render);
 	void SetLightUniforms(Program* program,LightComponent* light);
+	void PrepareShadowMap(RenderContex& render, LightComponent* light, TransformComponent* transform, Program* program);
 	void RenderNode(struct Model* model, size_t nodeIndex, const glm::mat4& parentMatrix);
 
 	void RenderSSR(RenderContex& render);
@@ -52,6 +40,7 @@ private:
 	std::unique_ptr<Framebuffer> G_Buffer_;
 	std::unique_ptr<Framebuffer> Light_Buffer_;
 	std::unique_ptr<Framebuffer> Shadow_Buffer_;
+	bool shadow_buffer_ready_ = false;
 
 	std::shared_ptr<Program> G_Buffer_Program_;
 	std::shared_ptr<Program> Light_Program_;
